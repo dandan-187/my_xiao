@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="theme-color" content="#050000">
-<title>Unknown Portal</title>
+<title>JINRO | Private Portal</title>
 
 <style>
 * {
@@ -30,26 +30,16 @@ body {
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    background:
-        radial-gradient(ellipse at center, #260000 0%, #0b0000 40%, #030303 80%);
     overflow: hidden;
 }
 
+/* FIRST PAGE */
+
 #gate {
     z-index: 10;
+    background: radial-gradient(ellipse at center,
+        #300000 0%, #100000 45%, #030303 85%);
     transition: opacity 1s, transform 1s, filter 1s;
-}
-
-#intro {
-    display: none;
-    z-index: 5;
-    opacity: 0;
-    transition: opacity 1s;
-}
-
-#intro.visible {
-    display: flex;
-    opacity: 1;
 }
 
 #gate.hide {
@@ -58,8 +48,6 @@ body {
     filter: blur(15px);
     pointer-events: none;
 }
-
-/* Background effects */
 
 .grid {
     position: absolute;
@@ -70,12 +58,14 @@ body {
         linear-gradient(90deg, #8b0000 1px, transparent 1px);
     background-size: 45px 45px;
     mask-image: radial-gradient(circle, black, transparent 75%);
+    pointer-events: none;
 }
 
 .particles {
     position: absolute;
     inset: 0;
     pointer-events: none;
+    overflow: hidden;
 }
 
 .particle {
@@ -94,10 +84,8 @@ body {
     to { transform: translateY(-10vh); opacity: 0; }
 }
 
-/* First entrance screen */
-
 .system-label {
-    color: #a80000;
+    color: #c00000;
     font-size: 9px;
     letter-spacing: 5px;
     margin-bottom: 45px;
@@ -124,10 +112,10 @@ body {
     border: 2px solid #ff1717;
     border-radius: 50%;
     box-shadow:
-        0 0 15px #ff0000,
+        0 0 15px red,
         0 0 40px #a00000,
         inset 0 0 25px #850000;
-    animation: ovalPulse 2s ease-in-out infinite alternate;
+    animation: pulse 2s ease-in-out infinite alternate;
 }
 
 .oval::before {
@@ -136,7 +124,6 @@ body {
     inset: -12px;
     border: 1px solid rgba(255,0,0,.6);
     border-radius: 50%;
-    transform: rotate(-15deg);
     animation: spin 7s linear infinite;
 }
 
@@ -149,9 +136,9 @@ body {
     animation: spin 12s linear infinite reverse;
 }
 
-@keyframes ovalPulse {
-    from { transform: scale(.94); filter: brightness(.8); }
-    to { transform: scale(1.08); filter: brightness(1.5); }
+@keyframes pulse {
+    from { transform: scale(.94); }
+    to { transform: scale(1.08); }
 }
 
 @keyframes spin {
@@ -161,7 +148,6 @@ body {
 .enter-button {
     z-index: 2;
     border: none;
-    outline: none;
     background: transparent;
     color: white;
     font-family: inherit;
@@ -169,17 +155,12 @@ body {
     letter-spacing: 6px;
     padding: 25px 40px;
     cursor: pointer;
-    text-shadow: 0 0 15px red;
-}
-
-.enter-button:active {
-    transform: scale(.9);
 }
 
 .instruction {
     margin-top: 35px;
     font-size: 9px;
-    color: #777;
+    color: #888;
     letter-spacing: 3px;
 }
 
@@ -188,34 +169,100 @@ body {
     bottom: 25px;
     font-size: 8px;
     letter-spacing: 3px;
-    color: #444;
+    color: #777;
 }
 
-/* Intro page */
+/* SECOND PAGE */
+
+#intro {
+    display: none;
+    z-index: 5;
+    background: #050000;
+    opacity: 0;
+    transition: opacity 1.5s;
+}
+
+#intro.visible {
+    display: flex;
+    opacity: 1;
+}
+
+/* Background photo */
+.background-photo {
+    position: absolute;
+    inset: 0;
+    background-image: url("dan.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: .48;
+    transform: scale(1.02);
+    animation: photoReveal 2s ease forwards;
+}
+
+@keyframes photoReveal {
+    from {
+        opacity: 0;
+        transform: scale(1.08);
+    }
+    to {
+        opacity: .48;
+        transform: scale(1.02);
+    }
+}
+
+/* Dark cinematic overlay */
+.photo-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(0,0,0,.78),
+            rgba(15,0,0,.43),
+            rgba(0,0,0,.85)
+        );
+}
+
+#intro .grid {
+    opacity: .08;
+}
+
+.intro-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: 100%;
+    padding: 35px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
 
 .intro-label {
-    color: #b00000;
+    color: #ff3030;
     font-size: 9px;
     letter-spacing: 5px;
-    margin-bottom: 30px;
+    margin-bottom: 35px;
+    text-shadow: 0 0 12px red;
 }
 
 h1 {
-    font-size: clamp(27px, 7vw, 42px);
+    font-size: clamp(25px, 7vw, 38px);
     font-weight: normal;
-    letter-spacing: 4px;
-    text-align: center;
-    text-shadow: 0 0 20px #b00000;
-    line-height: 1.4;
+    letter-spacing: 3px;
+    line-height: 1.5;
+    text-shadow: 0 0 20px #a00000;
 }
 
 .subtitle {
-    color: #888;
+    color: #ddd;
     font-size: 10px;
     letter-spacing: 2px;
-    line-height: 2;
-    text-align: center;
-    margin-top: 15px;
+    line-height: 2.2;
+    margin-top: 20px;
 }
 
 .divider {
@@ -223,20 +270,19 @@ h1 {
     height: 1px;
     background: red;
     box-shadow: 0 0 12px red;
-    margin: 30px;
+    margin: 28px;
 }
 
 .message {
     max-width: 310px;
-    padding: 0 10px;
-    text-align: center;
-    color: #aaa;
+    color: #e0e0e0;
     font-size: 12px;
     line-height: 2.1;
+    text-shadow: 0 2px 8px black;
 }
 
 .message span {
-    color: #ff3030;
+    color: #ff3535;
 }
 
 .portal-wrapper {
@@ -253,10 +299,10 @@ h1 {
     position: absolute;
     width: 110px;
     height: 110px;
-    border: 2px solid #d00000;
+    border: 2px solid #e00000;
     border-radius: 50%;
     box-shadow: 0 0 20px red, inset 0 0 20px #700000;
-    animation: ovalPulse 2s infinite alternate;
+    animation: pulse 2s infinite alternate;
 }
 
 .portal::before {
@@ -279,14 +325,26 @@ h1 {
 
 .click-label {
     font-size: 8px;
-    color: #777;
+    color: #ddd;
     letter-spacing: 3px;
-    margin-top: 15px;
+    margin-top: 12px;
 }
 
-@media (max-width: 380px) {
-    .oval-wrapper {
-        transform: scale(.9);
+.creator {
+    position: absolute;
+    bottom: 22px;
+    z-index: 3;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #ff5555;
+    text-shadow: 0 0 12px red;
+}
+
+@media(max-height: 700px) {
+    .intro-content {
+        padding-top: 20px;
+        padding-bottom: 45px;
+        transform: scale(.88);
     }
 }
 </style>
@@ -296,6 +354,7 @@ h1 {
 
 <!-- FIRST SCREEN -->
 <section class="screen" id="gate">
+
     <div class="grid"></div>
     <div class="particles" id="particles"></div>
 
@@ -317,59 +376,66 @@ h1 {
     <div class="bottom-text">
         PRIVATE CONNECTION // 001
     </div>
+
 </section>
 
 <!-- SECOND SCREEN -->
 <section class="screen" id="intro">
+
+    <div class="background-photo"></div>
+    <div class="photo-overlay"></div>
     <div class="grid"></div>
     <div class="particles" id="particles2"></div>
 
-    <div class="intro-label">
-        // CLASSIFIED TRANSMISSION //
+    <div class="intro-content">
+
+        <div class="intro-label">
+            // CLASSIFIED TRANSMISSION //
+        </div>
+
+        <h1>
+            THIS WEBSITE<br>
+            WAS CREATED FOR<br>
+            A SPECIFIC PERSON.
+        </h1>
+
+        <div class="subtitle">
+            A PRIVATE DIGITAL SPACE<br>
+            HAS BEEN CREATED.
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="message">
+            Not everyone is meant to find this.
+            Not everyone is meant to enter.
+            <br><br>
+            If you are seeing this,
+            perhaps this message was meant for you.
+        </p>
+
+        <div class="portal-wrapper">
+            <div class="portal"></div>
+            <button class="portal-button">
+                ENTER
+            </button>
+        </div>
+
+        <div class="click-label">
+            [ TOUCH THE PORTAL TO CONTINUE ]
+        </div>
+
     </div>
 
-    <h1>
-        THIS IS NOT<br>
-        FOR EVERYONE.
-    </h1>
-
-    <div class="subtitle">
-        A PRIVATE DIGITAL SPACE<br>
-        HAS BEEN CREATED.
+    <div class="creator">
+        CREATED BY JINRO
     </div>
 
-    <div class="divider"></div>
-
-    <p class="message">
-        This website was created for a
-        <span>specific person.</span>
-        <br><br>
-        Not everyone is meant to find this.
-        Not everyone is meant to enter.
-        <br><br>
-        If you are seeing this,
-        perhaps this message was meant for you.
-    </p>
-
-    <div class="portal-wrapper">
-        <div class="portal"></div>
-        <button class="portal-button">
-            ENTER
-        </button>
-    </div>
-
-    <div class="click-label">
-        [ TOUCH THE PORTAL TO CONTINUE ]
-    </div>
-
-    <div class="bottom-text">
-        UNKNOWN ORIGIN // PRIVATE ACCESS ONLY
-    </div>
 </section>
 
 <script>
 
-// Create particles
+// Particle generator
 function createParticles(id, amount) {
     const container = document.getElementById(id);
 
@@ -384,27 +450,24 @@ function createParticles(id, amount) {
 }
 
 createParticles("particles", 40);
-createParticles("particles2", 30);
+createParticles("particles2", 25);
 
 
-// Enter and request fullscreen
+// Fullscreen + transition
 async function enterSite() {
 
     const gate = document.getElementById("gate");
     const intro = document.getElementById("intro");
 
-    // Request fullscreen after her tap
     try {
         if (!document.fullscreenElement &&
             document.documentElement.requestFullscreen) {
-
             await document.documentElement.requestFullscreen();
         }
     } catch (error) {
         console.log("Fullscreen unavailable:", error);
     }
 
-    // Reveal the intro
     gate.classList.add("hide");
 
     setTimeout(() => {
