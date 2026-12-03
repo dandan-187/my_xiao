@@ -3,9 +3,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050505">
-<title>Classified | Access Required</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#050000">
+<title>Unknown Portal</title>
 
 <style>
 * {
@@ -15,41 +15,67 @@
 }
 
 body {
-    background: #050505;
+    background: #030303;
     color: white;
     font-family: 'Courier New', monospace;
+    overflow: hidden;
     min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background:
+        radial-gradient(ellipse at center, #260000 0%, #0b0000 40%, #030303 80%);
     overflow: hidden;
 }
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background:
-      radial-gradient(ellipse at center, #310000 0%, #100000 35%, #050505 75%);
-    z-index: -2;
+#gate {
+    z-index: 10;
+    transition: opacity 1s, transform 1s, filter 1s;
 }
 
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background: repeating-linear-gradient(
-        transparent 0px,
-        rgba(255,0,0,0.025) 1px,
-        transparent 2px,
-        transparent 4px
-    );
-    pointer-events: none;
+#intro {
+    display: none;
     z-index: 5;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+#intro.visible {
+    display: flex;
+    opacity: 1;
+}
+
+#gate.hide {
+    opacity: 0;
+    transform: scale(1.5);
+    filter: blur(15px);
+    pointer-events: none;
+}
+
+/* Background effects */
+
+.grid {
+    position: absolute;
+    inset: 0;
+    opacity: .12;
+    background-image:
+        linear-gradient(#8b0000 1px, transparent 1px),
+        linear-gradient(90deg, #8b0000 1px, transparent 1px);
+    background-size: 45px 45px;
+    mask-image: radial-gradient(circle, black, transparent 75%);
 }
 
 .particles {
-    position: fixed;
+    position: absolute;
     inset: 0;
     pointer-events: none;
-    overflow: hidden;
 }
 
 .particle {
@@ -59,85 +85,165 @@ body::after {
     background: #ff1717;
     border-radius: 50%;
     box-shadow: 0 0 10px red;
-    animation: float 7s infinite linear;
+    animation: float 8s linear infinite;
 }
 
 @keyframes float {
-    from {
-        transform: translateY(110vh);
-        opacity: 0;
-    }
+    from { transform: translateY(110vh); opacity: 0; }
     20% { opacity: 1; }
-    to {
-        transform: translateY(-10vh);
-        opacity: 0;
-    }
+    to { transform: translateY(-10vh); opacity: 0; }
 }
 
-.container {
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
-    text-align: center;
-    position: relative;
-    z-index: 2;
-}
+/* First entrance screen */
 
-.top-label {
-    color: #a50000;
-    font-size: 10px;
+.system-label {
+    color: #a80000;
+    font-size: 9px;
     letter-spacing: 5px;
-    margin-bottom: 35px;
+    margin-bottom: 45px;
     animation: blink 2s infinite;
 }
 
 @keyframes blink {
-    50% { opacity: 0.35; }
+    50% { opacity: .3; }
+}
+
+.oval-wrapper {
+    width: 220px;
+    height: 145px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.oval {
+    position: absolute;
+    width: 175px;
+    height: 95px;
+    border: 2px solid #ff1717;
+    border-radius: 50%;
+    box-shadow:
+        0 0 15px #ff0000,
+        0 0 40px #a00000,
+        inset 0 0 25px #850000;
+    animation: ovalPulse 2s ease-in-out infinite alternate;
+}
+
+.oval::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 1px solid rgba(255,0,0,.6);
+    border-radius: 50%;
+    transform: rotate(-15deg);
+    animation: spin 7s linear infinite;
+}
+
+.oval::after {
+    content: "";
+    position: absolute;
+    inset: -23px;
+    border: 1px dashed rgba(255,0,0,.3);
+    border-radius: 50%;
+    animation: spin 12s linear infinite reverse;
+}
+
+@keyframes ovalPulse {
+    from { transform: scale(.94); filter: brightness(.8); }
+    to { transform: scale(1.08); filter: brightness(1.5); }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.enter-button {
+    z-index: 2;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: 6px;
+    padding: 25px 40px;
+    cursor: pointer;
+    text-shadow: 0 0 15px red;
+}
+
+.enter-button:active {
+    transform: scale(.9);
+}
+
+.instruction {
+    margin-top: 35px;
+    font-size: 9px;
+    color: #777;
+    letter-spacing: 3px;
+}
+
+.bottom-text {
+    position: absolute;
+    bottom: 25px;
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #444;
+}
+
+/* Intro page */
+
+.intro-label {
+    color: #b00000;
+    font-size: 9px;
+    letter-spacing: 5px;
+    margin-bottom: 30px;
 }
 
 h1 {
     font-size: clamp(27px, 7vw, 42px);
+    font-weight: normal;
     letter-spacing: 4px;
-    font-weight: 400;
-    text-shadow: 0 0 20px #a00000;
-    margin-bottom: 15px;
+    text-align: center;
+    text-shadow: 0 0 20px #b00000;
+    line-height: 1.4;
 }
 
 .subtitle {
-    font-size: 11px;
     color: #888;
+    font-size: 10px;
     letter-spacing: 2px;
     line-height: 2;
-    max-width: 290px;
+    text-align: center;
+    margin-top: 15px;
 }
 
 .divider {
-    width: 70px;
+    width: 65px;
     height: 1px;
-    background: #a00000;
+    background: red;
     box-shadow: 0 0 12px red;
-    margin: 30px 0;
+    margin: 30px;
 }
 
 .message {
-    font-size: 13px;
-    line-height: 2;
-    color: #b8b8b8;
     max-width: 310px;
+    padding: 0 10px;
+    text-align: center;
+    color: #aaa;
+    font-size: 12px;
+    line-height: 2.1;
 }
 
 .message span {
-    color: #ff2929;
+    color: #ff3030;
 }
 
 .portal-wrapper {
-    margin-top: 45px;
+    margin-top: 35px;
     position: relative;
-    width: 150px;
-    height: 150px;
+    width: 145px;
+    height: 145px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -145,115 +251,87 @@ h1 {
 
 .portal {
     position: absolute;
-    width: 115px;
-    height: 115px;
+    width: 110px;
+    height: 110px;
     border: 2px solid #d00000;
     border-radius: 50%;
-    box-shadow:
-        0 0 15px red,
-        inset 0 0 20px #7c0000;
-    animation: pulse 2s infinite alternate;
+    box-shadow: 0 0 20px red, inset 0 0 20px #700000;
+    animation: ovalPulse 2s infinite alternate;
 }
 
 .portal::before {
     content: "";
     position: absolute;
     inset: 9px;
-    border: 1px dashed #ff3333;
+    border: 1px dashed red;
     border-radius: 50%;
-    animation: rotate 8s linear infinite;
-}
-
-.portal::after {
-    content: "";
-    position: absolute;
-    inset: -13px;
-    border: 1px solid rgba(255,0,0,0.25);
-    border-radius: 50%;
-    animation: rotate 12s linear infinite reverse;
-}
-
-@keyframes pulse {
-    from {
-        transform: scale(0.94);
-        box-shadow: 0 0 10px red;
-    }
-    to {
-        transform: scale(1.06);
-        box-shadow: 0 0 35px #ff0000;
-    }
-}
-
-@keyframes rotate {
-    to { transform: rotate(360deg); }
+    animation: spin 8s linear infinite;
 }
 
 .portal-button {
-    position: relative;
-    z-index: 3;
+    z-index: 2;
     background: transparent;
     border: none;
     color: white;
     font-family: inherit;
-    font-size: 10px;
     letter-spacing: 2px;
-    cursor: pointer;
-    padding: 15px;
-}
-
-.portal-button:active {
-    transform: scale(0.9);
 }
 
 .click-label {
-    margin-top: 20px;
-    font-size: 9px;
+    font-size: 8px;
     color: #777;
     letter-spacing: 3px;
+    margin-top: 15px;
 }
 
-.footer {
-    position: absolute;
-    bottom: 22px;
-    font-size: 9px;
-    color: #484848;
-    letter-spacing: 2px;
-}
-
-#inside {
-    display: none;
-}
-
-#inside h1 {
-    color: #ff2525;
-}
-
-body.entering .container {
-    animation: disappear 1.2s forwards;
-}
-
-@keyframes disappear {
-    to {
-        opacity: 0;
-        transform: scale(1.2);
-        filter: blur(12px);
+@media (max-width: 380px) {
+    .oval-wrapper {
+        transform: scale(.9);
     }
 }
-
 </style>
 </head>
 
 <body>
 
-<div class="particles" id="particles"></div>
+<!-- FIRST SCREEN -->
+<section class="screen" id="gate">
+    <div class="grid"></div>
+    <div class="particles" id="particles"></div>
 
-<section class="container" id="intro">
+    <div class="system-label">
+        UNKNOWN SYSTEM // RESTRICTED
+    </div>
 
-    <div class="top-label">
+    <div class="oval-wrapper">
+        <div class="oval"></div>
+        <button class="enter-button" onclick="enterSite()">
+            ENTER
+        </button>
+    </div>
+
+    <div class="instruction">
+        TOUCH TO ACCESS
+    </div>
+
+    <div class="bottom-text">
+        PRIVATE CONNECTION // 001
+    </div>
+</section>
+
+<!-- SECOND SCREEN -->
+<section class="screen" id="intro">
+    <div class="grid"></div>
+    <div class="particles" id="particles2"></div>
+
+    <div class="intro-label">
         // CLASSIFIED TRANSMISSION //
     </div>
 
-    <h1>THIS IS NOT<br>FOR EVERYONE.</h1>
+    <h1>
+        THIS IS NOT<br>
+        FOR EVERYONE.
+    </h1>
 
     <div class="subtitle">
         A PRIVATE DIGITAL SPACE<br>
@@ -264,18 +342,18 @@ body.entering .container {
 
     <p class="message">
         This website was created for a
-        <span>specific person.</span><br><br>
-
+        <span>specific person.</span>
+        <br><br>
         Not everyone is meant to find this.
-        Not everyone is meant to enter.<br><br>
-
+        Not everyone is meant to enter.
+        <br><br>
         If you are seeing this,
         perhaps this message was meant for you.
     </p>
 
     <div class="portal-wrapper">
         <div class="portal"></div>
-        <button class="portal-button" onclick="enterPortal()">
+        <button class="portal-button">
             ENTER
         </button>
     </div>
@@ -284,47 +362,55 @@ body.entering .container {
         [ TOUCH THE PORTAL TO CONTINUE ]
     </div>
 
-    <div class="footer">
+    <div class="bottom-text">
         UNKNOWN ORIGIN // PRIVATE ACCESS ONLY
     </div>
-
-</section>
-
-<section class="container" id="inside">
-    <div class="top-label">// ACCESS GRANTED //</div>
-    <h1>YOU'RE INSIDE.</h1>
-    <div class="divider"></div>
-    <p class="message">
-        The next part of this experience
-        is waiting to be revealed.
-    </p>
 </section>
 
 <script>
 
-// Generate floating red particles
-const particleContainer = document.getElementById("particles");
+// Create particles
+function createParticles(id, amount) {
+    const container = document.getElementById(id);
 
-for (let i = 0; i < 35; i++) {
-    const p = document.createElement("div");
-    p.className = "particle";
-
-    p.style.left = Math.random() * 100 + "%";
-    p.style.animationDelay = Math.random() * 7 + "s";
-    p.style.animationDuration = (5 + Math.random() * 8) + "s";
-
-    particleContainer.appendChild(p);
+    for (let i = 0; i < amount; i++) {
+        const p = document.createElement("div");
+        p.className = "particle";
+        p.style.left = Math.random() * 100 + "%";
+        p.style.animationDelay = Math.random() * 8 + "s";
+        p.style.animationDuration = (5 + Math.random() * 8) + "s";
+        container.appendChild(p);
+    }
 }
 
-// Portal transition
-function enterPortal() {
-    document.body.classList.add("entering");
+createParticles("particles", 40);
+createParticles("particles2", 30);
+
+
+// Enter and request fullscreen
+async function enterSite() {
+
+    const gate = document.getElementById("gate");
+    const intro = document.getElementById("intro");
+
+    // Request fullscreen after her tap
+    try {
+        if (!document.fullscreenElement &&
+            document.documentElement.requestFullscreen) {
+
+            await document.documentElement.requestFullscreen();
+        }
+    } catch (error) {
+        console.log("Fullscreen unavailable:", error);
+    }
+
+    // Reveal the intro
+    gate.classList.add("hide");
 
     setTimeout(() => {
-        document.getElementById("intro").style.display = "none";
-        document.getElementById("inside").style.display = "flex";
-        document.body.classList.remove("entering");
-    }, 1200);
+        gate.style.display = "none";
+        intro.classList.add("visible");
+    }, 1000);
 }
 
 </script>
