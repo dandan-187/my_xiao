@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>Classified | Access Required</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: white;
+    font-family: 'Courier New', monospace;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at center, #310000 0%, #100000 35%, #050505 75%);
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        rgba(255,0,0,0.025) 1px,
+        transparent 2px,
+        transparent 4px
+    );
+    pointer-events: none;
+    z-index: 5;
+}
+
+.particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #ff1717;
+    border-radius: 50%;
+    box-shadow: 0 0 10px red;
+    animation: float 7s infinite linear;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+.container {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.top-label {
+    color: #a50000;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 35px;
+    animation: blink 2s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0.35; }
+}
+
+h1 {
+    font-size: clamp(27px, 7vw, 42px);
+    letter-spacing: 4px;
+    font-weight: 400;
+    text-shadow: 0 0 20px #a00000;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-size: 11px;
+    color: #888;
+    letter-spacing: 2px;
+    line-height: 2;
+    max-width: 290px;
+}
+
+.divider {
+    width: 70px;
+    height: 1px;
+    background: #a00000;
+    box-shadow: 0 0 12px red;
+    margin: 30px 0;
+}
+
+.message {
+    font-size: 13px;
+    line-height: 2;
+    color: #b8b8b8;
+    max-width: 310px;
+}
+
+.message span {
+    color: #ff2929;
+}
+
+.portal-wrapper {
+    margin-top: 45px;
+    position: relative;
+    width: 150px;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.portal {
+    position: absolute;
+    width: 115px;
+    height: 115px;
+    border: 2px solid #d00000;
+    border-radius: 50%;
+    box-shadow:
+        0 0 15px red,
+        inset 0 0 20px #7c0000;
+    animation: pulse 2s infinite alternate;
+}
+
+.portal::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px dashed #ff3333;
+    border-radius: 50%;
+    animation: rotate 8s linear infinite;
+}
+
+.portal::after {
+    content: "";
+    position: absolute;
+    inset: -13px;
+    border: 1px solid rgba(255,0,0,0.25);
+    border-radius: 50%;
+    animation: rotate 12s linear infinite reverse;
+}
+
+@keyframes pulse {
+    from {
+        transform: scale(0.94);
+        box-shadow: 0 0 10px red;
+    }
+    to {
+        transform: scale(1.06);
+        box-shadow: 0 0 35px #ff0000;
+    }
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+.portal-button {
+    position: relative;
+    z-index: 3;
+    background: transparent;
+    border: none;
+    color: white;
+    font-family: inherit;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    padding: 15px;
+}
+
+.portal-button:active {
+    transform: scale(0.9);
+}
+
+.click-label {
+    margin-top: 20px;
+    font-size: 9px;
+    color: #777;
+    letter-spacing: 3px;
+}
+
+.footer {
+    position: absolute;
+    bottom: 22px;
+    font-size: 9px;
+    color: #484848;
+    letter-spacing: 2px;
+}
+
+#inside {
+    display: none;
+}
+
+#inside h1 {
+    color: #ff2525;
+}
+
+body.entering .container {
+    animation: disappear 1.2s forwards;
+}
+
+@keyframes disappear {
+    to {
+        opacity: 0;
+        transform: scale(1.2);
+        filter: blur(12px);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="particles" id="particles"></div>
+
+<section class="container" id="intro">
+
+    <div class="top-label">
+        // CLASSIFIED TRANSMISSION //
+    </div>
+
+    <h1>THIS IS NOT<br>FOR EVERYONE.</h1>
+
+    <div class="subtitle">
+        A PRIVATE DIGITAL SPACE<br>
+        HAS BEEN CREATED.
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="message">
+        This website was created for a
+        <span>specific person.</span><br><br>
+
+        Not everyone is meant to find this.
+        Not everyone is meant to enter.<br><br>
+
+        If you are seeing this,
+        perhaps this message was meant for you.
+    </p>
+
+    <div class="portal-wrapper">
+        <div class="portal"></div>
+        <button class="portal-button" onclick="enterPortal()">
+            ENTER
+        </button>
+    </div>
+
+    <div class="click-label">
+        [ TOUCH THE PORTAL TO CONTINUE ]
+    </div>
+
+    <div class="footer">
+        UNKNOWN ORIGIN // PRIVATE ACCESS ONLY
+    </div>
+
+</section>
+
+<section class="container" id="inside">
+    <div class="top-label">// ACCESS GRANTED //</div>
+    <h1>YOU'RE INSIDE.</h1>
+    <div class="divider"></div>
+    <p class="message">
+        The next part of this experience
+        is waiting to be revealed.
+    </p>
+</section>
+
+<script>
+
+// Generate floating red particles
+const particleContainer = document.getElementById("particles");
+
+for (let i = 0; i < 35; i++) {
+    const p = document.createElement("div");
+    p.className = "particle";
+
+    p.style.left = Math.random() * 100 + "%";
+    p.style.animationDelay = Math.random() * 7 + "s";
+    p.style.animationDuration = (5 + Math.random() * 8) + "s";
+
+    particleContainer.appendChild(p);
+}
+
+// Portal transition
+function enterPortal() {
+    document.body.classList.add("entering");
+
+    setTimeout(() => {
+        document.getElementById("intro").style.display = "none";
+        document.getElementById("inside").style.display = "flex";
+        document.body.classList.remove("entering");
+    }, 1200);
+}
+
+</script>
+
+</body>
+</html>
