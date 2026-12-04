@@ -840,6 +840,150 @@ body {
     }
 }
 
+
+/* CINEMATIC SECOND-PAGE ENTRANCE */
+#screen2.intro-enter {
+    animation: introPageReveal 1.8s cubic-bezier(.2,.75,.25,1) both;
+}
+#screen2.intro-enter .photo {
+    animation: introPhotoReveal 2.2s ease both;
+}
+#screen2.intro-enter .content > * {
+    animation: introContentReveal 1.1s ease both;
+}
+#screen2.intro-enter .transmission { animation-delay: .25s; }
+#screen2.intro-enter .message { animation-delay: .45s; }
+#screen2.intro-enter .jinro { animation-delay: .65s; }
+#screen2.intro-enter .created { animation-delay: .8s; }
+#screen2.intro-enter .second-portal { animation-delay: 1s; }
+#screen2.intro-enter .touch { animation-delay: 1.15s; }
+
+@keyframes introPageReveal {
+    from { opacity: 0; filter: blur(14px); transform: scale(1.035); }
+    to { opacity: 1; filter: blur(0); transform: scale(1); }
+}
+@keyframes introPhotoReveal {
+    from { transform: scale(1.09); filter: brightness(.35) blur(5px); }
+    to { transform: scale(1); filter: brightness(1) blur(0); }
+}
+@keyframes introContentReveal {
+    from { opacity: 0; transform: translateY(28px); filter: blur(8px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+/* SECURITY QUESTION FLOW */
+#screen3 { background: #020000; }
+.security-content { max-height: 96vh; overflow-y: auto; }
+.lives-display {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 9px; margin: 0 auto 18px; padding: 9px 17px;
+    border: 1px solid rgba(255,35,35,.55); border-radius: 30px;
+    color: #ff5555; background: rgba(35,0,0,.55);
+    font-size: 11px; letter-spacing: 3px;
+    box-shadow: 0 0 18px rgba(255,0,0,.18);
+}
+.life-dot {
+    width: 8px; height: 8px; display: inline-block; border-radius: 50%;
+    background: #ff2424; box-shadow: 0 0 10px #f00;
+}
+.question-photo-wrap {
+    width: min(220px, 52vw); margin: 22px auto 0;
+    opacity: 0; transform: translateY(24px) scale(.94); filter: blur(8px);
+}
+.question-photo-wrap.show { animation: xiaoPhotoReveal 1.25s ease forwards; }
+.question-photo {
+    display: block; width: 100%; max-height: 245px; object-fit: contain;
+    border-radius: 14px; border: 1px solid rgba(255,35,35,.55);
+    box-shadow: 0 0 22px rgba(255,0,0,.25), 0 0 55px rgba(255,0,0,.12);
+}
+@keyframes xiaoPhotoReveal {
+    to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+.answers { gap: 13px; margin-top: 10px; }
+.answer-btn { width: min(230px, 42vw); min-width: 135px; padding: 0 10px; }
+.answer-btn.correct-choice { border-color: #ff7777; }
+.lives-warning {
+    position: fixed; inset: 0; z-index: 30; display: none;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 24px; background: rgba(0,0,0,.88); backdrop-filter: blur(8px);
+}
+.lives-warning.show { display: flex; animation: warningFade .35s ease both; }
+.warning-card {
+    width: min(440px, 92vw); padding: 35px 22px;
+    border: 1px solid #ff2424; background: linear-gradient(145deg, #180000, #030000);
+    box-shadow: 0 0 35px rgba(255,0,0,.35), inset 0 0 25px rgba(255,0,0,.08);
+}
+.warning-title {
+    color: #ff2424; font-size: clamp(27px,6vw,42px); font-weight: 900;
+    letter-spacing: 4px; text-shadow: 0 0 18px red; margin-bottom: 14px;
+}
+.warning-copy { color: #ddd; font-size: 12px; letter-spacing: 3px; line-height: 2; }
+@keyframes warningFade { from { opacity: 0; } to { opacity: 1; } }
+
+/* WELCOME + MAIN PORTAL */
+#portalWelcome, #mainPortal {
+    position: fixed; inset: 0; display: none; overflow: hidden;
+    color: white; background:
+      radial-gradient(ellipse at 50% 45%, rgba(120,0,0,.24), transparent 55%),
+      linear-gradient(135deg,#090000,#000,#120000);
+}
+#portalWelcome { z-index: 15; align-items: center; justify-content: center; text-align: center; }
+.welcome-content { position: relative; z-index: 3; width: 92%; padding: 25px; }
+.welcome-kicker { color:#ff5555; font-size:11px; letter-spacing:6px; margin-bottom:22px; }
+.welcome-title {
+    font-size: clamp(36px,8vw,76px); line-height:1.12; font-weight:900;
+    letter-spacing: clamp(2px,1vw,8px); color:#fff;
+    text-shadow:0 0 12px red,0 0 35px rgba(255,0,0,.7);
+    animation: welcomePulse 2.8s ease-in-out infinite alternate;
+}
+.welcome-title span { color:#ff2424; }
+.welcome-subtitle { margin:22px 0 32px; color:#aaa; font-size:11px; letter-spacing:4px; }
+.welcome-next {
+    width:170px; height:58px; border:1px solid #ff2424; border-radius:40px;
+    color:#ff3333; background:rgba(255,0,0,.08); font-weight:bold;
+    letter-spacing:6px; cursor:pointer; box-shadow:0 0 18px rgba(255,0,0,.35);
+    animation: portalGlow 2s infinite alternate; transition:.3s;
+}
+.welcome-next:hover { transform:scale(1.08); background:rgba(255,0,0,.22); color:white; }
+@keyframes welcomePulse {
+    from { text-shadow:0 0 10px rgba(255,0,0,.45),0 0 24px rgba(180,0,0,.3); }
+    to { text-shadow:0 0 20px red,0 0 55px rgba(255,0,0,.75); }
+}
+#mainPortal { z-index:16; padding: clamp(20px,5vw,55px); }
+.portal-particles { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.portal-particle {
+    position:absolute; bottom:-15px; width:3px; height:3px; border-radius:50%;
+    background:#ff2525; box-shadow:0 0 10px red; animation:securityFloat linear infinite;
+}
+.main-portal-inner { position:relative; z-index:2; max-width:1050px; margin:0 auto; height:100%; display:flex; flex-direction:column; justify-content:center; }
+.main-portal-heading { text-align:center; margin-bottom:35px; }
+.main-portal-heading .eyebrow { color:#ff4444; font-size:10px; letter-spacing:6px; margin-bottom:12px; }
+.main-portal-heading h2 { font-size:clamp(30px,6vw,54px); letter-spacing:5px; text-shadow:0 0 22px red; }
+.portal-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.portal-tile {
+    min-height:150px; display:flex; align-items:center; justify-content:center;
+    position:relative; overflow:hidden; border:1px solid rgba(255,35,35,.65);
+    background:linear-gradient(145deg,rgba(70,0,0,.38),rgba(5,0,0,.88));
+    box-shadow:0 0 18px rgba(255,0,0,.12),inset 0 0 22px rgba(255,0,0,.06);
+    animation:tileFloat 5s ease-in-out infinite alternate;
+}
+.portal-tile:nth-child(2n) { animation-delay:-2s; }
+.portal-tile::before {
+    content:""; position:absolute; inset:-60%;
+    background:linear-gradient(115deg,transparent 45%,rgba(255,50,50,.12),transparent 55%);
+    transform:translateX(-55%); animation:tileSweep 6s linear infinite;
+}
+.portal-tile span { position:relative; z-index:1; color:#ff5555; font-size:12px; letter-spacing:5px; }
+@keyframes tileFloat { from { transform:translateY(0); } to { transform:translateY(-8px); } }
+@keyframes tileSweep { to { transform:translateX(55%); } }
+@media(max-width:650px) {
+    .portal-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .portal-tile { min-height:125px; }
+    .security-content { padding:14px 10px; }
+    .question { font-size:clamp(25px,7vw,40px); }
+    .question-subtitle { margin-bottom:20px; }
+}
+
 </style>
 </head>
 
@@ -900,305 +1044,342 @@ body {
     </div>
 </div>
 
-<!-- THIRD SCREEN - SECURITY QUESTIONS -->
-
+<!-- THIRD SCREEN - FIVE-QUESTION SECURITY VERIFICATION -->
 <div id="screen3">
-
     <div class="security-bg"></div>
     <div class="red-light"></div>
-
     <div class="security-particles" id="securityParticles"></div>
 
     <div class="security-content" id="securityContent">
-
-        <div class="security-header">
-            // MASTER JINRO SECURITY SYSTEM //
-        </div>
-
+        <div class="security-header">// MASTER JINRO SECURITY SYSTEM //</div>
         <div class="security-line"></div>
-
-        <div class="question-count" id="questionCount">
-            IDENTITY VERIFICATION // 01 OF 05
+        <div class="lives-display"><span class="life-dot"></span><span id="livesText">3 LIVES LEFT</span></div>
+        <div class="question-count" id="questionCount">IDENTITY VERIFICATION // 01 OF 05</div>
+        <div class="question show" id="question">ARE YOU XIAO?</div>
+        <div class="question-subtitle show" id="questionSubtitle">PLEASE CONFIRM YOUR IDENTITY TO PROCEED ON JINRO'S PORTAL.</div>
+        <div class="question-photo-wrap" id="questionPhotoWrap">
+            <img class="question-photo" src="xiao.png" alt="Xiao">
         </div>
-
-        <div class="question" id="question">
-            ARE YOU XIAO?
-        </div>
-
-        <div class="question-subtitle" id="questionSubtitle">
-            PLEASE CONFIRM YOUR IDENTITY TO PROCEED ON JINRO'S PORTAL.
-        </div>
-
-        <div class="answers" id="answers">
-
-            <button class="answer-btn" onclick="answerYes()">
-                YES
-            </button>
-
-            <button class="answer-btn" onclick="answerNo()">
-                NO
-            </button>
-
-        </div>
-
-        <div class="security-footer">
-            ENCRYPTED ACCESS // MASTER JINRO
-        </div>
-
-        <!-- QUESTION 2 PLACEHOLDER -->
-
-        <div class="next-question" id="nextQuestion">
-
-            <div class="next-title">
-                // IDENTITY VERIFIED //
-            </div>
-
-            <div class="next-description">
-                ACCESS GRANTED.
-            </div>
-
-            <div class="next-info">
-                QUESTION 01 COMPLETED SUCCESSFULLY.
-                <br>
-                PREPARING THE NEXT SECURITY QUESTION...
-                <br><br>
-                <span style="color:#ff3333;">
-                    QUESTION 02 OF 05
-                </span>
-            </div>
-
-        </div>
-
+        <div class="answers show" id="answers"></div>
+        <div class="security-footer">ENCRYPTED ACCESS // MASTER JINRO</div>
     </div>
-
 </div>
 
-<!-- ACCESS DENIED SCREEN -->
-
-<div class="denied" id="deniedScreen">
-
-    <div class="denied-content">
-
-        <div class="denied-title">
-            ACCESS DENIED
-        </div>
-
-        <div class="denied-message">
-            IDENTITY NOT CONFIRMED.
-            <br>
-            THIS PORTAL IS RESERVED FOR XIAO.
-        </div>
-
-        <button class="retry-btn" onclick="retryQuestion()">
-            TRY AGAIN
-        </button>
-
+<!-- WRONG ANSWER / LIVES WARNING -->
+<div class="lives-warning" id="livesWarning">
+    <div class="warning-card">
+        <div class="warning-title" id="warningTitle">INCORRECT ANSWER</div>
+        <div class="warning-copy" id="warningCopy">YOU HAVE 2 LIVES LEFT.</div>
     </div>
+</div>
 
+<!-- ACCESS DENIED / FINAL LIFE LOST -->
+<div class="denied" id="deniedScreen">
+    <div class="denied-content">
+        <div class="denied-title">ACCESS DENIED</div>
+        <div class="denied-message">
+            YOU HAVE USED ALL 3 LIVES.<br>
+            THIS PORTAL WILL NOW CLOSE.
+        </div>
+        <button class="retry-btn" onclick="closePortal()">CLOSE PORTAL</button>
+    </div>
+</div>
+
+<!-- WELCOME PAGE -->
+<div id="portalWelcome">
+    <div class="security-particles" id="welcomeParticles"></div>
+    <div class="welcome-content">
+        <div class="welcome-kicker">// IDENTITY VERIFIED // ACCESS GRANTED //</div>
+        <div class="welcome-title">WELCOME TO<br><span>JINRO'S PORTAL</span></div>
+        <div class="welcome-subtitle">YOUR PRIVATE DESTINATION AWAITS</div>
+        <button class="welcome-next" onclick="openMainPortal()">NEXT</button>
+    </div>
+</div>
+
+<!-- MAIN PORTAL - SIX BOXES RESERVED FOR FUTURE LABELS -->
+<div id="mainPortal">
+    <div class="portal-particles" id="portalParticles"></div>
+    <div class="main-portal-inner">
+        <div class="main-portal-heading">
+            <div class="eyebrow">// MASTER JINRO // PRIVATE ACCESS //</div>
+            <h2>MAIN PORTAL</h2>
+        </div>
+        <div class="portal-grid">
+            <div class="portal-tile"><span>BOX 01</span></div>
+            <div class="portal-tile"><span>BOX 02</span></div>
+            <div class="portal-tile"><span>BOX 03</span></div>
+            <div class="portal-tile"><span>BOX 04</span></div>
+            <div class="portal-tile"><span>BOX 05</span></div>
+            <div class="portal-tile"><span>BOX 06</span></div>
+        </div>
+    </div>
 </div>
 
 <script>
-
 /* FIRST SCREEN TRANSITION */
-
 function createEntryParticles() {
     const screen = document.getElementById("screen1");
-
     if (screen.querySelector(".entry-particle")) return;
-
     for (let i = 0; i < 42; i++) {
         const particle = document.createElement("span");
         particle.className = "entry-particle";
         particle.style.left = Math.random() * 100 + "%";
-
         const size = 1 + Math.random() * 3;
         particle.style.width = size + "px";
         particle.style.height = size + "px";
         particle.style.animationDuration = (7 + Math.random() * 10) + "s";
         particle.style.animationDelay = (Math.random() * 8) + "s";
-
         screen.appendChild(particle);
     }
 }
 
 function enterSite() {
-
     const screen1 = document.getElementById("screen1");
     const screen2 = document.getElementById("screen2");
-
     if (document.documentElement.requestFullscreen) {
         document.documentElement.requestFullscreen().catch(() => {});
     }
-
     createEntryParticles();
     screen1.classList.add("hidden");
-
     setTimeout(() => {
-
         screen1.style.display = "none";
         screen2.style.display = "block";
-
+        screen2.classList.remove("intro-enter");
+        void screen2.offsetWidth;
+        screen2.classList.add("intro-enter");
         createParticles();
-
     }, 1000);
 }
 
 /* ORIGINAL RED PARTICLES */
-
 function createParticles() {
-
     const container = document.getElementById("particles");
-
     if (container.children.length > 0) return;
-
     for (let i = 0; i < 60; i++) {
-
         const particle = document.createElement("span");
-
         particle.className = "particle";
         particle.style.left = Math.random() * 100 + "%";
-
         const size = 2 + Math.random() * 3;
-
         particle.style.width = size + "px";
         particle.style.height = size + "px";
-
-        particle.style.animationDuration =
-            (6 + Math.random() * 10) + "s";
-
-        particle.style.animationDelay =
-            (Math.random() * 10) + "s";
-
+        particle.style.animationDuration = (6 + Math.random() * 10) + "s";
+        particle.style.animationDelay = (Math.random() * 10) + "s";
         container.appendChild(particle);
     }
 }
 
-/* SECOND SCREEN -> THIRD SCREEN */
-
+/* SECOND SCREEN -> SECURITY QUESTIONS */
 function continueSite() {
-
     const screen2 = document.getElementById("screen2");
     const screen3 = document.getElementById("screen3");
-
     screen2.classList.add("exit-animation");
-
     setTimeout(() => {
-
         screen2.style.display = "none";
-
         screen3.style.display = "flex";
         screen3.style.opacity = "1";
-
         createSecurityParticles();
-
         startQuestion();
-
     }, 700);
 }
 
-/* SECURITY PARTICLES */
-
+/* FLOATING PARTICLES */
 function createSecurityParticles() {
-
     const container = document.getElementById("securityParticles");
-
     if (container.children.length > 0) return;
-
     for (let i = 0; i < 45; i++) {
-
         const particle = document.createElement("span");
-
         particle.className = "security-particle";
-
         particle.style.left = Math.random() * 100 + "%";
-
         const size = 2 + Math.random() * 3;
-
         particle.style.width = size + "px";
         particle.style.height = size + "px";
-
-        particle.style.animationDuration =
-            (5 + Math.random() * 10) + "s";
-
-        particle.style.animationDelay =
-            (Math.random() * 8) + "s";
-
+        particle.style.animationDuration = (5 + Math.random() * 10) + "s";
+        particle.style.animationDelay = (Math.random() * 8) + "s";
         container.appendChild(particle);
     }
 }
 
-/* QUESTION ANIMATION */
+/* QUESTION DATA
+   Question 4 is set to Regular Employee as the default correct answer.
+   Change correctIndex to 2 if I.T. Head Department is the intended answer.
+*/
+const questions = [
+    {
+        text: "ARE YOU XIAO?",
+        subtitle: "PLEASE CONFIRM YOUR IDENTITY TO PROCEED ON JINRO'S PORTAL.",
+        choices: ["YES", "NO"],
+        correctIndex: 0,
+        photo: true
+    },
+    {
+        text: "ARE YOU SURE YOU'RE THE REAL XIAO?",
+        subtitle: "PLEASE CONFIRM ONCE MORE BEFORE WE CONTINUE.",
+        choices: ["YES", "NO"],
+        correctIndex: 0
+    },
+    {
+        text: "WHAT IS JINRO'S COLLEGE DEGREE PROGRAM?",
+        subtitle: "CHOOSE THE CORRECT COURSE.",
+        choices: ["COMPUTER ENGINEERING", "IT", "MARINE", "CRIMINOLOGY"],
+        correctIndex: 1
+    },
+    {
+        text: "WHAT IS JINRO'S POSITION AT WORK?",
+        subtitle: "SELECT THE CORRECT POSITION.",
+        choices: ["REGULAR EMPLOYEE", "MANAGER", "IT HEAD DEPARTMENT", "SECRETARY"],
+        correctIndex: 2
+    },
+    {
+        text: "WHAT DOES JINRO CALL YOU THE MOST?",
+        subtitle: "CHOOSE THE NAME HE USES MOST OFTEN.",
+        choices: ["XIAOS", "XIAKS", "XIAOSKIEEE", "XIAMSS"],
+        correctIndex: 2
+    }
+];
+
+let currentQuestion = 0;
+let lives = 3;
+let wrongAnswers = 0;
+let answerLocked = false;
 
 function startQuestion() {
-
-    const question = document.getElementById("question");
-    const subtitle = document.getElementById("questionSubtitle");
-    const answers = document.getElementById("answers");
-
-    question.classList.remove("show");
-    subtitle.classList.remove("show");
-    answers.classList.remove("show");
-
-    void question.offsetWidth;
-
-    question.classList.add("show");
-
-    setTimeout(() => {
-        subtitle.classList.add("show");
-    }, 200);
-
-    setTimeout(() => {
-        answers.classList.add("show");
-    }, 400);
+    renderQuestion();
 }
 
-/* YES - ACCESS GRANTED */
-
-function answerYes() {
-
-    const content = document.getElementById("securityContent");
+function renderQuestion() {
+    answerLocked = false;
+    const q = questions[currentQuestion];
     const question = document.getElementById("question");
     const subtitle = document.getElementById("questionSubtitle");
     const answers = document.getElementById("answers");
     const count = document.getElementById("questionCount");
-    const next = document.getElementById("nextQuestion");
+    const photoWrap = document.getElementById("questionPhotoWrap");
 
-    content.classList.add("exit-animation");
+    question.classList.remove("show");
+    subtitle.classList.remove("show");
+    answers.classList.remove("show");
+    photoWrap.classList.remove("show");
+    question.textContent = q.text;
+    subtitle.textContent = q.subtitle;
+    count.textContent = `IDENTITY VERIFICATION // 0${currentQuestion + 1} OF 05`;
+    answers.innerHTML = "";
+    photoWrap.style.display = q.photo ? "block" : "none";
+
+    q.choices.forEach((choice, index) => {
+        const button = document.createElement("button");
+        button.className = "answer-btn";
+        button.type = "button";
+        button.textContent = choice;
+        button.addEventListener("click", () => selectAnswer(index));
+        answers.appendChild(button);
+    });
+
+    void question.offsetWidth;
+    question.classList.add("show");
+    setTimeout(() => subtitle.classList.add("show"), 180);
+    setTimeout(() => {
+        answers.classList.add("show");
+        if (q.photo) photoWrap.classList.add("show");
+    }, 380);
+    updateLives();
+}
+
+function updateLives() {
+    document.getElementById("livesText").textContent =
+        lives === 1 ? "1 LIFE LEFT" : `${lives} LIVES LEFT`;
+}
+
+function selectAnswer(selectedIndex) {
+    if (answerLocked) return;
+    answerLocked = true;
+    const q = questions[currentQuestion];
+
+    if (selectedIndex === q.correctIndex) {
+        const answers = document.getElementById("answers");
+        answers.querySelectorAll("button").forEach(button => button.disabled = true);
+        setTimeout(() => {
+            currentQuestion++;
+            if (currentQuestion >= questions.length) {
+                showWelcomePage();
+            } else {
+                renderQuestion();
+            }
+        }, 650);
+    } else {
+        loseLife();
+    }
+}
+
+function loseLife() {
+    wrongAnswers++;
+    lives = Math.max(0, 3 - wrongAnswers);
+    updateLives();
+
+    const warning = document.getElementById("livesWarning");
+    const title = document.getElementById("warningTitle");
+    const copy = document.getElementById("warningCopy");
+
+    if (wrongAnswers >= 4) {
+        title.textContent = "ACCESS TERMINATED";
+        copy.textContent = "YOU HAVE USED ALL YOUR CHANCES. THE PORTAL WILL NOW CLOSE.";
+        warning.classList.add("show");
+        setTimeout(closePortal, 2600);
+        return;
+    }
+
+    title.textContent = "INCORRECT ANSWER";
+
+    if (wrongAnswers === 3) {
+        copy.textContent = "0 LIVES LEFT. FINAL WARNING: ONE MORE WRONG ANSWER WILL CLOSE THIS SITE.";
+    } else if (lives === 1) {
+        copy.textContent = "1 LIFE LEFT. BE CAREFUL. ONE MORE MISTAKE WILL BRING YOU CLOSER TO LOCKOUT.";
+    } else {
+        copy.textContent = `${lives} LIVES LEFT. PLEASE TRY AGAIN CAREFULLY.`;
+    }
+
+    warning.classList.add("show");
 
     setTimeout(() => {
-
-        question.style.display = "none";
-        subtitle.style.display = "none";
-        answers.style.display = "none";
-        count.style.display = "none";
-
-        next.classList.add("show");
-
-        content.classList.remove("exit-animation");
-
-    }, 700);
+        warning.classList.remove("show");
+        renderQuestion();
+    }, 2400);
+}
+function closePortal() {
+    window.close();
+    document.body.innerHTML = `
+      <div style="position:fixed;inset:0;background:#000;color:#ff2424;
+      display:flex;align-items:center;justify-content:center;text-align:center;
+      font-family:Arial,sans-serif;letter-spacing:4px;padding:25px;">
+        <div><h1 style="text-shadow:0 0 20px red;">PORTAL CLOSED</h1>
+        <p style="color:#aaa;font-size:12px;line-height:2;margin-top:18px;">
+        ACCESS DENIED // ALL LIVES USED</p></div>
+      </div>`;
 }
 
-/* NO - ACCESS DENIED */
-
-function answerNo() {
-
-    const denied = document.getElementById("deniedScreen");
-
-    denied.style.display = "flex";
+function showWelcomePage() {
+    document.getElementById("screen3").style.display = "none";
+    document.getElementById("portalWelcome").style.display = "flex";
+    createAmbientParticles("welcomeParticles", 38);
 }
 
-/* RETRY QUESTION */
-
-function retryQuestion() {
-
-    const denied = document.getElementById("deniedScreen");
-
-    denied.style.display = "none";
-
-    startQuestion();
+function createAmbientParticles(containerId, amount) {
+    const container = document.getElementById(containerId);
+    if (container.children.length) return;
+    for (let i = 0; i < amount; i++) {
+        const particle = document.createElement("span");
+        particle.className = "portal-particle";
+        particle.style.left = Math.random() * 100 + "%";
+        particle.style.animationDuration = (6 + Math.random() * 10) + "s";
+        particle.style.animationDelay = (Math.random() * 8) + "s";
+        container.appendChild(particle);
+    }
 }
 
+function openMainPortal() {
+    document.getElementById("portalWelcome").style.display = "none";
+    document.getElementById("mainPortal").style.display = "block";
+    createAmbientParticles("portalParticles", 55);
+}
 </script>
 
 </body>
