@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hi Please come in :) - Private Portal</title>
+<title>Master Jinro - Private Portal</title>
 
 <style>
 * {
@@ -20,9 +20,7 @@ body {
     height: 100vh;
 }
 
-/* =========================
-   FIRST SCREEN - RED/BLACK
-========================= */
+/* FIRST SCREEN */
 
 #screen1 {
     position: fixed;
@@ -40,11 +38,49 @@ body {
     transition: opacity 1s ease, visibility 1s ease;
 }
 
+/* DAN.JPG BACKGROUND - SLOW HEARTBEAT FADE */
+
+.entry-photo {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, .58), rgba(0, 0, 0, .72)),
+        url("dan.jpg");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    opacity: .30;
+    transform: scale(1.02);
+    animation: photoHeartbeat 6s ease-in-out infinite;
+}
+
+@keyframes photoHeartbeat {
+    0%, 100% {
+        opacity: .16;
+        transform: scale(1.02);
+        filter: brightness(.78);
+    }
+    45% {
+        opacity: .38;
+        transform: scale(1.045);
+        filter: brightness(1);
+    }
+    58% {
+        opacity: .30;
+        transform: scale(1.035);
+        filter: brightness(.92);
+    }
+}
+
+/* FIRST SCREEN ATMOSPHERE */
+
 #screen1::before {
     content: "";
     position: absolute;
     inset: -50%;
-    z-index: 0;
+    z-index: 1;
     background:
         repeating-linear-gradient(0deg, transparent 0 59px, rgba(255, 0, 0, .07) 60px),
         repeating-linear-gradient(90deg, transparent 0 59px, rgba(255, 0, 0, .07) 60px);
@@ -58,7 +94,7 @@ body {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: 2;
     pointer-events: none;
     background: repeating-linear-gradient(
         to bottom,
@@ -75,7 +111,7 @@ body {
 
 .entry-ambient {
     position: absolute;
-    z-index: 0;
+    z-index: 2;
     width: min(72vw, 620px);
     aspect-ratio: 1;
     border-radius: 50%;
@@ -92,7 +128,7 @@ body {
 
 .entry-ring {
     position: absolute;
-    z-index: 1;
+    z-index: 3;
     width: min(62vw, 470px);
     aspect-ratio: 1;
     border: 1px solid rgba(255, 20, 20, .22);
@@ -124,7 +160,7 @@ body {
 
 .entry-content {
     position: relative;
-    z-index: 2;
+    z-index: 4;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -276,10 +312,7 @@ body {
     .entry-subtitle { letter-spacing: 2px; }
 }
 
-
-/* =========================
-   ORIGINAL SECOND SCREEN
-========================= */
+/* SECOND SCREEN */
 
 #screen2 {
     position: fixed;
@@ -416,9 +449,7 @@ body {
     visibility: hidden;
 }
 
-    /* =========================
-   THIRD SCREEN - SECURITY PORTAL
-========================= */
+/* THIRD SCREEN - SECURITY PORTAL */
 
 #screen3 {
     position: fixed;
@@ -432,6 +463,7 @@ body {
 }
 
 /* DARK RED BACKGROUND */
+
 .security-bg {
     position: absolute;
     inset: 0;
@@ -446,6 +478,7 @@ body {
 }
 
 /* MOVING RED LIGHT */
+
 .red-light {
     position: absolute;
     width: 150%;
@@ -474,6 +507,7 @@ body {
 }
 
 /* RED FLOATING PARTICLES */
+
 .security-particles {
     position: absolute;
     inset: 0;
@@ -511,6 +545,7 @@ body {
 }
 
 /* SECURITY CONTENT */
+
 .security-content {
     position: relative;
     z-index: 3;
@@ -521,6 +556,7 @@ body {
 }
 
 /* HEADER */
+
 .security-header {
     color: #ff3333;
     font-size: 11px;
@@ -539,6 +575,7 @@ body {
 }
 
 /* QUESTION COUNTER */
+
 .question-count {
     color: #ff5555;
     font-size: 12px;
@@ -548,6 +585,7 @@ body {
 }
 
 /* QUESTION TEXT */
+
 .question {
     color: white;
     font-size: clamp(30px, 6vw, 55px);
@@ -591,6 +629,7 @@ body {
 }
 
 /* ANSWER BUTTONS */
+
 .answers {
     display: flex;
     justify-content: center;
@@ -630,6 +669,7 @@ body {
 }
 
 /* FOOTER */
+
 .security-footer {
     margin-top: 55px;
     color: #661111;
@@ -638,6 +678,7 @@ body {
 }
 
 /* ANIMATIONS */
+
 @keyframes fadeUp {
     from {
         opacity: 0;
@@ -661,6 +702,7 @@ body {
 }
 
 /* PAGE EXIT */
+
 .exit-animation {
     animation: pageExit 0.7s ease forwards;
 }
@@ -674,6 +716,7 @@ body {
 }
 
 /* ACCESS DENIED */
+
 .denied {
     display: none;
     position: fixed;
@@ -739,6 +782,7 @@ body {
 }
 
 /* NEXT QUESTION PLACEHOLDER */
+
 .next-question {
     display: none;
     opacity: 0;
@@ -773,6 +817,7 @@ body {
 }
 
 /* MOBILE */
+
 @media (max-height: 600px) {
     .content {
         bottom: 2%;
@@ -801,13 +846,15 @@ body {
 <body>
 
 <!-- FIRST SCREEN - RED/BLACK INTRO -->
+
 <div id="screen1">
+    <div class="entry-photo"></div>
     <div class="entry-ambient"></div>
     <div class="entry-ring"></div>
 
     <div class="entry-content">
         <div class="entry-kicker">// SECURE CONNECTION // ESTABLISHED //</div>
-        <div class="entry-title">Hi Please come in :)</div>
+        <div class="entry-title">MASTER JINRO</div>
         <div class="entry-subtitle">A PRIVATE DIGITAL EXPERIENCE</div>
 
         <button class="portal" onclick="enterSite()">ENTER</button>
@@ -820,6 +867,7 @@ body {
 </div>
 
 <!-- SECOND SCREEN -->
+
 <div id="screen2">
 
     <div class="photo"></div>
@@ -853,6 +901,7 @@ body {
 </div>
 
 <!-- THIRD SCREEN - SECURITY QUESTIONS -->
+
 <div id="screen3">
 
     <div class="security-bg"></div>
@@ -897,6 +946,7 @@ body {
         </div>
 
         <!-- QUESTION 2 PLACEHOLDER -->
+
         <div class="next-question" id="nextQuestion">
 
             <div class="next-title">
@@ -924,6 +974,7 @@ body {
 </div>
 
 <!-- ACCESS DENIED SCREEN -->
+
 <div class="denied" id="deniedScreen">
 
     <div class="denied-content">
@@ -948,9 +999,7 @@ body {
 
 <script>
 
-/* =========================
-   FIRST SCREEN TRANSITION
-========================= */
+/* FIRST SCREEN TRANSITION */
 
 function createEntryParticles() {
     const screen = document.getElementById("screen1");
@@ -994,9 +1043,7 @@ function enterSite() {
     }, 1000);
 }
 
-/* =========================
-   ORIGINAL RED PARTICLES
-========================= */
+/* ORIGINAL RED PARTICLES */
 
 function createParticles() {
 
@@ -1026,9 +1073,7 @@ function createParticles() {
     }
 }
 
-/* =========================
-   SECOND SCREEN -> THIRD SCREEN
-========================= */
+/* SECOND SCREEN -> THIRD SCREEN */
 
 function continueSite() {
 
@@ -1051,9 +1096,7 @@ function continueSite() {
     }, 700);
 }
 
-/* =========================
-   SECURITY PARTICLES
-========================= */
+/* SECURITY PARTICLES */
 
 function createSecurityParticles() {
 
@@ -1084,9 +1127,7 @@ function createSecurityParticles() {
     }
 }
 
-/* =========================
-   QUESTION ANIMATION
-========================= */
+/* QUESTION ANIMATION */
 
 function startQuestion() {
 
@@ -1111,9 +1152,7 @@ function startQuestion() {
     }, 400);
 }
 
-/* =========================
-   YES - ACCESS GRANTED
-========================= */
+/* YES - ACCESS GRANTED */
 
 function answerYes() {
 
@@ -1140,9 +1179,7 @@ function answerYes() {
     }, 700);
 }
 
-/* =========================
-   NO - ACCESS DENIED
-========================= */
+/* NO - ACCESS DENIED */
 
 function answerNo() {
 
@@ -1151,9 +1188,7 @@ function answerNo() {
     denied.style.display = "flex";
 }
 
-/* =========================
-   RETRY QUESTION
-========================= */
+/* RETRY QUESTION */
 
 function retryQuestion() {
 
@@ -1167,4 +1202,4 @@ function retryQuestion() {
 </script>
 
 </body>
-</html>    
+</html>
