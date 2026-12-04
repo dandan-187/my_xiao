@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,7 +21,7 @@ body {
 }
 
 /* =========================
-   ORIGINAL FIRST SCREEN
+   FIRST SCREEN - RED/BLACK
 ========================= */
 
 #screen1 {
@@ -31,53 +30,252 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #000;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 50% 48%, rgba(100, 0, 0, .22), transparent 42%),
+        radial-gradient(ellipse at 50% 110%, rgba(255, 0, 0, .12), transparent 55%),
+        #020000;
     z-index: 5;
     transition: opacity 1s ease, visibility 1s ease;
 }
 
-.portal {
-    width: 170px;
-    height: 65px;
-    border: 2px solid #ff1717;
+#screen1::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    z-index: 0;
+    background:
+        repeating-linear-gradient(0deg, transparent 0 59px, rgba(255, 0, 0, .07) 60px),
+        repeating-linear-gradient(90deg, transparent 0 59px, rgba(255, 0, 0, .07) 60px);
+    transform: perspective(600px) rotateX(58deg) scale(1.5);
+    transform-origin: center;
+    animation: gridDrift 18s linear infinite;
+    mask-image: linear-gradient(to bottom, transparent 5%, black 45%, transparent 95%);
+}
+
+#screen1::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0 3px,
+        rgba(255, 0, 0, .025) 4px
+    );
+    opacity: .7;
+}
+
+@keyframes gridDrift {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 0 240px, 240px 0; }
+}
+
+.entry-ambient {
+    position: absolute;
+    z-index: 0;
+    width: min(72vw, 620px);
+    aspect-ratio: 1;
     border-radius: 50%;
-    background: rgba(255, 0, 0, 0.08);
-    color: #ff2929;
-    font-size: 17px;
-    font-weight: bold;
-    letter-spacing: 5px;
+    background: radial-gradient(circle, rgba(255, 0, 0, .15), rgba(120, 0, 0, .06) 38%, transparent 70%);
+    filter: blur(12px);
+    animation: ambientPulse 4s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes ambientPulse {
+    from { transform: scale(.88); opacity: .55; }
+    to { transform: scale(1.12); opacity: 1; }
+}
+
+.entry-ring {
+    position: absolute;
+    z-index: 1;
+    width: min(62vw, 470px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(255, 20, 20, .22);
+    border-radius: 50%;
+    box-shadow: 0 0 35px rgba(255, 0, 0, .08), inset 0 0 35px rgba(255, 0, 0, .06);
+    animation: ringRotate 24s linear infinite;
+    pointer-events: none;
+}
+
+.entry-ring::before,
+.entry-ring::after {
+    content: "";
+    position: absolute;
+    border: 1px dashed rgba(255, 35, 35, .25);
+    border-radius: 50%;
+    inset: 18px;
+}
+
+.entry-ring::after {
+    inset: 42px;
+    border-style: solid;
+    border-color: rgba(255, 0, 0, .12);
+    animation: ringRotate 16s linear infinite reverse;
+}
+
+@keyframes ringRotate {
+    to { transform: rotate(360deg); }
+}
+
+.entry-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 24px;
+}
+
+.entry-kicker {
+    color: #a83232;
+    font-size: 10px;
+    letter-spacing: 6px;
+    margin-bottom: 18px;
+    text-shadow: 0 0 12px rgba(255, 0, 0, .6);
+    animation: fadeDown 1s ease both;
+}
+
+.entry-title {
+    color: #fff;
+    font-size: clamp(27px, 6vw, 48px);
+    font-weight: 900;
+    letter-spacing: clamp(5px, 1.5vw, 12px);
+    text-shadow: 0 0 12px rgba(255, 0, 0, .55), 0 0 35px rgba(180, 0, 0, .5);
+    margin-bottom: 12px;
+    animation: entryTitlePulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes entryTitlePulse {
+    from { text-shadow: 0 0 8px rgba(255, 0, 0, .35), 0 0 22px rgba(180, 0, 0, .25); }
+    to { text-shadow: 0 0 16px rgba(255, 0, 0, .9), 0 0 42px rgba(180, 0, 0, .7); }
+}
+
+.entry-subtitle {
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 38px;
+    animation: fadeUp 1.2s ease .2s both;
+}
+
+.portal {
+    position: relative;
+    width: 190px;
+    height: 68px;
+    border: 1px solid #ff2424;
+    border-radius: 4px;
+    background: linear-gradient(135deg, rgba(70, 0, 0, .72), rgba(8, 0, 0, .96));
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 8px;
+    padding-left: 8px;
     cursor: pointer;
-
+    overflow: hidden;
     box-shadow:
-        0 0 10px #ff0000,
-        0 0 25px #ff0000,
-        inset 0 0 15px #ff0000;
-
+        0 0 12px rgba(255, 0, 0, .65),
+        0 0 35px rgba(255, 0, 0, .28),
+        inset 0 0 18px rgba(255, 0, 0, .16);
     animation: portalGlow 2s infinite alternate;
-    transition: .3s;
+    transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+}
+
+.portal::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 80%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.24), transparent);
+    transform: skewX(-25deg);
+    animation: portalShine 3.2s ease-in-out infinite;
+}
+
+.portal::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(255, 80, 80, .25);
+    pointer-events: none;
+}
+
+@keyframes portalShine {
+    0%, 35% { left: -120%; }
+    75%, 100% { left: 150%; }
 }
 
 .portal:hover {
-    transform: scale(1.1);
-    box-shadow:
-        0 0 20px #ff0000,
-        0 0 45px #ff0000,
-        inset 0 0 25px #ff0000;
+    transform: translateY(-4px) scale(1.06);
+    background: linear-gradient(135deg, rgba(150, 0, 0, .85), rgba(20, 0, 0, .98));
+    box-shadow: 0 0 22px red, 0 0 65px rgba(255, 0, 0, .55), inset 0 0 25px rgba(255, 0, 0, .25);
 }
 
 @keyframes portalGlow {
     from {
-        box-shadow:
-            0 0 8px #ff0000,
-            inset 0 0 8px #ff0000;
+        box-shadow: 0 0 8px rgba(255, 0, 0, .5), 0 0 22px rgba(255, 0, 0, .2), inset 0 0 10px rgba(255, 0, 0, .12);
     }
     to {
-        box-shadow:
-            0 0 25px #ff0000,
-            0 0 45px #ff0000,
-            inset 0 0 20px #ff0000;
+        box-shadow: 0 0 18px rgba(255, 0, 0, .9), 0 0 42px rgba(255, 0, 0, .4), inset 0 0 22px rgba(255, 0, 0, .22);
     }
 }
+
+.entry-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #702020;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 25px;
+}
+
+.entry-status span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ff2020;
+    box-shadow: 0 0 10px #f00;
+    animation: statusBlink 1.2s infinite;
+}
+
+@keyframes statusBlink {
+    50% { opacity: .25; }
+}
+
+.entry-particle {
+    position: absolute;
+    z-index: 1;
+    bottom: -12px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #ff2424;
+    box-shadow: 0 0 8px 2px rgba(255, 0, 0, .8);
+    opacity: 0;
+    pointer-events: none;
+    animation: entryFloat linear infinite;
+}
+
+@keyframes entryFloat {
+    0% { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; }
+    15% { opacity: .85; }
+    85% { opacity: .55; }
+    100% { transform: translate3d(35px, -110vh, 0) scale(1.2); opacity: 0; }
+}
+
+@media (max-width: 600px) {
+    .entry-ring { width: 88vw; }
+    .entry-kicker { letter-spacing: 4px; }
+    .entry-subtitle { letter-spacing: 2px; }
+}
+
 
 /* =========================
    ORIGINAL SECOND SCREEN
@@ -218,7 +416,7 @@ body {
     visibility: hidden;
 }
 
-/* =========================
+    /* =========================
    THIRD SCREEN - SECURITY PORTAL
 ========================= */
 
@@ -602,9 +800,23 @@ body {
 
 <body>
 
-<!-- FIRST SCREEN -->
+<!-- FIRST SCREEN - RED/BLACK INTRO -->
 <div id="screen1">
-    <button class="portal" onclick="enterSite()">ENTER</button>
+    <div class="entry-ambient"></div>
+    <div class="entry-ring"></div>
+
+    <div class="entry-content">
+        <div class="entry-kicker">// SECURE CONNECTION // ESTABLISHED //</div>
+        <div class="entry-title">MASTER JINRO</div>
+        <div class="entry-subtitle">A PRIVATE DIGITAL EXPERIENCE</div>
+
+        <button class="portal" onclick="enterSite()">ENTER</button>
+
+        <div class="entry-status">
+            <span></span>
+            SYSTEM ONLINE // AWAITING AUTHORIZATION
+        </div>
+    </div>
 </div>
 
 <!-- SECOND SCREEN -->
@@ -740,6 +952,26 @@ body {
    FIRST SCREEN TRANSITION
 ========================= */
 
+function createEntryParticles() {
+    const screen = document.getElementById("screen1");
+
+    if (screen.querySelector(".entry-particle")) return;
+
+    for (let i = 0; i < 42; i++) {
+        const particle = document.createElement("span");
+        particle.className = "entry-particle";
+        particle.style.left = Math.random() * 100 + "%";
+
+        const size = 1 + Math.random() * 3;
+        particle.style.width = size + "px";
+        particle.style.height = size + "px";
+        particle.style.animationDuration = (7 + Math.random() * 10) + "s";
+        particle.style.animationDelay = (Math.random() * 8) + "s";
+
+        screen.appendChild(particle);
+    }
+}
+
 function enterSite() {
 
     const screen1 = document.getElementById("screen1");
@@ -749,6 +981,7 @@ function enterSite() {
         document.documentElement.requestFullscreen().catch(() => {});
     }
 
+    createEntryParticles();
     screen1.classList.add("hidden");
 
     setTimeout(() => {
@@ -934,4 +1167,4 @@ function retryQuestion() {
 </script>
 
 </body>
-</html>
+</html>    
