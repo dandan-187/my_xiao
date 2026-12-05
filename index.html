@@ -1081,6 +1081,113 @@ body {
     background: rgba(255,0,0,.2);
 }
 
+
+/* SECOND BOX - WHAT IS REALLY HAPPENING */
+#jinroStatus {
+    position: fixed;
+    inset: 0;
+    z-index: 51;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 24px 14px;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 50% 15%, rgba(150,0,0,.22), transparent 55%),
+        rgba(0,0,0,.97);
+}
+#jinroStatus::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, transparent 0 4px, rgba(255,0,0,.025) 5px);
+}
+.jinro-status-card {
+    position: relative;
+    z-index: 1;
+    width: min(850px, 96vw);
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: clamp(22px, 4vw, 42px);
+    border: 1px solid rgba(255,35,35,.78);
+    background: linear-gradient(145deg, rgba(20,0,0,.97), rgba(2,0,0,.98) 55%, rgba(18,0,0,.96));
+    box-shadow: 0 0 25px rgba(255,0,0,.28), 0 0 70px rgba(150,0,0,.15), inset 0 0 35px rgba(255,0,0,.06);
+    backdrop-filter: blur(8px);
+}
+.jinro-status-kicker {
+    color: #ff5555;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 12px red;
+}
+.jinro-status-title {
+    color: #fff;
+    text-align: center;
+    font-size: clamp(25px, 5vw, 42px);
+    letter-spacing: clamp(2px, .8vw, 7px);
+    line-height: 1.2;
+    margin-bottom: 8px;
+    text-shadow: 0 0 12px red, 0 0 32px rgba(255,0,0,.55);
+}
+.jinro-status-subtitle {
+    color: #a94444;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+.jinro-status-line {
+    height: 1px;
+    margin: 0 auto 24px;
+    background: linear-gradient(90deg, transparent, #ff2424, transparent);
+    box-shadow: 0 0 12px red;
+}
+.jinro-status-copy {
+    color: #d8d0d0;
+    font-size: clamp(12px, 1.8vw, 14px);
+    line-height: 2;
+    letter-spacing: .35px;
+    overflow-wrap: anywhere;
+}
+.jinro-status-copy p { margin: 0 0 17px; }
+.jinro-status-copy strong { color: #ff6666; font-weight: 700; }
+.jinro-status-warning {
+    margin-top: 22px;
+    padding: 13px 15px;
+    border-left: 2px solid #ff2424;
+    color: #ff7777;
+    background: rgba(120,0,0,.13);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    line-height: 1.9;
+}
+.jinro-status-return {
+    display: block;
+    width: 155px;
+    height: 46px;
+    margin: 25px auto 0;
+    border: 1px solid #ff2424;
+    border-radius: 30px;
+    color: #ff5555;
+    background: rgba(255,0,0,.08);
+    font-weight: bold;
+    letter-spacing: 4px;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(255,0,0,.25);
+    transition: .3s;
+}
+.jinro-status-return:hover {
+    transform: scale(1.06);
+    color: #fff;
+    background: rgba(255,0,0,.2);
+    box-shadow: 0 0 28px rgba(255,0,0,.5);
+}
+.portal-tile[onclick] { cursor: pointer; }
+
 </style>
 </head>
 
@@ -1203,7 +1310,7 @@ body {
         </div>
         <div class="portal-grid">
             <div class="portal-tile" onclick="openJinProfile()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openJinProfile()"><span>JIN</span></div>
-            <div class="portal-tile"><span>BOX 02</span></div>
+            <div class="portal-tile" onclick="openJinroStatus()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openJinroStatus()"><span>WHAT IS REALLY HAPPENING?</span></div>
             <div class="portal-tile"><span>BOX 03</span></div>
             <div class="portal-tile"><span>BOX 04</span></div>
             <div class="portal-tile"><span>BOX 05</span></div>
@@ -1236,6 +1343,36 @@ body {
             <div class="jin-accent">Humility</div>
         </div>
         <button class="jin-profile-return" onclick="closeJinProfile()">RETURN</button>
+    </div>
+</div>
+
+
+<!-- SECOND MAIN PORTAL BOX - WHAT IS REALLY HAPPENING -->
+<div id="jinroStatus">
+    <div class="jinro-status-card">
+        <div class="jinro-status-kicker"></div>
+        <h1 class="jinro-status-title">WHAT IS REALLY HAPPENING?</h1>
+        <div class="jinro-status-subtitle"></div>
+        <div class="jinro-status-line"></div>
+
+        <div class="jinro-status-copy">
+            <p>Jinro is currently going through a period of severe emotional and mental distress because of the weight of everything happening around him. Almost every night, especially at 2:00 AM, he is overwhelmed by relentless thoughts, worry, anxiety, and anger about his situation. He chooses to remain silent and deal with his struggles alone, hoping to return to the people he loves once he feels okay and like himself again. He does not want others to see how much he is struggling.</p>
+
+            <p>He finds it difficult to return to his former self after feeling mistreated and taken advantage of by people around him. For a long time, he felt that his genuine nature was never appreciated. That resentment has awakened a darker side of his character: a side consumed by thoughts of revenge and the desire to make those who hurt him understand the pain they caused.</p>
+
+            <p>In this fictional storyline, Jinro is also dealing with intense anger toward his company and some coworkers. He has been thinking about retaliation and recognizes that acting on those thoughts could have serious consequences for him and others. The conflict between his anger and his awareness of those consequences is becoming a central part of his story.</p>
+
+            <p>He has reportedly been admitted to the hospital twice after his health deteriorated. Lack of sleep, dehydration, and not eating properly have left him physically weak. He is now unwell and trying to recover, while struggling to manage the anger and resentment that have taken over much of his thinking.</p>
+
+            <p>Even Jinro himself is frightened by how difficult it has become to feel like his old self. He feels as though this newer, colder version of him is slowly taking over. He is fixated on revenge and on the idea of seeing the people who mistreated him suffer, believing that this would finally give him satisfaction.</p>
+
+            <p>When these thoughts become overwhelming, he feels restless and unable to sleep. His mind fills with disturbing images and thoughts of violence. These thoughts reflect the depth of his distress, but they do not have to define what he chooses to do. The struggle is between the person he used to be, the anger he is carrying, and the possibility of finding a way forward without destroying his own future.</p>
+
+            <p>In short, Jinro is facing a heavy personal struggle that may take a long time to overcome. He experiences constant worry, overthinking, anxiety, emotional numbness, and a deep desire for revenge. For now, he continues going to work while trying to recover and make sense of what is happening inside him. He understands that his choices could carry serious consequences, and the direction of his story depends on whether he can regain control before his anger takes over.</p>
+        </div>
+
+        <div class="jinro-status-warning">FICTIONAL CHARACTER NOTE: This page presents Jinro's inner conflict as a dark narrative. It does not endorse harming anyone, threatening coworkers, or using technical skills to retaliate.</div>
+        <button class="jinro-status-return" onclick="closeJinroStatus()">RETURN</button>
     </div>
 </div>
 
@@ -1512,6 +1649,16 @@ function openJinProfile() {
 
 function closeJinProfile() {
     document.getElementById("jinProfile").style.display = "none";
+}
+
+
+/* SECOND MAIN PORTAL BOX CONTROLS */
+function openJinroStatus() {
+    document.getElementById("jinroStatus").style.display = "flex";
+}
+
+function closeJinroStatus() {
+    document.getElementById("jinroStatus").style.display = "none";
 }
 
 </script>
