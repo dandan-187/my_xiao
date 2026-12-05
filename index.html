@@ -1231,6 +1231,53 @@ body {
 }
 .ikaw-return:hover { transform:scale(1.06); color:#fff; background:rgba(255,0,0,.2); box-shadow:0 0 28px rgba(255,0,0,.5); }
 
+
+
+/* FOURTH BOX - XIAO VIDEO / FUTURE BOX NOTICES */
+#xiaoVideoPage, #comingSoonPage {
+    position: fixed; inset: 0; z-index: 53; display: none;
+    align-items: center; justify-content: center; overflow-y: auto;
+    padding: 24px 14px; color: #fff;
+    background: radial-gradient(ellipse at 50% 12%, rgba(150,0,0,.24), transparent 56%), linear-gradient(145deg,#080000,#000 58%,#100000);
+}
+#xiaoVideoPage::before, #comingSoonPage::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
+}
+.portal-extra-card {
+    position: relative; z-index: 1; width: min(760px,96vw);
+    max-height: 92vh; overflow-y: auto; padding: clamp(22px,4vw,38px);
+    border: 1px solid rgba(255,35,35,.78);
+    background: linear-gradient(145deg,rgba(20,0,0,.97),rgba(2,0,0,.98) 55%,rgba(18,0,0,.96));
+    box-shadow: 0 0 25px rgba(255,0,0,.28),0 0 70px rgba(150,0,0,.15),inset 0 0 35px rgba(255,0,0,.06);
+    backdrop-filter: blur(8px); text-align: center;
+}
+.portal-extra-note {
+    color: #ff7777; font-size: 10px; letter-spacing: 2px;
+    line-height: 1.9; margin: 0 auto 22px; max-width: 620px;
+}
+.portal-extra-title {
+    color: #fff; font-size: clamp(25px,5vw,40px); letter-spacing: 6px;
+    margin-bottom: 12px; text-shadow: 0 0 12px red,0 0 32px rgba(255,0,0,.55);
+}
+.xiao-video {
+    display: block; width: min(560px,100%); max-height: 55vh;
+    margin: 0 auto; object-fit: contain; background: #000;
+    border: 1px solid rgba(255,35,35,.65);
+    box-shadow: 0 0 22px rgba(255,0,0,.25),0 0 45px rgba(255,0,0,.12);
+}
+.portal-extra-message {
+    color: #ddd; font-size: 13px; line-height: 2;
+    letter-spacing: 1.5px; margin: 18px auto 4px;
+}
+.portal-extra-return {
+    width: 155px; height: 46px; margin: 25px auto 0;
+    border: 1px solid #ff2424; border-radius: 30px; color: #ff5555;
+    background: rgba(255,0,0,.08); font-weight: bold; letter-spacing: 4px;
+    cursor: pointer; box-shadow: 0 0 18px rgba(255,0,0,.25); transition: .3s;
+}
+.portal-extra-return:hover { transform: scale(1.06); color: #fff; background: rgba(255,0,0,.2); box-shadow: 0 0 28px rgba(255,0,0,.5); }
+
 </style>
 </head>
 
@@ -1252,7 +1299,7 @@ body {
 
         <div class="entry-status">
             <span></span>
-            SYSTEM ONLINE // AWAITING AUTHORIZATION
+            SYSTEM ONLINE // YOU'RE SAFE DON'T WORRY
         </div>
     </div>
 </div>
@@ -1269,7 +1316,7 @@ body {
     <div class="content">
 
         <div class="transmission">
-            // PRIVATE TRANSMISSION //
+            // FOR YOU //
         </div>
 
         <div class="message">
@@ -1348,16 +1395,16 @@ body {
     <div class="portal-particles" id="portalParticles"></div>
     <div class="main-portal-inner">
         <div class="main-portal-heading">
-            <div class="eyebrow">// MASTER JINRO // PRIVATE ACCESS //</div>
+            <div class="eyebrow">// MASTER JINRO // </div>
             <h2>MAIN PORTAL</h2>
         </div>
         <div class="portal-grid">
             <div class="portal-tile" onclick="openJinProfile()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openJinProfile()"><span>JIN</span></div>
             <div class="portal-tile" onclick="openJinroStatus()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openJinroStatus()"><span>WHAT IS REALLY HAPPENING?</span></div>
             <div class="portal-tile" onclick="openIkawPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openIkawPage()"><span>IKAW</span></div>
-            <div class="portal-tile"><span>BOX 04</span></div>
-            <div class="portal-tile"><span>BOX 05</span></div>
-            <div class="portal-tile"><span>BOX 06</span></div>
+            <div class="portal-tile" onclick="openXiaoVideo()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openXiaoVideo()"><span>☺️</span></div>
+            <div class="portal-tile" onclick="openComingSoon()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openComingSoon()"><span>MORE TO COME</span></div>
+            <div class="portal-tile" onclick="openComingSoon()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openComingSoon()"><span>MORE TO COME</span></div>
         </div>
     </div>
 </div>
@@ -1366,7 +1413,7 @@ body {
 <!-- JIN PROFILE PAGE -->
 <div id="jinProfile">
     <div class="jin-profile-card">
-        <div class="jin-profile-eyebrow">// MASTER JINRO // PERSONAL PROFILE //</div>
+        <div class="jin-profile-eyebrow"></div>
         <h1 class="jin-profile-name">Jinro</h1>
         <div class="jin-profile-details">
             <div>September 24, 2001</div>
@@ -1505,6 +1552,21 @@ body {
             and I truly believe a bright tomorrow and a joyful future are waiting for all of us😊</p>
         </div>
         <button class="ikaw-return" onclick="closeIkawPage()">RETURN</button>
+    </div>
+</div>
+
+
+<!-- FOURTH MAIN PORTAL BOX - XIAO VIDEO -->
+<div id="xiaoVideoPage" style="flex-direction: column;">
+    <video class="xiao-video" src="xiao.mp4" autoplay loop muted playsinline preload="auto"></video>
+    <button class="portal-extra-return" onclick="closeXiaoVideo()">RETURN</button>
+</div>
+
+<!-- COMING SOON MESSAGE FOR THE OTHER PORTAL BOXES -->
+<div id="comingSoonPage">
+    <div class="portal-extra-card">
+        <div class="portal-extra-message" id="comingSoonMessage">VISIT AGAIN SOON☺️</div>
+        <button class="portal-extra-return" onclick="closeComingSoon()">RETURN</button>
     </div>
 </div>
 
@@ -1801,6 +1863,34 @@ function openIkawPage() {
 
 function closeIkawPage() {
     document.getElementById("ikawPage").style.display = "none";
+}
+
+
+/* FOURTH, FIFTH AND SIXTH MAIN PORTAL BOX CONTROLS */
+function openXiaoVideo() {
+    const page = document.getElementById("xiaoVideoPage");
+    const video = page.querySelector("video");
+    page.style.display = "flex";
+    video.currentTime = 0;
+    const playback = video.play();
+    if (playback && typeof playback.catch === "function") playback.catch(() => {});
+}
+
+function closeXiaoVideo() {
+    const page = document.getElementById("xiaoVideoPage");
+    const video = page.querySelector("video");
+    video.pause();
+    video.currentTime = 0;
+    page.style.display = "none";
+}
+
+function openComingSoon() {
+    document.getElementById("comingSoonMessage").textContent = "VISIT AGAIN SOON☺️";
+    document.getElementById("comingSoonPage").style.display = "flex";
+}
+
+function closeComingSoon() {
+    document.getElementById("comingSoonPage").style.display = "none";
 }
 
 </script>
