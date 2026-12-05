@@ -974,7 +974,7 @@ body {
     background:linear-gradient(115deg,transparent 45%,rgba(255,50,50,.12),transparent 55%);
     transform:translateX(-55%); animation:tileSweep 6s linear infinite;
 }
-.portal-tile span { position:relative; z-index:1; color:#ff5555; font-size:12px; letter-spacing:5px; }
+.portal-tile span { position:relative; z-index:1; display:flex; align-items:center; justify-content:center; width:100%; height:100%; padding:0 12px; text-align:center; color:#ff5555; font-size:12px; letter-spacing:5px; line-height:1.6; }
 @keyframes tileFloat { from { transform:translateY(0); } to { transform:translateY(-8px); } }
 @keyframes tileSweep { to { transform:translateX(55%); } }
 @media(max-width:650px) {
@@ -1188,6 +1188,49 @@ body {
 }
 .portal-tile[onclick] { cursor: pointer; }
 
+
+/* THIRD BOX - IKAW */
+#ikawPage {
+    position: fixed; inset: 0; z-index: 52; display: none;
+    align-items: center; justify-content: center; overflow-y: auto;
+    padding: 24px 14px; color: #fff;
+    background: radial-gradient(ellipse at 50% 12%, rgba(150,0,0,.24), transparent 56%), linear-gradient(145deg,#080000,#000 58%,#100000);
+}
+#ikawPage::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
+}
+.ikaw-card {
+    position: relative; z-index: 1; width: min(850px,96vw); max-height: 92vh;
+    overflow-y: auto; padding: clamp(22px,4vw,42px);
+    border: 1px solid rgba(255,35,35,.78);
+    background: linear-gradient(145deg,rgba(20,0,0,.97),rgba(2,0,0,.98) 55%,rgba(18,0,0,.96));
+    box-shadow: 0 0 25px rgba(255,0,0,.28),0 0 70px rgba(150,0,0,.15),inset 0 0 35px rgba(255,0,0,.06);
+    backdrop-filter: blur(8px);
+}
+.ikaw-kicker { color:#ff5555; text-align:center; font-size:10px; letter-spacing:5px; margin-bottom:12px; text-shadow:0 0 12px red; }
+.ikaw-title {
+    color:#fff; text-align:center; font-size:clamp(36px,7vw,58px);
+    letter-spacing:9px; line-height:1.2; margin-bottom:24px;
+    text-shadow:0 0 12px red,0 0 32px rgba(255,0,0,.55);
+}
+.ikaw-divider { height:1px; margin:22px auto; background:linear-gradient(90deg,transparent,#ff2424,transparent); box-shadow:0 0 12px red; }
+.ikaw-copy { color:#e2dada; font-size:clamp(13px,1.9vw,15px); line-height:2.05; letter-spacing:.25px; overflow-wrap:anywhere; }
+.ikaw-copy p { margin:0 0 19px; }
+.ikaw-copy .ikaw-emphasis {
+    display:block; margin:28px 0; color:#ff6262; text-align:center;
+    font-size:clamp(17px,3vw,22px); line-height:1.7; font-weight:800;
+    letter-spacing:.7px; text-shadow:0 0 14px rgba(255,0,0,.45);
+}
+.ikaw-copy .ikaw-english { color:#fff; font-weight:600; }
+.ikaw-return {
+    display:block; width:155px; height:46px; margin:25px auto 0;
+    border:1px solid #ff2424; border-radius:30px; color:#ff5555;
+    background:rgba(255,0,0,.08); font-weight:bold; letter-spacing:4px;
+    cursor:pointer; box-shadow:0 0 18px rgba(255,0,0,.25); transition:.3s;
+}
+.ikaw-return:hover { transform:scale(1.06); color:#fff; background:rgba(255,0,0,.2); box-shadow:0 0 28px rgba(255,0,0,.5); }
+
 </style>
 </head>
 
@@ -1311,7 +1354,7 @@ body {
         <div class="portal-grid">
             <div class="portal-tile" onclick="openJinProfile()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openJinProfile()"><span>JIN</span></div>
             <div class="portal-tile" onclick="openJinroStatus()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openJinroStatus()"><span>WHAT IS REALLY HAPPENING?</span></div>
-            <div class="portal-tile"><span>BOX 03</span></div>
+            <div class="portal-tile" onclick="openIkawPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openIkawPage()"><span>IKAW</span></div>
             <div class="portal-tile"><span>BOX 04</span></div>
             <div class="portal-tile"><span>BOX 05</span></div>
             <div class="portal-tile"><span>BOX 06</span></div>
@@ -1350,9 +1393,9 @@ body {
 <!-- SECOND MAIN PORTAL BOX - WHAT IS REALLY HAPPENING -->
 <div id="jinroStatus">
     <div class="jinro-status-card">
-        <div class="jinro-status-kicker"></div>
+        <div class="jinro-status-kicker">// PRIVATE CHARACTER FILE // RESTRICTED //</div>
         <h1 class="jinro-status-title">WHAT IS REALLY HAPPENING?</h1>
-        <div class="jinro-status-subtitle"></div>
+        <div class="jinro-status-subtitle">JINRO // CURRENT STATE // FICTIONAL TEST PROFILE</div>
         <div class="jinro-status-line"></div>
 
         <div class="jinro-status-copy">
@@ -1360,19 +1403,87 @@ body {
 
             <p>He finds it difficult to return to his former self after feeling mistreated and taken advantage of by people around him. For a long time, he felt that his genuine nature was never appreciated. That resentment has awakened a darker side of his character: a side consumed by thoughts of revenge and the desire to make those who hurt him understand the pain they caused.</p>
 
-            <p>He's also dealing with intense anger toward his company and some coworkers. He has been thinking about retaliation and recognizes that acting on those thoughts could have serious consequences for him and others. The conflict between his anger and his awareness of those consequences is becoming a central part of his plan.</p>
+            <p>In this fictional storyline, Jinro is also dealing with intense anger toward his company and some coworkers. He has been thinking about retaliation and recognizes that acting on those thoughts could have serious consequences for him and others. The conflict between his anger and his awareness of those consequences is becoming a central part of his story.</p>
 
             <p>He has reportedly been admitted to the hospital twice after his health deteriorated. Lack of sleep, dehydration, and not eating properly have left him physically weak. He is now unwell and trying to recover, while struggling to manage the anger and resentment that have taken over much of his thinking.</p>
 
-            <p>Even himself is frightened by how difficult it has become to feel like his old self. He feels as though this newer, colder version of him is slowly taking over. He is fixated on revenge and on the idea of seeing the people who mistreated him suffer, believing that this would finally give him satisfaction.</p>
+            <p>Even Jinro himself is frightened by how difficult it has become to feel like his old self. He feels as though this newer, colder version of him is slowly taking over. He is fixated on revenge and on the idea of seeing the people who mistreated him suffer, believing that this would finally give him satisfaction.</p>
 
             <p>When these thoughts become overwhelming, he feels restless and unable to sleep. His mind fills with disturbing images and thoughts of violence. These thoughts reflect the depth of his distress, but they do not have to define what he chooses to do. The struggle is between the person he used to be, the anger he is carrying, and the possibility of finding a way forward without destroying his own future.</p>
 
-            <p>In short he's is facing a heavy personal struggle that may take a long time to overcome. He experiences constant worry, overthinking, anxiety, emotional numbness, and a deep desire for revenge. For now, he continues going to work while trying to recover and make sense of what is happening inside him. He understands that his choices could carry serious consequences, He knows that all his plans have a consequence, and he also knows what he is doing😊</p>
+            <p>In short, Jinro is facing a heavy personal struggle that may take a long time to overcome. He experiences constant worry, overthinking, anxiety, emotional numbness, and a deep desire for revenge. For now, he continues going to work while trying to recover and make sense of what is happening inside him. He understands that his choices could carry serious consequences, and the direction of his story depends on whether he can regain control before his anger takes over.</p>
         </div>
 
-        <div class="jinro-status-warning">He needs help, but he doesn't want others to know how horrifying and heavy what he's going through is, or how chaotic the thoughts running through his mind are.</div>
+        <div class="jinro-status-warning">FICTIONAL CHARACTER NOTE: This page presents Jinro's inner conflict as a dark narrative. It does not endorse harming anyone, threatening coworkers, or using technical skills to retaliate.</div>
         <button class="jinro-status-return" onclick="closeJinroStatus()">RETURN</button>
+    </div>
+</div>
+
+
+<!-- THIRD MAIN PORTAL BOX - IKAW -->
+<div id="ikawPage">
+    <div class="ikaw-card">
+        <div class="ikaw-kicker">// A MESSAGE FOR YOU // PRIVATE LETTER //</div>
+        <h1 class="ikaw-title">IKAW</h1>
+        <div class="ikaw-divider"></div>
+        <div class="ikaw-copy">
+            <p><strong>IKAW, OO IKAW.</strong> Kung nakarating ka hanggang dito, maraming salamat. 😊<br>
+            Nais ko sanang sabihin ang totoong pangalan mo, ngunit ayokong matakot ka, Xiao. 😊</p>
+
+            <p><strong>Ikaw, oo ikaw, kamusta ka na?</strong><br>
+            Alam mo, sa tuwing sumasagi ka sa isip ko, nais kitang makausap at marinig. Ngunit ang sarili ko ay hindi pa makalaya sa kulungang dulot ng pagnanais na maramdaman ang pagkakakuntento sa paghihiganti laban sa mga taong mapang-abuso at walang puso. 😊</p>
+
+            <p>Sana makinig ka sa mga sinasabi niya. Lahat ng iyon ay para sa'yo. 😊</p>
+
+            <p>Huwag mong hayaang malason ang isip mo ng mga nakikita mo.<br>
+            Huwag mong hayaang baguhin ng paligid mo ang iyong mga paniniwala at nararamdaman.<br>
+            Mas makinig ka sa nararamdaman mo.</p>
+
+            <p>Huwag mo sanang madaliin ang buhay. Huwag ka sanang magmadali.<br>
+            Pansamantala lamang ang kaligayahang nakukuha sa mga bagay na minamadali. Kapag ninais mong makuha agad ang mga bagay na gusto mo at hindi ka makapag-hintay, mabilis din itong maaaring mawala.</p>
+
+            <p class="ikaw-emphasis">WAITING IS BETTER THAN FORCING THINGS TO HAPPEN.</p>
+
+            <p>Nawa'y panghawakan mo sana ang lahat ng ito.</p>
+
+            <p>Isang beses lang tayo mabubuhay sa mundong ito. Maglalaho rin tayo sa mundong ibabaw at makakalimutan din tayo ng lahat.<br>
+            May hangganan ang lahat. May katapusan.<br>
+            Kung sino tayo at kung ano man ang pinagdaraanan natin, lahat ng ito ay may hangganan.<br>
+            Lahat ng hirap, bigat, at alalahanin ay hindi habang-buhay na mananatili.<br>
+            Lahat ay may hangganan, at nasa atin ang huling desisyon kung paano natin pagagandahin ang kuwento ng buhay natin sa mundong ibabaw.</p>
+
+            <p>Mahal tayo ng Maylikha. May katapusan ang hirap at sakit.</p>
+
+            <div class="ikaw-divider"></div>
+
+            <p><strong>Ikaw, oo ikaw, kamusta ka na, Xiao?</strong><br>
+            I still remember all your advice and reminders sa akin na kumain sa tamang oras, take care of myself, at magpahinga.<br>
+            Ikaw, Xiao, kamusta ka naman?<br>
+            Hirap, noh? Haha. Well, that's how life works, mahal. Mahihirapan, ngunit hindi susuko. At alam ko naman na kaya mo. Siyempre, ikaw pa. 😊</p>
+
+            <p>Kamusta? Kumakain ka rin ba sa tamang oras?<br>
+            Yung ginawa ko sa'yong workout routine na image for daily reminders, remember? Nagagawa mo ba?<br>
+            Please drink plenty of water, at huwag maging madamot sa sarili. Maging masaya.<br>
+            Xiao, mag-ingat ka palagi, ah. 😊</p>
+
+            <p>Your understanding is what I need the most. 😊<br>
+            Alam kong maiintindihan at mararamdaman mo ang lahat, kaya hindi na ako nagpapaliwanag. 😊</p>
+
+            <p>Xiao, thank you. At pangako mo sa akin na magsusuot ka ng toga balang araw, at mag-iingat ka palagi.<br>
+            Hindi natin sigurado kung ano ang mga mangyayari.</p>
+
+            <p><strong>Pero isa lang ang sigurado.</strong></p>
+
+            <p class="ikaw-english">Choosing to be happy is the ultimate, priceless cure for any pain in life.<br>
+            It isn't expensive.<br>
+            It isn't hard.<br>
+            And it's completely free.</p>
+
+            <p class="ikaw-english">Don't deprive yourself of joy.<br>
+            All the hurt and struggles will pass,<br>
+            and I truly believe a bright tomorrow and a joyful future are waiting for all of us. 😊</p>
+        </div>
+        <button class="ikaw-return" onclick="closeIkawPage()">RETURN</button>
     </div>
 </div>
 
@@ -1659,6 +1770,16 @@ function openJinroStatus() {
 
 function closeJinroStatus() {
     document.getElementById("jinroStatus").style.display = "none";
+}
+
+
+/* THIRD MAIN PORTAL BOX CONTROLS */
+function openIkawPage() {
+    document.getElementById("ikawPage").style.display = "flex";
+}
+
+function closeIkawPage() {
+    document.getElementById("ikawPage").style.display = "none";
 }
 
 </script>
