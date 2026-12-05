@@ -975,6 +975,27 @@ body {
     transform:translateX(-55%); animation:tileSweep 6s linear infinite;
 }
 .portal-tile span { position:relative; z-index:1; display:flex; align-items:center; justify-content:center; width:100%; height:100%; padding:0 12px; text-align:center; color:#ff5555; font-size:12px; letter-spacing:5px; line-height:1.6; }
+.comeback-exit {
+    position:relative; align-self:center; margin-top:28px; min-width:230px; min-height:48px;
+    padding:0 24px; overflow:hidden; border:1px solid rgba(255,70,70,.9); border-radius:30px;
+    color:#fff; background:linear-gradient(135deg,rgba(90,0,0,.78),rgba(8,0,0,.96));
+    font-size:11px; font-weight:800; letter-spacing:4px; cursor:pointer;
+    box-shadow:0 0 12px rgba(255,0,0,.45),0 0 28px rgba(255,0,0,.2),inset 0 0 14px rgba(255,0,0,.14);
+    text-shadow:0 0 8px rgba(255,70,70,.8);
+    animation:comebackGlow 2.2s ease-in-out infinite alternate;
+}
+.comeback-exit::before {
+    content:""; position:absolute; top:0; left:-130%; width:75%; height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);
+    transform:skewX(-24deg); animation:comebackShine 3.4s ease-in-out infinite;
+}
+.comeback-exit span { position:relative; z-index:1; }
+.comeback-exit:active { transform:scale(.97); }
+@keyframes comebackGlow {
+    from { box-shadow:0 0 10px rgba(255,0,0,.35),0 0 20px rgba(255,0,0,.14),inset 0 0 12px rgba(255,0,0,.1); }
+    to { box-shadow:0 0 18px rgba(255,30,30,.75),0 0 38px rgba(255,0,0,.35),inset 0 0 18px rgba(255,0,0,.2); }
+}
+@keyframes comebackShine { 0%,35% { left:-130%; } 75%,100% { left:150%; } }
 @keyframes tileFloat { from { transform:translateY(0); } to { transform:translateY(-8px); } }
 @keyframes tileSweep { to { transform:translateX(55%); } }
 @media(max-width:650px) {
@@ -1403,9 +1424,10 @@ body {
             <div class="portal-tile" onclick="openJinroStatus()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openJinroStatus()"><span>WHAT IS REALLY HAPPENING?</span></div>
             <div class="portal-tile" onclick="openIkawPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openIkawPage()"><span>IKAW</span></div>
             <div class="portal-tile" onclick="openXiaoVideo()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openXiaoVideo()"><span>☺️</span></div>
-            <div class="portal-tile" onclick="openFallinVideo()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openFallinVideo()"><span>☺️</span></div>
+            <div class="portal-tile" onclick="openFallinVideo()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openFallinVideo()"><span>MORE TO COME</span></div>
             <div class="portal-tile" onclick="openComingSoon()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openComingSoon()"><span>MORE TO COME</span></div>
         </div>
+        <button class="comeback-exit" type="button" onclick="closePortalSite()"><span>COMEBACK AGAIN SOON</span></button>
     </div>
 </div>
 
@@ -1918,6 +1940,15 @@ function openComingSoon() {
 
 function closeComingSoon() {
     document.getElementById("comingSoonPage").style.display = "none";
+}
+
+function closePortalSite() {
+    window.close();
+    setTimeout(() => {
+        document.body.innerHTML = "";
+        document.documentElement.style.background = "#000";
+        document.body.style.background = "#000";
+    }, 150);
 }
 
 </script>
