@@ -1234,13 +1234,13 @@ body {
 
 
 /* FOURTH BOX - XIAO VIDEO / FUTURE BOX NOTICES */
-#xiaoVideoPage, #comingSoonPage {
+#xiaoVideoPage, #fallinVideoPage, #comingSoonPage {
     position: fixed; inset: 0; z-index: 53; display: none;
     align-items: center; justify-content: center; overflow-y: auto;
     padding: 24px 14px; color: #fff;
     background: radial-gradient(ellipse at 50% 12%, rgba(150,0,0,.24), transparent 56%), linear-gradient(145deg,#080000,#000 58%,#100000);
 }
-#xiaoVideoPage::before, #comingSoonPage::before {
+#xiaoVideoPage::before, #fallinVideoPage::before, #comingSoonPage::before {
     content: ""; position: fixed; inset: 0; pointer-events: none;
     background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
 }
@@ -1299,7 +1299,7 @@ body {
 
         <div class="entry-status">
             <span></span>
-            SYSTEM ONLINE // YOU'RE SAFE DON'T WORRY
+            SYSTEM ONLINE // AWAITING AUTHORIZATION
         </div>
     </div>
 </div>
@@ -1316,7 +1316,7 @@ body {
     <div class="content">
 
         <div class="transmission">
-            // FOR YOU //
+            // PRIVATE TRANSMISSION //
         </div>
 
         <div class="message">
@@ -1395,7 +1395,7 @@ body {
     <div class="portal-particles" id="portalParticles"></div>
     <div class="main-portal-inner">
         <div class="main-portal-heading">
-            <div class="eyebrow">// MASTER JINRO // </div>
+            <div class="eyebrow">// MASTER JINRO // PRIVATE ACCESS //</div>
             <h2>MAIN PORTAL</h2>
         </div>
         <div class="portal-grid">
@@ -1403,7 +1403,7 @@ body {
             <div class="portal-tile" onclick="openJinroStatus()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openJinroStatus()"><span>WHAT IS REALLY HAPPENING?</span></div>
             <div class="portal-tile" onclick="openIkawPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openIkawPage()"><span>IKAW</span></div>
             <div class="portal-tile" onclick="openXiaoVideo()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openXiaoVideo()"><span>☺️</span></div>
-            <div class="portal-tile" onclick="openComingSoon()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openComingSoon()"><span>MORE TO COME</span></div>
+            <div class="portal-tile" onclick="openFallinVideo()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openFallinVideo()"><span>MORE TO COME</span></div>
             <div class="portal-tile" onclick="openComingSoon()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openComingSoon()"><span>MORE TO COME</span></div>
         </div>
     </div>
@@ -1413,7 +1413,7 @@ body {
 <!-- JIN PROFILE PAGE -->
 <div id="jinProfile">
     <div class="jin-profile-card">
-        <div class="jin-profile-eyebrow"></div>
+        <div class="jin-profile-eyebrow">// MASTER JINRO // PERSONAL PROFILE //</div>
         <h1 class="jin-profile-name">Jinro</h1>
         <div class="jin-profile-details">
             <div>September 24, 2001</div>
@@ -1557,12 +1557,22 @@ body {
 
 
 <!-- FOURTH MAIN PORTAL BOX - XIAO VIDEO -->
-<div id="xiaoVideoPage" style="flex-direction: column;">
-    <video class="xiao-video" src="xiao.mp4" autoplay loop playsinline preload="auto"></video>
-    <button class="portal-extra-return" onclick="closeXiaoVideo()">RETURN</button>
+<div id="xiaoVideoPage">
+    <div class="portal-extra-card">
+        <video class="xiao-video" src="xiao.mp4" autoplay loop playsinline preload="auto"></video>
+        <button class="portal-extra-return" onclick="closeXiaoVideo()">RETURN</button>
+    </div>
 </div>
 
-<!-- COMING SOON MESSAGE FOR THE OTHER PORTAL BOXES -->
+<!-- FIFTH MAIN PORTAL BOX - FALLIN VIDEO -->
+<div id="fallinVideoPage">
+    <div class="portal-extra-card">
+        <video class="xiao-video" src="fallin.mp4" autoplay loop playsinline preload="auto"></video>
+        <button class="portal-extra-return" onclick="closeFallinVideo()">RETURN</button>
+    </div>
+</div>
+
+<!-- COMING SOON MESSAGE FOR THE SIXTH PORTAL BOX -->
 <div id="comingSoonPage">
     <div class="portal-extra-card">
         <div class="portal-extra-message" id="comingSoonMessage">VISIT AGAIN SOON☺️</div>
@@ -1878,6 +1888,23 @@ function openXiaoVideo() {
 
 function closeXiaoVideo() {
     const page = document.getElementById("xiaoVideoPage");
+    const video = page.querySelector("video");
+    video.pause();
+    video.currentTime = 0;
+    page.style.display = "none";
+}
+
+function openFallinVideo() {
+    const page = document.getElementById("fallinVideoPage");
+    const video = page.querySelector("video");
+    page.style.display = "flex";
+    video.currentTime = 0;
+    const playback = video.play();
+    if (playback && typeof playback.catch === "function") playback.catch(() => {});
+}
+
+function closeFallinVideo() {
+    const page = document.getElementById("fallinVideoPage");
     const video = page.querySelector("video");
     video.pause();
     video.currentTime = 0;
