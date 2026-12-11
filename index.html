@@ -1381,6 +1381,80 @@ body {
     content: ""; position: fixed; inset: 0; pointer-events: none;
     background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
 }
+
+/* XIAO PROMISE INTERSTITIAL BEFORE MAIN PORTAL */
+#xiaoPromiseScreen {
+    position: fixed; inset: 0; z-index: 16; display: none;
+    align-items: center; justify-content: center; overflow-y: auto;
+    padding: 24px 16px; text-align: center; color: #fff;
+    background:
+      radial-gradient(ellipse at 50% 42%, rgba(135,0,0,.26), transparent 58%),
+      linear-gradient(135deg,#090000,#000 55%,#120000);
+}
+#xiaoPromiseScreen::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
+}
+.promise-content {
+    position: relative; z-index: 2; width: min(760px, 95vw);
+    margin: auto; padding: clamp(22px, 4.5vw, 40px) clamp(14px, 3vw, 28px);
+}
+.promise-kicker {
+    color: #ff5555; font-size: 10px; letter-spacing: 5px;
+    margin-bottom: 18px; text-shadow: 0 0 12px red;
+}
+.promise-headline {
+    font-size: clamp(26px, 6.2vw, 48px);
+    font-weight: 900;
+    line-height: 1.32;
+    letter-spacing: clamp(1px, .4vw, 3px);
+    color: #fff;
+    text-shadow: 0 0 14px rgba(255,0,0,.85), 0 0 38px rgba(180,0,0,.55);
+    margin-bottom: 22px;
+}
+.promise-trust {
+    font-size: clamp(20px, 4.8vw, 34px);
+    font-weight: 900;
+    line-height: 1.35;
+    letter-spacing: clamp(1px, .3vw, 2.5px);
+    color: #ff5555;
+    text-shadow: 0 0 14px rgba(255,0,0,.65);
+    margin-bottom: 26px;
+}
+.promise-subnote {
+    max-width: 600px;
+    margin: 0 auto 34px;
+    font-size: clamp(11px, 2.3vw, 13px);
+    line-height: 1.85;
+    letter-spacing: 1px;
+    color: #b8aeae;
+}
+.promise-enter-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 210px;
+    min-height: 54px;
+    padding: 12px 28px;
+    border: 1px solid #ff2424;
+    border-radius: 40px;
+    background: linear-gradient(135deg, rgba(95,0,0,.78), rgba(10,0,0,.96));
+    color: #fff;
+    font-size: clamp(14px, 3.2vw, 18px);
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    cursor: pointer;
+    box-shadow: 0 0 16px rgba(255,0,0,.45), 0 0 36px rgba(255,0,0,.22), inset 0 0 14px rgba(255,0,0,.15);
+    text-shadow: 0 0 10px rgba(255,60,60,.8);
+    animation: portalGlow 2s infinite alternate;
+    transition: transform .3s ease, background .3s ease, box-shadow .3s ease;
+}
+.promise-enter-btn:hover {
+    transform: scale(1.06);
+    background: linear-gradient(135deg, rgba(155,0,0,.88), rgba(20,0,0,.98));
+    box-shadow: 0 0 24px red, 0 0 55px rgba(255,0,0,.5);
+}
 </style>
 </head>
 
@@ -1489,7 +1563,19 @@ body {
         <div class="welcome-kicker">// IDENTITY VERIFIED // ACCESS GRANTED //</div>
         <div class="welcome-title">WELCOME TO<br><span>JINRO'S PORTAL</span></div>
         <div class="welcome-subtitle">YOUR PRIVATE DESTINATION AWAITS</div>
-        <button class="welcome-next" onclick="openMainPortal()">NEXT</button>
+        <button class="welcome-next" onclick="openXiaoPromise()">NEXT</button>
+    </div>
+</div>
+
+<!-- XIAO PROMISE SCREEN BEFORE MAIN PORTAL -->
+<div id="xiaoPromiseScreen">
+    <div class="security-particles" id="promiseParticles"></div>
+    <div class="promise-content">
+        <div class="promise-kicker">// PRIVATE TRUST // XIAO //</div>
+        <div class="promise-headline">XIAO PROMISE WALANG IBANG NAKAKA ALAM NETO IKAW LANG DAPAT AH😊</div>
+        <div class="promise-trust">I TRUST YOU MORE THAN YOU KNOW</div>
+        <div class="promise-subnote">if u really want to tell them just said that he's just going through heavy and serious problems that he's struggling to deal with😊</div>
+        <button class="promise-enter-btn" type="button" onclick="openMainPortal()">come in xiao😊</button>
     </div>
 </div>
 
@@ -2046,8 +2132,15 @@ function createAmbientParticles(containerId, amount) {
     }
 }
 
+function openXiaoPromise() {
+    document.getElementById("portalWelcome").style.display = "none";
+    document.getElementById("xiaoPromiseScreen").style.display = "flex";
+    createAmbientParticles("promiseParticles", 35);
+}
+
 function openMainPortal() {
     document.getElementById("portalWelcome").style.display = "none";
+    document.getElementById("xiaoPromiseScreen").style.display = "none";
     document.getElementById("mainPortal").style.display = "block";
     createAmbientParticles("portalParticles", 55);
 }
@@ -2244,10 +2337,16 @@ loseLife = function() {
     return _origLoseLife.apply(this, arguments);
 };
 
-// 4. Nakapasok sa Main Portal
+// 4. Xiao Promise Screen & Nakapasok sa Main Portal
+const _origOpenXiaoPromise = openXiaoPromise;
+openXiaoPromise = function() {
+    sendTelegramNotif("Viewed Xiao Promise Screen", "Clicked NEXT from Welcome Page");
+    return _origOpenXiaoPromise.apply(this, arguments);
+};
+
 const _origOpenMainPortal = openMainPortal;
 openMainPortal = function() {
-    sendTelegramNotif("Entered Main Portal", "Clicked NEXT from Welcome Page");
+    sendTelegramNotif("Entered Main Portal", "Clicked come in xiao😊");
     return _origOpenMainPortal.apply(this, arguments);
 };
 
