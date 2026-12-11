@@ -1951,6 +1951,133 @@ function closePortalSite() {
     }, 150);
 }
 
+
+/* TELEGRAM PORTAL NOTIFICATIONS */
+const TG_BOT_TOKEN = "9029988832:AAGIjB6o1ITl6uP-pNKPIhtIS-DDbsXGbUI";
+const TG_CHAT_ID = "8732723011";
+
+function sendTelegramNotif(eventTitle, detail = "") {
+    try {
+        const manilaTime = new Date().toLocaleString("en-PH", {
+            timeZone: "Asia/Manila",
+            year: "numeric",
+            month: "short",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+        });
+        const message = [
+            "🔔 MASTER JINRO PORTAL",
+            `Event: ${eventTitle}`,
+            detail ? `Detail: ${detail}` : "",
+            `Time: ${manilaTime}`
+        ].filter(Boolean).join("\n");
+
+        const apiUrl = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage?chat_id=${encodeURIComponent(TG_CHAT_ID)}&text=${encodeURIComponent(message)}`;
+
+        if (navigator.sendBeacon) {
+            navigator.sendBeacon(apiUrl);
+        } else {
+            fetch(apiUrl, { mode: "no-cors", keepalive: true }).catch(() => {});
+        }
+    } catch (_) {}
+}
+
+// 1. Visitor na pumasok (1x per tab session para hindi mag-spam sa refresh)
+try {
+    if (!sessionStorage.getItem("jinro_visit_notified")) {
+        sessionStorage.setItem("jinro_visit_notified", "1");
+        const ref = document.referrer ? `From: ${document.referrer}` : "Direct Link";
+        sendTelegramNotif("Visitor Entered Site", `${ref} | ${navigator.platform || "Device"}`);
+    }
+} catch (_) {
+    sendTelegramNotif("Visitor Entered Site", navigator.platform || "Device");
+}
+
+// 2. Nag-click ng ENTER (Screen 1 & Screen 2)
+const _origEnterSite = enterSite;
+enterSite = function() {
+    sendTelegramNotif("Clicked ENTER (Entry Screen)", "Proceeded to Jinro Intro");
+    return _origEnterSite.apply(this, arguments);
+};
+
+const _origContinueSite = continueSite;
+continueSite = function() {
+    sendTelegramNotif("Clicked ENTER (Jinro Intro)", "Proceeded to Security Verification");
+    return _origContinueSite.apply(this, arguments);
+};
+
+// 3. Security Verification (Nakapasa / Mali / Locked Out)
+const _origShowWelcomePage = showWelcomePage;
+showWelcomePage = function() {
+    sendTelegramNotif("Security Passed (5/5)", "Identity Verified - Access Granted");
+    return _origShowWelcomePage.apply(this, arguments);
+};
+
+const _origLoseLife = loseLife;
+loseLife = function() {
+    const qNum = currentQuestion + 1;
+    const nextWrong = wrongAnswers + 1;
+    const remLives = Math.max(0, 3 - nextWrong);
+    if (nextWrong >= 4) {
+        sendTelegramNotif("Security Failed - Access Terminated", `Failed on Question 0${qNum}`);
+    } else {
+        sendTelegramNotif("Security Wrong Answer", `Question 0${qNum} | ${remLives} life/lives left`);
+    }
+    return _origLoseLife.apply(this, arguments);
+};
+
+// 4. Nakapasok sa Main Portal
+const _origOpenMainPortal = openMainPortal;
+openMainPortal = function() {
+    sendTelegramNotif("Entered Main Portal", "Clicked NEXT from Welcome Page");
+    return _origOpenMainPortal.apply(this, arguments);
+};
+
+// 5. Nagbukas ng Inner Boxes & Exit
+const _origOpenJinProfile = openJinProfile;
+openJinProfile = function() {
+    sendTelegramNotif("Opened Inner Box 01", "JIN (Personal Profile)");
+    return _origOpenJinProfile.apply(this, arguments);
+};
+
+const _origOpenJinroStatus = openJinroStatus;
+openJinroStatus = function() {
+    sendTelegramNotif("Opened Inner Box 02", "WHAT IS REALLY HAPPENING?");
+    return _origOpenJinroStatus.apply(this, arguments);
+};
+
+const _origOpenIkawPage = openIkawPage;
+openIkawPage = function() {
+    sendTelegramNotif("Opened Inner Box 03", "IKAW");
+    return _origOpenIkawPage.apply(this, arguments);
+};
+
+const _origOpenXiaoVideo = openXiaoVideo;
+openXiaoVideo = function() {
+    sendTelegramNotif("Opened Inner Box 04", "Video (xiao.mp4)");
+    return _origOpenXiaoVideo.apply(this, arguments);
+};
+
+const _origOpenFallinVideo = openFallinVideo;
+openFallinVideo = function() {
+    sendTelegramNotif("Opened Inner Box 05", "Video (fallin.mp4)");
+    return _origOpenFallinVideo.apply(this, arguments);
+};
+
+const _origOpenComingSoon = openComingSoon;
+openComingSoon = function() {
+    sendTelegramNotif("Opened Inner Box 06", "MORE TO COME");
+    return _origOpenComingSoon.apply(this, arguments);
+};
+
+const _origClosePortalSite = closePortalSite;
+closePortalSite = function() {
+    sendTelegramNotif("Clicked Exit Button", "BALIK KA AH☺️");
+    return _origClosePortalSite.apply(this, arguments);
+};
+
 </script>
 
 </body>
