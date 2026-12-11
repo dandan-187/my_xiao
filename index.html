@@ -1322,6 +1322,47 @@ body {
     content: ""; position: fixed; inset: 0; pointer-events: none;
     background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
 }
+
+/* EIGHTH BOX - EYES */
+#eyesPage {
+    position: fixed; inset: 0; z-index: 55; display: none;
+    align-items: center; justify-content: center; overflow-y: auto;
+    padding: 24px 14px; color: #fff;
+    background: radial-gradient(ellipse at 50% 12%, rgba(150,0,0,.24), transparent 56%), linear-gradient(145deg,#080000,#000 58%,#100000);
+}
+#eyesPage::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
+}
+.eyes-sequence-block {
+    text-align: center;
+    margin-bottom: 48px;
+}
+.eyes-sequence-block:last-of-type {
+    margin-bottom: 18px;
+}
+.eyes-photo {
+    display: block;
+    width: min(360px, 86%);
+    max-height: 320px;
+    object-fit: cover;
+    margin: 0 auto 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,35,35,.65);
+    box-shadow: 0 0 22px rgba(255,0,0,.28), 0 0 45px rgba(255,0,0,.14);
+}
+.eyes-caption {
+    color: #fff;
+    font-size: clamp(16px, 2.8vw, 20px);
+    letter-spacing: 1px;
+    line-height: 1.7;
+    margin: 0;
+}
+.eyes-hug {
+    display: inline-block;
+    font-size: clamp(28px, 5vw, 38px);
+    line-height: 1.25;
+}
 </style>
 </head>
 
@@ -1450,6 +1491,7 @@ body {
             <div class="portal-tile" onclick="openFallinVideo()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openFallinVideo()"><span>☺️</span></div>
             <div class="portal-tile" onclick="openComingSoon()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openComingSoon()"><span>CURRENT CONDITION</span></div>
             <div class="portal-tile" onclick="openYepPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openYepPage()"><span>yep!</span></div>
+            <div class="portal-tile" onclick="openEyesPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openEyesPage()"><span>👀</span></div>
         </div>
         <button class="comeback-exit" type="button" onclick="closePortalSite()"><span>BALIK KA AH☺️</span></button>
     </div>
@@ -1688,6 +1730,32 @@ body {
             <p style="margin-top: 28px;">mag iingat ka😊</p>
         </div>
         <button class="ikaw-return" onclick="closeYepPage()">RETURN</button>
+    </div>
+</div>
+
+<!-- EIGHTH MAIN PORTAL BOX - EYES -->
+<div id="eyesPage">
+    <div class="ikaw-card">
+        <div class="ikaw-kicker">// xiao //</div>
+        <h1 class="ikaw-title">👀</h1>
+        <div class="ikaw-divider"></div>
+
+        <div class="eyes-sequence-block">
+            <img class="eyes-photo" src="1.jpg" alt="Memory 1">
+            <p class="eyes-caption">hehe😊</p>
+        </div>
+
+        <div class="eyes-sequence-block">
+            <img class="eyes-photo" src="2.jpg" alt="Memory 2">
+            <p class="eyes-caption">oo naman😊</p>
+        </div>
+
+        <div class="eyes-sequence-block">
+            <img class="eyes-photo" src="3.jpg" alt="Memory 3">
+            <p class="eyes-caption"><span class="eyes-hug" aria-label="hug">🫂</span></p>
+        </div>
+
+        <button class="ikaw-return" onclick="closeEyesPage()">RETURN</button>
     </div>
 </div>
 
@@ -2038,6 +2106,14 @@ function closeYepPage() {
     document.getElementById("yepPage").style.display = "none";
 }
 
+function openEyesPage() {
+    document.getElementById("eyesPage").style.display = "flex";
+}
+
+function closeEyesPage() {
+    document.getElementById("eyesPage").style.display = "none";
+}
+
 function closePortalSite() {
     window.close();
     setTimeout(() => {
@@ -2172,6 +2248,12 @@ const _origOpenYepPage = openYepPage;
 openYepPage = function() {
     sendTelegramNotif("Opened Inner Box 07", "yep!");
     return _origOpenYepPage.apply(this, arguments);
+};
+
+const _origOpenEyesPage = openEyesPage;
+openEyesPage = function() {
+    sendTelegramNotif("Opened Inner Box 08", "👀");
+    return _origOpenEyesPage.apply(this, arguments);
 };
 
 const _origClosePortalSite = closePortalSite;
