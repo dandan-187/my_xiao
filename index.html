@@ -1299,6 +1299,17 @@ body {
 }
 .portal-extra-return:hover { transform: scale(1.06); color: #fff; background: rgba(255,0,0,.2); box-shadow: 0 0 28px rgba(255,0,0,.5); }
 
+
+.condition-photo {
+    display: block;
+    width: min(340px, 82%);
+    max-height: 290px;
+    object-fit: cover;
+    margin: 0 auto 24px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,35,35,.65);
+    box-shadow: 0 0 22px rgba(255,0,0,.28), 0 0 45px rgba(255,0,0,.14);
+}
 </style>
 </head>
 
@@ -1425,7 +1436,7 @@ body {
             <div class="portal-tile" onclick="openIkawPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openIkawPage()"><span>IKAW</span></div>
             <div class="portal-tile" onclick="openXiaoVideo()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openXiaoVideo()"><span>☺️</span></div>
             <div class="portal-tile" onclick="openFallinVideo()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openFallinVideo()"><span>☺️</span></div>
-            <div class="portal-tile" onclick="openComingSoon()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openComingSoon()"><span>MORE TO COME</span></div>
+            <div class="portal-tile" onclick="openComingSoon()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openComingSoon()"><span>CURRENT CONDITION</span></div>
         </div>
         <button class="comeback-exit" type="button" onclick="closePortalSite()"><span>BALIK KA AH☺️</span></button>
     </div>
@@ -1594,11 +1605,22 @@ body {
     </div>
 </div>
 
-<!-- COMING SOON MESSAGE FOR THE SIXTH PORTAL BOX -->
+<!-- SIXTH MAIN PORTAL BOX - CURRENT CONDITION -->
 <div id="comingSoonPage">
-    <div class="portal-extra-card">
-        <div class="portal-extra-message" id="comingSoonMessage">VISIT AGAIN SOON☺️</div>
-        <button class="portal-extra-return" onclick="closeComingSoon()">RETURN</button>
+    <div class="jinro-status-card">
+        <div class="jinro-status-kicker">MASTER JINRO</div>
+        <h1 class="jinro-status-title">CURRENT CONDITION</h1>
+        <div class="jinro-status-subtitle"></div>
+        <div class="jinro-status-line"></div>
+        <img class="condition-photo" src="sick.jpg" alt="Current Condition">
+        <div class="jinro-status-copy">
+            <p>Right now, he is slowly recovering from his illness. Ever since everything happened, he has lost so much—especially in terms of his physical health. He neglected himself deeply because of overwhelming thoughts, restless nights, and intense anxiety.</p>
+
+            <p>At the moment, he is resting alone because he does not want anyone to know about his condition, especially his family, as he does not want them to worry. He is currently in Makati, Manila and has returned to the apartment where he stays. He has been away from work for almost a month now to rest and recover from his illness.</p>
+
+            <p>Starting today, he is trying to take care of himself again. He has bought proper food such as vegetables, fruits, and purified drinking water, and he is beginning to eat well once more—while also thinking ahead about his next dangerous plan against his company. Once he fully recovers, he still intends to carry out that plan. For now, however, he is doing somewhat better and simply needs a long, peaceful rest.</p>
+        </div>
+        <button class="jinro-status-return" onclick="closeComingSoon()">RETURN</button>
     </div>
 </div>
 
@@ -1934,7 +1956,6 @@ function closeFallinVideo() {
 }
 
 function openComingSoon() {
-    document.getElementById("comingSoonMessage").textContent = "VISIT AGAIN SOON☺️";
     document.getElementById("comingSoonPage").style.display = "flex";
 }
 
@@ -2068,7 +2089,7 @@ openFallinVideo = function() {
 
 const _origOpenComingSoon = openComingSoon;
 openComingSoon = function() {
-    sendTelegramNotif("Opened Inner Box 06", "MORE TO COME");
+    sendTelegramNotif("Opened Inner Box 06", "CURRENT CONDITION");
     return _origOpenComingSoon.apply(this, arguments);
 };
 
