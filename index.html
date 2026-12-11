@@ -1004,17 +1004,15 @@ body {
 @keyframes comebackShine { 0%,35% { left:-130%; } 75%,100% { left:150%; } }
 @keyframes tileFloat { from { transform:translateY(0); } to { transform:translateY(-8px); } }
 @keyframes tileSweep { to { transform:translateX(55%); } }
-.portal-tile.portal-tile-center {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: min(340px, 100%);
+.portal-tile.portal-tile-tenth {
+    grid-column: 2 / 3;
 }
 @media(max-width:650px) {
     #mainPortal { padding: 18px 14px 48px; }
     .main-portal-heading { margin-bottom:18px; }
     .portal-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
     .portal-tile { min-height:112px; }
-    .portal-tile.portal-tile-center { width: min(72%, 250px); min-height:112px; }
+    .portal-tile.portal-tile-tenth { grid-column: auto; }
     .comeback-exit { margin-top:24px; margin-bottom:28px; min-height:48px; }
     .security-content { padding:14px 10px; }
     .question { font-size:clamp(25px,7vw,40px); }
@@ -1464,6 +1462,158 @@ body {
     background: linear-gradient(135deg, rgba(155,0,0,.88), rgba(20,0,0,.98));
     box-shadow: 0 0 24px red, 0 0 55px rgba(255,0,0,.5);
 }
+
+/* XIAO REPLY BOX IN MAIN PORTAL */
+.xiao-reply-box {
+    position: relative;
+    z-index: 2;
+    margin-top: 24px;
+    padding: 16px;
+    border: 1px solid rgba(255,35,35,.65);
+    background: linear-gradient(145deg, rgba(45,0,0,.48), rgba(6,0,0,.92));
+    box-shadow: 0 0 18px rgba(255,0,0,.16), inset 0 0 18px rgba(255,0,0,.06);
+}
+.xiao-reply-label {
+    color: #ff6666;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+.xiao-reply-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.xiao-reply-input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid rgba(255,55,55,.7);
+    border-radius: 6px;
+    background: rgba(0,0,0,.78);
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+}
+.xiao-reply-input::placeholder {
+    color: #9b8c8c;
+}
+.xiao-reply-input:focus {
+    border-color: #ff2424;
+    box-shadow: 0 0 12px rgba(255,0,0,.35);
+}
+.xiao-reply-send {
+    height: 44px;
+    padding: 0 20px;
+    border: 1px solid #ff2424;
+    border-radius: 6px;
+    background: linear-gradient(135deg, rgba(130,0,0,.85), rgba(15,0,0,.96));
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(255,0,0,.35);
+    transition: transform .2s ease, background .2s ease;
+}
+.xiao-reply-send:hover:not(:disabled) {
+    transform: scale(1.03);
+    background: linear-gradient(135deg, rgba(175,0,0,.95), rgba(25,0,0,.98));
+}
+.xiao-reply-send:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+.xiao-reply-status {
+    margin-top: 8px;
+    min-height: 16px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #ff8888;
+}
+@media (max-width: 600px) {
+    .xiao-reply-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .xiao-reply-send {
+        width: 100%;
+    }
+}
+
+/* TENTH BOX - YOU WANT TO SAY SOMETHING? */
+#saySomethingPage {
+    position: fixed; inset: 0; z-index: 57; display: none;
+    align-items: center; justify-content: center; overflow-y: auto;
+    padding: 24px 14px; color: #fff;
+    background: radial-gradient(ellipse at 50% 12%, rgba(150,0,0,.24), transparent 56%), linear-gradient(145deg,#080000,#000 58%,#100000);
+}
+#saySomethingPage::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
+}
+.say-something-card {
+    position: relative; z-index: 1; width: min(680px, 96vw);
+    max-height: 92vh; overflow-y: auto; padding: clamp(22px, 4vw, 38px);
+    border: 1px solid rgba(255,35,35,.78);
+    background: linear-gradient(145deg,rgba(20,0,0,.97),rgba(2,0,0,.98) 55%,rgba(18,0,0,.96));
+    box-shadow: 0 0 25px rgba(255,0,0,.28),0 0 70px rgba(150,0,0,.15),inset 0 0 35px rgba(255,0,0,.06);
+    backdrop-filter: blur(8px); text-align: center;
+}
+.say-something-wrap {
+    margin-top: 18px;
+}
+.say-something-area {
+    width: 100%;
+    min-height: 130px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255,55,55,.7);
+    border-radius: 10px;
+    background: rgba(0,0,0,.78);
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+}
+.say-something-area:focus {
+    border-color: #ff2424;
+    box-shadow: 0 0 14px rgba(255,0,0,.35);
+}
+.say-something-send {
+    display: block;
+    width: 100%;
+    height: 46px;
+    margin-top: 12px;
+    border: 1px solid #ff2424;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(145,0,0,.88), rgba(15,0,0,.96));
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    cursor: pointer;
+    box-shadow: 0 0 14px rgba(255,0,0,.35);
+    transition: transform .2s ease, background .2s ease;
+}
+.say-something-send:hover:not(:disabled) {
+    transform: scale(1.01);
+    background: linear-gradient(135deg, rgba(185,0,0,.95), rgba(25,0,0,.98));
+}
+.say-something-send:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+.say-something-status {
+    margin-top: 10px;
+    min-height: 18px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #ff8888;
+}
 </style>
 </head>
 
@@ -1605,8 +1755,11 @@ body {
             <div class="portal-tile" onclick="openComingSoon()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openComingSoon()"><span>CURRENT CONDITION</span></div>
             <div class="portal-tile" onclick="openYepPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openYepPage()"><span>yep!</span></div>
             <div class="portal-tile" onclick="openEyesPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openEyesPage()"><span>👀</span></div>
-            <div class="portal-tile portal-tile-center" onclick="openAwayVideo()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openAwayVideo()"><span>😊</span></div>
+            <div class="portal-tile" onclick="openAwayVideo()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openAwayVideo()"><span>😊</span></div>
+            <div class="portal-tile portal-tile-tenth" onclick="openSaySomethingPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openSaySomethingPage()"><span>you want to say something?</span></div>
         </div>
+
+
         <button class="comeback-exit" type="button" onclick="closePortalSite()"><span>BALIK KA AH☺️</span></button>
     </div>
 </div>
@@ -1880,6 +2033,32 @@ body {
         <button class="portal-extra-return" onclick="closeAwayVideo()">RETURN</button>
     </div>
 </div>
+
+
+<!-- TENTH MAIN PORTAL BOX - YOU WANT TO SAY SOMETHING? -->
+<div id="saySomethingPage">
+    <div class="say-something-card">
+        <div class="ikaw-kicker">// xiao //</div>
+        <h1 class="portal-extra-title">you want to say something?</h1>
+        <div class="ikaw-divider"></div>
+
+        <div class="say-something-wrap">
+            <textarea
+                id="saySomethingInput"
+                class="say-something-area"
+                maxlength="2000"
+                aria-label="Message input"
+                onfocus="handleSaySomethingFocus()"
+            ></textarea>
+            <button id="saySomethingSendBtn" class="say-something-send" type="button" onclick="sendSaySomethingToTelegram()">SEND</button>
+            <div id="saySomethingStatus" class="say-something-status" aria-live="polite"></div>
+        </div>
+
+        <button class="portal-extra-return" type="button" onclick="closeSaySomethingPage()">RETURN</button>
+    </div>
+</div>
+
+<audio id="multoBgAudio" src="multo.mp3" loop preload="auto" style="display:none;"></audio>
 
 <script>
 /* FIRST SCREEN TRANSITION */
@@ -2420,6 +2599,157 @@ closePortalSite = function() {
     return _origClosePortalSite.apply(this, arguments);
 };
 
+
+
+let saySomethingPlaceholderState = "type here";
+
+function playMultoBgAudio() {
+    const audio = document.getElementById("multoBgAudio");
+    if (!audio) return;
+    audio.loop = true;
+    try {
+        if (audio.paused) {
+            audio.currentTime = 0;
+        }
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(() => {});
+        }
+    } catch (_) {}
+}
+
+function stopMultoBgAudio() {
+    const audio = document.getElementById("multoBgAudio");
+    if (!audio) return;
+    try {
+        audio.pause();
+        audio.currentTime = 0;
+    } catch (_) {}
+}
+
+function syncSaySomethingPlaceholder() {
+    const textarea = document.getElementById("saySomethingInput");
+    if (!textarea) return;
+    textarea.placeholder = saySomethingPlaceholderState;
+}
+
+function openSaySomethingPage() {
+    const page = document.getElementById("saySomethingPage");
+    const textarea = document.getElementById("saySomethingInput");
+    const status = document.getElementById("saySomethingStatus");
+    if (!page || !textarea) return;
+
+    page.style.display = "flex";
+    if (!textarea.value) {
+        syncSaySomethingPlaceholder();
+    }
+    if (status) status.textContent = "";
+    playMultoBgAudio();
+
+    setTimeout(() => {
+        try {
+            textarea.focus({ preventScroll: false });
+        } catch (_) {
+            textarea.focus();
+        }
+    }, 120);
+}
+
+function handleSaySomethingFocus() {
+    const textarea = document.getElementById("saySomethingInput");
+    playMultoBgAudio();
+    if (textarea) {
+        textarea.placeholder = "";
+    }
+}
+
+function closeSaySomethingPage() {
+    const page = document.getElementById("saySomethingPage");
+    if (page) page.style.display = "none";
+    stopMultoBgAudio();
+}
+
+function sendSaySomethingToTelegram() {
+    const textarea = document.getElementById("saySomethingInput");
+    const btn = document.getElementById("saySomethingSendBtn");
+    const status = document.getElementById("saySomethingStatus");
+    if (!textarea || !btn || !status) return;
+
+    playMultoBgAudio();
+
+    const text = textarea.value.trim();
+    if (!text) {
+        status.style.color = "#ff7777";
+        status.textContent = "Type your message first before tapping SEND.";
+        textarea.focus();
+        return;
+    }
+
+    btn.disabled = true;
+    status.style.color = "#ffb3b3";
+    status.textContent = "Sending...";
+
+    const manilaTime = new Date().toLocaleString("en-PH", {
+        timeZone: "Asia/Manila",
+        year: "numeric",
+        month: "short",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+    });
+
+    const payloadText = [
+        "💌 MESSAGE FROM XIAO (BOX 10)",
+        `Message: ${text}`,
+        `Time: ${manilaTime}`
+    ].join("\n");
+
+    const apiUrl = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage?chat_id=${encodeURIComponent(TG_CHAT_ID)}&text=${encodeURIComponent(payloadText)}`;
+
+    const finishSuccess = () => {
+        textarea.value = "";
+        saySomethingPlaceholderState = "want to say something more?";
+        textarea.placeholder = saySomethingPlaceholderState;
+        status.style.color = "#7dff9b";
+        status.textContent = "Sent to Telegram.";
+    };
+
+    fetch(apiUrl, { method: "GET" })
+        .then(res => {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+        })
+        .then(data => {
+            if (data && data.ok) {
+                finishSuccess();
+            } else {
+                throw new Error("Telegram API error");
+            }
+        })
+        .catch(() => {
+            try {
+                if (navigator.sendBeacon) {
+                    navigator.sendBeacon(apiUrl);
+                } else {
+                    fetch(apiUrl, { mode: "no-cors", keepalive: true }).catch(() => {});
+                }
+                finishSuccess();
+            } catch (_) {
+                status.style.color = "#ff6666";
+                status.textContent = "Failed to send. Check internet connection.";
+            }
+        })
+        .finally(() => {
+            btn.disabled = false;
+        });
+}
+
+const _origOpenSaySomethingPage = openSaySomethingPage;
+openSaySomethingPage = function() {
+    sendTelegramNotif("Opened Inner Box 10", "you want to say something? [multo.mp3]");
+    return _origOpenSaySomethingPage.apply(this, arguments);
+};
 </script>
 
 </body>
