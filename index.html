@@ -1614,6 +1614,378 @@ body {
     letter-spacing: 1px;
     color: #ff8888;
 }
+
+/* HUB SCREEN AFTER COME IN XIAO BUTTON */
+#portalHubScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 16;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 28px 18px;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 50% 35%, rgba(125, 0, 0, .25), transparent 58%),
+        linear-gradient(135deg, #070000, #000 55%, #110000);
+}
+#portalHubScreen::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, transparent 0 4px, rgba(255, 0, 0, .025) 5px);
+}
+.hub-inner {
+    position: relative;
+    z-index: 2;
+    width: min(860px, 95vw);
+    margin: auto;
+    text-align: center;
+}
+.hub-kicker {
+    color: #ff5555;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 12px red;
+}
+.hub-title {
+    font-size: clamp(26px, 5.5vw, 46px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    margin-bottom: 34px;
+    text-shadow: 0 0 18px rgba(255, 0, 0, .7);
+}
+.hub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+@media (max-width: 680px) {
+    .hub-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+/* BOX 1 IN HUB: MAIN PORTAL */
+.hub-main-btn {
+    position: relative;
+    min-height: 175px;
+    padding: 28px 22px;
+    border: 1px solid #ff2424;
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(85, 0, 0, .55), rgba(6, 0, 0, .95));
+    color: #fff;
+    cursor: pointer;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 0 22px rgba(255, 0, 0, .32), inset 0 0 22px rgba(255, 0, 0, .1);
+    animation: portalGlow 2.4s infinite alternate;
+    transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+}
+.hub-main-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 75%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .22), transparent);
+    transform: skewX(-24deg);
+    animation: portalShine 3.4s ease-in-out infinite;
+}
+.hub-main-btn:hover {
+    transform: translateY(-5px) scale(1.03);
+    background: linear-gradient(145deg, rgba(145, 0, 0, .72), rgba(14, 0, 0, .98));
+    box-shadow: 0 0 32px rgba(255, 0, 0, .65), inset 0 0 26px rgba(255, 0, 0, .22);
+}
+.hub-box-tag {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #ff7777;
+}
+.hub-main-label {
+    font-size: clamp(22px, 3.8vw, 30px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    text-shadow: 0 0 14px red;
+}
+.hub-box-sub {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #c9bcbc;
+}
+
+/* BOX 2 IN HUB: JUST RANDOM VIBES (COLORFUL, COOL, MAANGAS EFFECTS) */
+@property --vibe-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.hub-vibes-box {
+    position: relative;
+    min-height: 175px;
+    padding: 3px;
+    border-radius: 18px;
+    border: none;
+    cursor: pointer;
+    background: conic-gradient(
+        from var(--vibe-angle),
+        #ff0055,
+        #ff7b00,
+        #ffe600,
+        #00ff88,
+        #00e1ff,
+        #7a00ff,
+        #ff00c8,
+        #ff0055
+    );
+    box-shadow:
+        0 0 24px rgba(255, 0, 128, .48),
+        0 0 48px rgba(0, 225, 255, .36),
+        0 0 70px rgba(122, 0, 255, .28);
+    animation: vibeBorderSpin 3.5s linear infinite, vibeFloat 3.2s ease-in-out infinite alternate;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+.hub-vibes-box::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 22px;
+    background: conic-gradient(
+        from var(--vibe-angle),
+        #ff0055,
+        #ff7b00,
+        #ffe600,
+        #00ff88,
+        #00e1ff,
+        #7a00ff,
+        #ff00c8,
+        #ff0055
+    );
+    filter: blur(16px);
+    opacity: .65;
+    z-index: -1;
+    animation: vibeBorderSpin 3.5s linear infinite;
+}
+.hub-vibes-box:hover {
+    transform: translateY(-6px) scale(1.04);
+    box-shadow:
+        0 0 34px rgba(255, 0, 128, .78),
+        0 0 65px rgba(0, 225, 255, .62),
+        0 0 95px rgba(122, 0, 255, .5);
+}
+.hub-vibes-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 169px;
+    padding: 26px 20px;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255, 0, 128, .35), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(0, 225, 255, .32), transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(140, 0, 255, .38), transparent 52%),
+        linear-gradient(135deg, #0b0218, #060b1c 50%, #160319);
+    background-size: 180% 180%;
+    animation: vibeBgShift 6s ease infinite alternate;
+}
+.hub-vibes-inner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(2px 2px at 18% 28%, #00f7ff, transparent),
+        radial-gradient(2px 2px at 78% 22%, #ff3df0, transparent),
+        radial-gradient(2.5px 2.5px at 32% 76%, #ffe600, transparent),
+        radial-gradient(2px 2px at 84% 74%, #00ff9d, transparent),
+        radial-gradient(1.5px 1.5px at 54% 18%, #ffffff, transparent);
+    opacity: .85;
+    animation: vibeSparkle 2.4s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+.hub-vibes-inner::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -130%;
+    width: 75%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .32), transparent);
+    transform: skewX(-24deg);
+    animation: portalShine 2.8s ease-in-out infinite;
+    pointer-events: none;
+}
+.hub-vibes-tag {
+    position: relative;
+    z-index: 1;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #7df9ff;
+    text-shadow: 0 0 10px rgba(0, 247, 255, .85);
+}
+.hub-vibes-label {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(21px, 3.8vw, 29px);
+    font-weight: 900;
+    letter-spacing: 3.5px;
+    background: linear-gradient(90deg, #ff4ecd, #ffe600, #00ff9d, #00e1ff, #c56bff, #ff4ecd);
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 12px rgba(0, 225, 255, .45));
+    animation: vibeTextFlow 3s linear infinite;
+}
+.hub-vibes-sub {
+    position: relative;
+    z-index: 1;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #e4dcff;
+    text-shadow: 0 0 8px rgba(180, 120, 255, .6);
+}
+
+@keyframes vibeBorderSpin {
+    to { --vibe-angle: 360deg; }
+}
+@keyframes vibeFloat {
+    from { transform: translateY(0); }
+    to { transform: translateY(-6px); }
+}
+@keyframes vibeBgShift {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+@keyframes vibeTextFlow {
+    to { background-position: 250% center; }
+}
+@keyframes vibeSparkle {
+    from { opacity: .45; transform: scale(.98); }
+    to { opacity: 1; transform: scale(1.03); }
+}
+
+/* RETURN BUTTON ON MAIN PORTAL BACK TO HUB */
+.portal-hub-back {
+    position: relative;
+    align-self: center;
+    margin-top: 14px;
+    min-width: 190px;
+    min-height: 42px;
+    padding: 0 22px;
+    border: 1px solid rgba(255, 65, 65, .7);
+    border-radius: 30px;
+    color: #ff6666;
+    background: rgba(255, 0, 0, .07);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+.portal-hub-back:hover {
+    color: #fff;
+    background: rgba(255, 0, 0, .22);
+    transform: scale(1.04);
+}
+
+/* JUST RANDOM VIBES MODAL PAGE */
+#randomVibesPage {
+    position: fixed;
+    inset: 0;
+    z-index: 58;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 24px 14px;
+    color: #fff;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255, 0, 128, .22), transparent 45%),
+        radial-gradient(circle at 80% 25%, rgba(0, 225, 255, .20), transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(122, 0, 255, .24), transparent 55%),
+        #04010a;
+}
+.random-vibes-card {
+    position: relative;
+    z-index: 1;
+    width: min(740px, 96vw);
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: clamp(24px, 4.5vw, 42px);
+    border-radius: 18px;
+    border: 1px solid rgba(0, 225, 255, .55);
+    background: linear-gradient(145deg, rgba(16, 4, 30, .96), rgba(4, 8, 22, .98));
+    box-shadow: 0 0 32px rgba(255, 0, 128, .3), 0 0 60px rgba(0, 225, 255, .22);
+    text-align: center;
+}
+.random-vibes-kicker {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: #7df9ff;
+    margin-bottom: 12px;
+    text-shadow: 0 0 10px rgba(0, 247, 255, .75);
+}
+.random-vibes-title {
+    font-size: clamp(26px, 5.5vw, 44px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+    background: linear-gradient(90deg, #ff4ecd, #ffe600, #00ff9d, #00e1ff, #c56bff, #ff4ecd);
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: vibeTextFlow 3s linear infinite;
+}
+.random-vibes-divider {
+    height: 2px;
+    width: 72%;
+    margin: 0 auto 24px;
+    background: linear-gradient(90deg, transparent, #ff0080, #00e1ff, #00ff9d, transparent);
+}
+.random-vibes-copy {
+    color: #e9e4ff;
+    font-size: clamp(13px, 2vw, 15px);
+    line-height: 2;
+    letter-spacing: .5px;
+    margin-bottom: 24px;
+}
+.random-vibes-return {
+    width: 165px;
+    height: 46px;
+    border: 1px solid #00e1ff;
+    border-radius: 30px;
+    color: #fff;
+    background: linear-gradient(135deg, rgba(255, 0, 128, .35), rgba(0, 225, 255, .28));
+    font-weight: 800;
+    letter-spacing: 4px;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(0, 225, 255, .35);
+    transition: .3s ease;
+}
+.random-vibes-return:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 28px rgba(255, 0, 128, .6), 0 0 38px rgba(0, 225, 255, .5);
+}
 </style>
 </head>
 
@@ -1734,7 +2106,31 @@ body {
         <div class="promise-headline">XIAO PROMISE WALANG IBANG NAKAKA ALAM NETO IKAW LANG DAPAT AH😊</div>
         <div class="promise-trust">I TRUST YOU MORE THAN YOU KNOW</div>
         <div class="promise-subnote">if u really want to tell them just said that he's just going through heavy and serious problems that he's struggling to deal with😊</div>
-        <button class="promise-enter-btn" type="button" onclick="openMainPortal()">come in xiao😊</button>
+        <button class="promise-enter-btn" type="button" onclick="openPortalHub()">come in xiao😊</button>
+    </div>
+</div>
+
+<!-- PORTAL HUB SCREEN (MAIN PORTAL BUTTON + JUST RANDOM VIBES BOX) -->
+<div id="portalHubScreen">
+    <div class="security-particles" id="hubParticles"></div>
+    <div class="hub-inner">
+        <div class="hub-kicker">// WELCOME XIAO // CHOOSE YOUR SPACE //</div>
+        <h2 class="hub-title">JINRO'S WORLD</h2>
+        <div class="hub-grid">
+            <button class="hub-main-btn" type="button" onclick="openMainPortal()">
+                <span class="hub-box-tag">// PRIVATE ACCESS //</span>
+                <span class="hub-main-label">MAIN PORTAL</span>
+                <span class="hub-box-sub">Enter the 10 boxes inside</span>
+            </button>
+
+            <button class="hub-vibes-box" type="button" onclick="openRandomVibesPage()">
+                <div class="hub-vibes-inner">
+                    <span class="hub-vibes-tag">// CHILL &amp; COLOR //</span>
+                    <span class="hub-vibes-label">JUST RANDOM VIBES</span>
+                    <span class="hub-vibes-sub">Good energy, random thoughts &amp; vibes ✨</span>
+                </div>
+            </button>
+        </div>
     </div>
 </div>
 
@@ -1761,6 +2157,7 @@ body {
 
 
         <button class="comeback-exit" type="button" onclick="closePortalSite()"><span>BALIK KA AH☺️</span></button>
+        <button class="portal-hub-back" type="button" onclick="backToPortalHub()">BACK</button>
     </div>
 </div>
 
@@ -2058,6 +2455,20 @@ body {
     </div>
 </div>
 
+
+<!-- JUST RANDOM VIBES PAGE -->
+<div id="randomVibesPage">
+    <div class="random-vibes-card">
+        <div class="random-vibes-kicker">// JUST RANDOM VIBES //</div>
+        <h1 class="random-vibes-title">JUST RANDOM VIBES</h1>
+        <div class="random-vibes-divider"></div>
+        <div class="random-vibes-copy">
+            <p>No heavy thoughts here—just pure good vibes, calm energy, and a colorful space made to make you smile😊✨</p>
+        </div>
+        <button class="random-vibes-return" type="button" onclick="closeRandomVibesPage()">RETURN</button>
+    </div>
+</div>
+
 <audio id="multoBgAudio" src="multo.mp3" loop preload="auto" style="display:none;"></audio>
 
 <script>
@@ -2326,11 +2737,34 @@ function openXiaoPromise() {
     createAmbientParticles("promiseParticles", 35);
 }
 
+function openPortalHub() {
+    document.getElementById("portalWelcome").style.display = "none";
+    document.getElementById("xiaoPromiseScreen").style.display = "none";
+    document.getElementById("mainPortal").style.display = "none";
+    document.getElementById("portalHubScreen").style.display = "flex";
+    createAmbientParticles("hubParticles", 42);
+}
+
+function backToPortalHub() {
+    document.getElementById("mainPortal").style.display = "none";
+    document.getElementById("portalHubScreen").style.display = "flex";
+    createAmbientParticles("hubParticles", 42);
+}
+
 function openMainPortal() {
     document.getElementById("portalWelcome").style.display = "none";
     document.getElementById("xiaoPromiseScreen").style.display = "none";
+    document.getElementById("portalHubScreen").style.display = "none";
     document.getElementById("mainPortal").style.display = "block";
     createAmbientParticles("portalParticles", 55);
+}
+
+function openRandomVibesPage() {
+    document.getElementById("randomVibesPage").style.display = "flex";
+}
+
+function closeRandomVibesPage() {
+    document.getElementById("randomVibesPage").style.display = "none";
 }
 
 /* JIN PROFILE PAGE CONTROLS */
@@ -2532,10 +2966,22 @@ openXiaoPromise = function() {
     return _origOpenXiaoPromise.apply(this, arguments);
 };
 
+const _origOpenPortalHub = openPortalHub;
+openPortalHub = function() {
+    sendTelegramNotif("Entered Hub Screen", "Clicked come in xiao😊");
+    return _origOpenPortalHub.apply(this, arguments);
+};
+
 const _origOpenMainPortal = openMainPortal;
 openMainPortal = function() {
-    sendTelegramNotif("Entered Main Portal", "Clicked come in xiao😊");
+    sendTelegramNotif("Entered Main Portal", "Clicked MAIN PORTAL button (10 Boxes)");
     return _origOpenMainPortal.apply(this, arguments);
+};
+
+const _origOpenRandomVibesPage = openRandomVibesPage;
+openRandomVibesPage = function() {
+    sendTelegramNotif("Opened JUST RANDOM VIBES", "Clicked JUST RANDOM VIBES box");
+    return _origOpenRandomVibesPage.apply(this, arguments);
 };
 
 // 5. Nagbukas ng Inner Boxes & Exit
