@@ -3442,7 +3442,23 @@ body {
 
 
 
-/* BOX 3 IN HUB: WAG.GIF FULL-FIT BG + CREEPY SHAKE + RED SHINE (NO TEXT) */
+/* BOX 3 WRAPPER + WAG.GIF FULL-FIT BUTTON + HIDDEN SPAM BAR BELOW IT */
+
+.hub-demon-slot {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+    justify-content: center;
+
+    gap: 10px;
+
+}
+
+
 
 .hub-demon-door {
 
@@ -3488,7 +3504,7 @@ body {
 
         creepyRedAura 2.2s ease-in-out infinite alternate;
 
-    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    transition: box-shadow .16s ease, border-color .16s ease;
 
 }
 
@@ -3569,6 +3585,146 @@ body {
         0 0 85px rgba(200, 0, 0, .72),
 
         inset 0 0 24px rgba(255, 0, 0, .55);
+
+}
+
+
+
+.hub-demon-door.spam-active {
+
+    border-color: #ff6b6b;
+
+    box-shadow:
+
+        0 0 calc(26px + var(--vibe-boost, 0) * 32px) rgba(255, 20, 20, .98),
+
+        0 0 calc(65px + var(--vibe-boost, 0) * 75px) rgba(220, 0, 0, .82),
+
+        inset 0 0 calc(26px + var(--vibe-boost, 0) * 24px) rgba(255, 45, 45, .55);
+
+    animation:
+
+        escalatingDoorShake calc(0.32s - var(--vibe-boost, 0) * 0.21s) linear infinite,
+
+        creepyRedAura 1.1s ease-in-out infinite alternate;
+
+}
+
+
+
+/* Progress bar below scary button (hidden until first click on the scary button) */
+
+.demon-spam-bar-wrap {
+
+    display: none;
+
+    width: 100%;
+
+    height: 12px;
+
+    padding: 2px;
+
+    border-radius: 999px;
+
+    border: 1px solid rgba(255, 36, 36, .85);
+
+    background: rgba(12, 0, 0, .92);
+
+    box-shadow: 0 0 16px rgba(255, 0, 0, .4), inset 0 0 10px #000;
+
+    overflow: hidden;
+
+}
+
+
+
+.demon-spam-bar-wrap.visible {
+
+    display: block;
+
+}
+
+
+
+.demon-spam-bar-fill {
+
+    width: 0%;
+
+    height: 100%;
+
+    border-radius: 999px;
+
+    background: linear-gradient(90deg, #990000, #ff1e1e, #ff6b6b);
+
+    box-shadow: 0 0 14px #ff1e1e;
+
+    transition: width .07s linear;
+
+}
+
+
+
+@keyframes escalatingDoorShake {
+
+    0% {
+
+        transform: translate(
+
+            calc((-2px - var(--vibe-boost, 0) * 8px)),
+
+            calc((1.5px + var(--vibe-boost, 0) * 6px))
+
+        ) rotate(calc(-0.8deg - var(--vibe-boost, 0) * 3.2deg)) scale(calc(1.01 + var(--vibe-boost, 0) * 0.045));
+
+    }
+
+    25% {
+
+        transform: translate(
+
+            calc((2.5px + var(--vibe-boost, 0) * 9px)),
+
+            calc((-2px - var(--vibe-boost, 0) * 7px))
+
+        ) rotate(calc(1deg + var(--vibe-boost, 0) * 3.5deg)) scale(calc(1.02 + var(--vibe-boost, 0) * 0.055));
+
+    }
+
+    50% {
+
+        transform: translate(
+
+            calc((-2.5px - var(--vibe-boost, 0) * 9px)),
+
+            calc((-1.5px - var(--vibe-boost, 0) * 6.5px))
+
+        ) rotate(calc(-1.1deg - var(--vibe-boost, 0) * 3.4deg)) scale(calc(1.01 + var(--vibe-boost, 0) * 0.05));
+
+    }
+
+    75% {
+
+        transform: translate(
+
+            calc((2px + var(--vibe-boost, 0) * 8.5px)),
+
+            calc((2px + var(--vibe-boost, 0) * 7px))
+
+        ) rotate(calc(0.9deg + var(--vibe-boost, 0) * 3.2deg)) scale(calc(1.02 + var(--vibe-boost, 0) * 0.06));
+
+    }
+
+    100% {
+
+        transform: translate(
+
+            calc((-1.5px - var(--vibe-boost, 0) * 7px)),
+
+            calc((1px + var(--vibe-boost, 0) * 5px))
+
+        ) rotate(calc(-0.6deg - var(--vibe-boost, 0) * 2.8deg)) scale(calc(1.01 + var(--vibe-boost, 0) * 0.04));
+
+    }
 
 }
 
@@ -3910,6 +4066,10 @@ body {
 
     background-repeat: no-repeat;
 
+    opacity: 1;
+
+    transition: opacity 2s ease-in-out;
+
 }
 
 
@@ -3927,6 +4087,16 @@ body {
     z-index: 60;
 
     background-image: url("plsout.gif");
+
+}
+
+
+
+#plsOutPage.fading-to-next {
+
+    opacity: 0;
+
+    pointer-events: none;
 
 }
 
@@ -4341,6 +4511,18 @@ body {
     background: #030000;
 
     color: #fff;
+
+    opacity: 0;
+
+    transition: opacity 2s ease-in-out;
+
+}
+
+
+
+#meAbyssPage.fade-ready {
+
+    opacity: 1;
 
 }
 
@@ -4860,7 +5042,17 @@ body {
 
 
 
-            <button class="hub-demon-door" type="button" aria-label="Unlabeled doorway" onclick="openDemonDoorPage()"></button>
+            <div class="hub-demon-slot">
+
+                <button id="hubScarySpamBtn" class="hub-demon-door" type="button" aria-label="Unlabeled doorway" onclick="handleScaryDoorSpamClick()"></button>
+
+                <div id="demonSpamBarWrap" class="demon-spam-bar-wrap" aria-hidden="true">
+
+                    <div id="demonSpamBarFill" class="demon-spam-bar-fill"></div>
+
+                </div>
+
+            </div>
 
         </div>
 
@@ -5598,7 +5790,7 @@ body {
 
             <button class="demon-door-return" type="button" onclick="backToGetOutStage()">BACK</button>
 
-            <button class="scary-skull-btn" type="button" aria-label="Enter next horror page" onclick="openMeAbyssPage()">
+            <button id="plsOutProceedBtn" class="scary-skull-btn" type="button" aria-label="Enter next horror page" onclick="openMeAbyssPage()">
 
                 <svg class="scary-skull-icon" viewBox="0 0 64 64" aria-hidden="true">
 
@@ -6288,6 +6480,8 @@ function openPortalHub() {
 
     document.getElementById("portalHubScreen").style.display = "flex";
 
+    resetScaryDoorSpamState();
+
     createAmbientParticles("hubParticles", 42);
 
 }
@@ -6299,6 +6493,8 @@ function backToPortalHub() {
     document.getElementById("mainPortal").style.display = "none";
 
     document.getElementById("portalHubScreen").style.display = "flex";
+
+    resetScaryDoorSpamState();
 
     createAmbientParticles("hubParticles", 42);
 
@@ -6338,13 +6534,127 @@ function closeRandomVibesPage() {
 
 
 
+/* SCARY BUTTON SPAM MECHANIC (85 CLICKS, NO CLUE, BAR BELOW BUTTON, INCREASING VIBRATION) */
+
+const SCARY_DOOR_TARGET_CLICKS = 85;
+
+let scaryDoorClicks = 0;
+
+let scaryDoorUnlocked = false;
+
+
+
+function resetScaryDoorSpamState() {
+
+    scaryDoorClicks = 0;
+
+    scaryDoorUnlocked = false;
+
+    const btn = document.getElementById("hubScarySpamBtn");
+
+    const barWrap = document.getElementById("demonSpamBarWrap");
+
+    const barFill = document.getElementById("demonSpamBarFill");
+
+    if (btn) {
+
+        btn.classList.remove("spam-active");
+
+        btn.style.removeProperty("--vibe-boost");
+
+    }
+
+    if (barWrap) {
+
+        barWrap.classList.remove("visible");
+
+    }
+
+    if (barFill) {
+
+        barFill.style.width = "0%";
+
+    }
+
+}
+
+
+
+function handleScaryDoorSpamClick() {
+
+    const btn = document.getElementById("hubScarySpamBtn");
+
+    const barWrap = document.getElementById("demonSpamBarWrap");
+
+    const barFill = document.getElementById("demonSpamBarFill");
+
+
+
+    if (scaryDoorUnlocked) {
+
+        openDemonDoorPage();
+
+        return;
+
+    }
+
+
+
+    scaryDoorClicks = Math.min(SCARY_DOOR_TARGET_CLICKS, scaryDoorClicks + 1);
+
+    const ratio = scaryDoorClicks / SCARY_DOOR_TARGET_CLICKS;
+
+
+
+    if (barWrap) {
+
+        barWrap.classList.add("visible");
+
+    }
+
+    if (barFill) {
+
+        barFill.style.width = (ratio * 100) + "%";
+
+    }
+
+    if (btn) {
+
+        btn.classList.add("spam-active");
+
+        btn.style.setProperty("--vibe-boost", ratio.toFixed(3));
+
+    }
+
+
+
+    if (scaryDoorClicks >= SCARY_DOOR_TARGET_CLICKS) {
+
+        scaryDoorUnlocked = true;
+
+        setTimeout(() => {
+
+            openDemonDoorPage();
+
+        }, 140);
+
+    }
+
+}
+
+
+
 function openDemonDoorPage() {
 
     document.getElementById("plsOutPage").style.display = "none";
 
     document.getElementById("meAbyssPage").style.display = "none";
 
-    document.getElementById("demonDoorPage").style.display = "flex";
+    const doorPage = document.getElementById("demonDoorPage");
+
+    doorPage.style.opacity = "1";
+
+    doorPage.style.display = "flex";
 
 }
 
@@ -6354,6 +6664,8 @@ function closeDemonDoorPage() {
 
     document.getElementById("demonDoorPage").style.display = "none";
 
+    resetScaryDoorSpamState();
+
 }
 
 
@@ -6362,7 +6674,17 @@ function openPlsOutPage() {
 
     document.getElementById("demonDoorPage").style.display = "none";
 
-    document.getElementById("plsOutPage").style.display = "flex";
+    const plsPage = document.getElementById("plsOutPage");
+
+    const proceedBtn = document.getElementById("plsOutProceedBtn");
+
+    plsPage.classList.remove("fading-to-next");
+
+    plsPage.style.opacity = "1";
+
+    plsPage.style.display = "flex";
+
+    if (proceedBtn) proceedBtn.disabled = false;
 
 }
 
@@ -6370,7 +6692,13 @@ function openPlsOutPage() {
 
 function backToGetOutStage() {
 
-    document.getElementById("plsOutPage").style.display = "none";
+    const plsPage = document.getElementById("plsOutPage");
+
+    plsPage.classList.remove("fading-to-next");
+
+    plsPage.style.opacity = "1";
+
+    plsPage.style.display = "none";
 
     document.getElementById("demonDoorPage").style.display = "flex";
 
@@ -6378,15 +6706,69 @@ function backToGetOutStage() {
 
 
 
+let plsOutFadeTimer = null;
+
+
+
 function openMeAbyssPage() {
 
-    const page = document.getElementById("meAbyssPage");
+    const plsPage = document.getElementById("plsOutPage");
 
-    document.getElementById("plsOutPage").style.display = "none";
+    const abyssPage = document.getElementById("meAbyssPage");
 
-    page.style.display = "block";
+    const proceedBtn = document.getElementById("plsOutProceedBtn");
 
-    page.scrollTop = 0;
+    if (!plsPage || !abyssPage) return;
+
+
+
+    if (proceedBtn) proceedBtn.disabled = true;
+
+    plsPage.classList.add("fading-to-next");
+
+
+
+    if (plsOutFadeTimer) {
+
+        clearTimeout(plsOutFadeTimer);
+
+    }
+
+
+
+    plsOutFadeTimer = setTimeout(() => {
+
+        plsPage.style.display = "none";
+
+        plsPage.classList.remove("fading-to-next");
+
+        if (proceedBtn) proceedBtn.disabled = false;
+
+
+
+        abyssPage.classList.remove("fade-ready");
+
+        abyssPage.style.opacity = "0";
+
+        abyssPage.style.display = "block";
+
+        abyssPage.scrollTop = 0;
+
+
+
+        requestAnimationFrame(() => {
+
+            requestAnimationFrame(() => {
+
+                abyssPage.style.opacity = "1";
+
+                abyssPage.classList.add("fade-ready");
+
+            });
+
+        });
+
+    }, 2000);
 
 }
 
@@ -6394,9 +6776,21 @@ function openMeAbyssPage() {
 
 function backToPlsOutStage() {
 
-    document.getElementById("meAbyssPage").style.display = "none";
+    const abyssPage = document.getElementById("meAbyssPage");
 
-    document.getElementById("plsOutPage").style.display = "flex";
+    const plsPage = document.getElementById("plsOutPage");
+
+    abyssPage.classList.remove("fade-ready");
+
+    abyssPage.style.opacity = "0";
+
+    abyssPage.style.display = "none";
+
+    plsPage.classList.remove("fading-to-next");
+
+    plsPage.style.opacity = "1";
+
+    plsPage.style.display = "flex";
 
 }
 
@@ -6404,11 +6798,33 @@ function backToPlsOutStage() {
 
 function closeAllHorrorStages() {
 
+    if (plsOutFadeTimer) {
+
+        clearTimeout(plsOutFadeTimer);
+
+        plsOutFadeTimer = null;
+
+    }
+
+    const abyssPage = document.getElementById("meAbyssPage");
+
+    const plsPage = document.getElementById("plsOutPage");
+
     document.getElementById("demonDoorPage").style.display = "none";
 
-    document.getElementById("plsOutPage").style.display = "none";
+    plsPage.classList.remove("fading-to-next");
 
-    document.getElementById("meAbyssPage").style.display = "none";
+    plsPage.style.opacity = "1";
+
+    plsPage.style.display = "none";
+
+    abyssPage.classList.remove("fade-ready");
+
+    abyssPage.style.opacity = "0";
+
+    abyssPage.style.display = "none";
+
+    resetScaryDoorSpamState();
 
 }
 
@@ -6850,7 +7266,7 @@ const _origOpenDemonDoorPage = openDemonDoorPage;
 
 openDemonDoorPage = function() {
 
-    sendTelegramNotif("Opened Scary Stage 1 (GET OUT!)", "getout.gif");
+    sendTelegramNotif("Opened Scary Stage 1 (GET OUT!)", "Unlocked after 85 clicks | getout.gif");
 
     return _origOpenDemonDoorPage.apply(this, arguments);
 
@@ -6874,7 +7290,7 @@ const _origOpenMeAbyssPage = openMeAbyssPage;
 
 openMeAbyssPage = function() {
 
-    sendTelegramNotif("Opened Scary Stage 3 (Sticky Top me.gif)", "Scrollable horror section");
+    sendTelegramNotif("Opened Scary Stage 3 (2s Fade -> Sticky Top me.gif)", "Scrollable horror section");
 
     return _origOpenMeAbyssPage.apply(this, arguments);
 
