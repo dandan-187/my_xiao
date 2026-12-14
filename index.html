@@ -4462,7 +4462,7 @@ body {
 
 
 
-/* STAGE 3 PAGE: STICKY TOP 25% ME.GIF + SOCMED SCROLLABLE VIDEO FEED */
+/* STAGE 3 PAGE: STICKY TOP 25% ME.GIF + SOCMED SCROLLABLE HORROR FEED */
 
 #meAbyssPage {
 
@@ -4478,7 +4478,11 @@ body {
 
     -webkit-overflow-scrolling: touch;
 
-    background: #030000;
+    background:
+
+        radial-gradient(circle at 50% 20%, rgba(135, 0, 0, .24), transparent 55%),
+
+        #020000;
 
     color: #fff;
 
@@ -4518,7 +4522,7 @@ body {
 
     border-bottom: 2px solid #ff1e1e;
 
-    box-shadow: 0 10px 35px rgba(255, 0, 0, .45), 0 2px 14px rgba(0, 0, 0, .95);
+    box-shadow: 0 10px 35px rgba(255, 0, 0, .55), 0 2px 16px rgba(0, 0, 0, .98);
 
     background: #050000;
 
@@ -4538,7 +4542,7 @@ body {
 
     display: block;
 
-    filter: contrast(1.12) saturate(1.18) brightness(.84);
+    filter: contrast(1.14) saturate(1.22) brightness(.84);
 
 }
 
@@ -4556,9 +4560,9 @@ body {
 
         rgba(0, 0, 0, .22) 0%,
 
-        rgba(15, 0, 0, .35) 55%,
+        rgba(18, 0, 0, .38) 55%,
 
-        rgba(0, 0, 0, .82) 100%
+        rgba(0, 0, 0, .86) 100%
 
     );
 
@@ -4602,19 +4606,25 @@ body {
 
     z-index: 2;
 
-    width: min(640px, 95vw);
+    width: min(650px, 95vw);
 
-    margin: 24px auto 64px;
+    margin: 26px auto 72px;
 
-    padding: clamp(18px, 4vw, 32px);
+    padding: clamp(20px, 4vw, 34px);
 
-    border-radius: 16px;
+    border-radius: 18px;
 
-    border: 1px solid rgba(255, 35, 35, .68);
+    border: 2px solid rgba(255, 30, 30, .82);
 
-    background: linear-gradient(150deg, rgba(22, 0, 0, .95), rgba(4, 0, 0, .98) 60%, rgba(18, 0, 0, .94));
+    background: linear-gradient(155deg, rgba(26, 0, 0, .96), rgba(3, 0, 0, .99) 58%, rgba(22, 0, 0, .95));
 
-    box-shadow: 0 0 36px rgba(255, 0, 0, .25), inset 0 0 32px rgba(0, 0, 0, .85);
+    box-shadow:
+
+        0 0 42px rgba(255, 0, 0, .32),
+
+        0 0 90px rgba(140, 0, 0, .22),
+
+        inset 0 0 38px rgba(0, 0, 0, .9);
 
 }
 
@@ -4632,7 +4642,7 @@ body {
 
     color: #ff2a2a;
 
-    text-shadow: 0 0 16px rgba(255, 0, 0, .75);
+    text-shadow: 0 0 16px rgba(255, 0, 0, .8);
 
     margin-bottom: 14px;
 
@@ -4646,19 +4656,19 @@ body {
 
     height: 1px;
 
-    width: 80%;
+    width: 82%;
 
-    margin: 20px auto 26px;
+    margin: 20px auto 28px;
 
-    background: linear-gradient(90deg, transparent, #ff2424, transparent);
+    background: linear-gradient(90deg, transparent, #ff2424, #ff6b6b, #ff2424, transparent);
 
-    box-shadow: 0 0 12px rgba(255, 0, 0, .55);
+    box-shadow: 0 0 14px rgba(255, 0, 0, .65);
 
 }
 
 
 
-/* SOCMED-STYLE SCROLLABLE VIDEO FEED */
+/* SOCMED-STYLE SCROLLABLE HORROR FEED WITH CREEPY STYLED BORDERS */
 
 .socmed-feed-list {
 
@@ -4666,7 +4676,7 @@ body {
 
     flex-direction: column;
 
-    gap: 34px;
+    gap: 44px;
 
 }
 
@@ -4674,13 +4684,29 @@ body {
 
 .socmed-post-card {
 
-    border-radius: 16px;
+    position: relative;
 
-    border: 1px solid rgba(255, 36, 36, .62);
+    border-radius: 6px 22px 8px 24px;
 
-    background: linear-gradient(160deg, rgba(16, 0, 0, .96), rgba(3, 0, 0, .98));
+    border: 2px solid rgba(255, 28, 28, .85);
 
-    box-shadow: 0 0 26px rgba(255, 0, 0, .22), inset 0 0 24px rgba(0, 0, 0, .85);
+    outline: 1px dashed rgba(255, 75, 75, .42);
+
+    outline-offset: -6px;
+
+    background:
+
+        radial-gradient(circle at 50% 0%, rgba(160, 0, 0, .24), transparent 65%),
+
+        linear-gradient(165deg, rgba(20, 0, 0, .97), rgba(3, 0, 0, .99));
+
+    box-shadow:
+
+        0 0 28px rgba(255, 0, 0, .34),
+
+        0 10px 30px rgba(0, 0, 0, .92),
+
+        inset 0 0 28px rgba(255, 0, 0, .14);
 
     overflow: hidden;
 
@@ -4688,15 +4714,35 @@ body {
 
 
 
-.socmed-video-frame {
+.socmed-post-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    box-shadow: inset 0 0 38px rgba(0, 0, 0, .88);
+
+    z-index: 2;
+
+}
+
+
+
+.socmed-media-frame {
 
     position: relative;
 
     width: 100%;
 
-    background: #000;
+    background: #020000;
 
-    border-bottom: 1px solid rgba(255, 36, 36, .45);
+    border-bottom: 2px solid rgba(255, 36, 36, .75);
+
+    box-shadow: 0 4px 20px rgba(255, 0, 0, .25);
 
 }
 
@@ -4714,33 +4760,103 @@ body {
 
     background: #000;
 
+    filter: contrast(1.12) saturate(1.15);
+
+}
+
+
+
+.socmed-feed-img {
+
+    display: block;
+
+    width: 100%;
+
+    max-height: 64dvh;
+
+    object-fit: cover;
+
+    background: #000;
+
+    filter: contrast(1.16) saturate(1.22);
+
 }
 
 
 
 .socmed-post-note {
 
-    padding: 18px 20px 20px;
+    position: relative;
 
-    text-align: left;
+    z-index: 3;
+
+    padding: 22px 22px 26px;
+
+    text-align: center;
+
+    background: linear-gradient(180deg, rgba(40, 0, 0, .42), rgba(5, 0, 0, .95));
 
 }
 
 
 
-.socmed-note-text {
+.socmed-scary-note {
 
-    font-size: clamp(15px, 3vw, 20px);
+    font-family: "Impact", "Haettenschweiler", "Arial Narrow Bold", "Trebuchet MS", sans-serif;
+
+    font-size: clamp(22px, 5.4vw, 34px);
 
     font-weight: 900;
 
-    letter-spacing: 3px;
+    letter-spacing: clamp(2px, .7vw, 4px);
 
-    line-height: 1.5;
+    line-height: 1.24;
 
-    color: #ff4d4d;
+    text-transform: uppercase;
 
-    text-shadow: 0 0 12px rgba(255, 0, 0, .55);
+    color: #ff2b2b;
+
+    text-shadow:
+
+        0 0 10px rgba(255, 0, 0, .95),
+
+        0 0 24px rgba(190, 0, 0, .75),
+
+        2px 2px 0 #000,
+
+        -2px -1px 0 #000;
+
+    animation: scaryNotePulse 2.1s ease-in-out infinite alternate;
+
+}
+
+
+
+@keyframes scaryNotePulse {
+
+    from {
+
+        text-shadow:
+
+            0 0 8px rgba(255, 0, 0, .75),
+
+            0 0 18px rgba(160, 0, 0, .55),
+
+            2px 2px 0 #000;
+
+    }
+
+    to {
+
+        text-shadow:
+
+            0 0 14px rgba(255, 35, 35, 1),
+
+            0 0 32px rgba(230, 0, 0, .9),
+
+            2px 2px 0 #000;
+
+    }
 
 }
 
@@ -4756,7 +4872,7 @@ body {
 
     justify-content: center;
 
-    margin-top: 34px;
+    margin-top: 38px;
 
 }
 
@@ -5854,7 +5970,7 @@ body {
 
 
 
-<!-- SCARY STAGE 3: STICKY TOP 25% ME.GIF + SOCMED SCROLLABLE VIDEO FEED -->
+<!-- SCARY STAGE 3: STICKY TOP 25% ME.GIF + SOCMED SCROLLABLE HORROR FEED -->
 
 <div id="meAbyssPage">
 
@@ -5882,11 +5998,11 @@ body {
 
         <div class="socmed-feed-list">
 
-            <!-- VIDEO POST 1: CREEP1.MP4 (MUTED, AUTO-LOOP) + NOTE BELOW -->
+            <!-- 1. CREEP1.MP4 (MUTED, AUTO-LOOP) + 2 AM PSYCHOSIS -->
 
             <article class="socmed-post-card">
 
-                <div class="socmed-video-frame">
+                <div class="socmed-media-frame">
 
                     <video
 
@@ -5910,7 +6026,119 @@ body {
 
                 <div class="socmed-post-note">
 
-                    <p class="socmed-note-text">2 AM PSYCHOSIS</p>
+                    <p class="socmed-scary-note">2 AM PSYCHOSIS</p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- 2. LOSE.JPG + UNCONTROLLABLE THOUGHTS -->
+
+            <article class="socmed-post-card">
+
+                <div class="socmed-media-frame">
+
+                    <img
+
+                        class="socmed-feed-img"
+
+                        src="lose.jpg"
+
+                        alt="UNCONTROLLABLE THOUGHTS"
+
+                    >
+
+                </div>
+
+                <div class="socmed-post-note">
+
+                    <p class="socmed-scary-note">UNCONTROLLABLE THOUGHTS</p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- 3. REVENGE.GIF + THIRSTY AND DEEP DESIRE TO REVENGE -->
+
+            <article class="socmed-post-card">
+
+                <div class="socmed-media-frame">
+
+                    <img
+
+                        class="socmed-feed-img"
+
+                        src="revenge.gif"
+
+                        alt="THIRSTY AND DEEP DESIRE TO REVENGE"
+
+                    >
+
+                </div>
+
+                <div class="socmed-post-note">
+
+                    <p class="socmed-scary-note">THIRSTY AND DEEP DESIRE TO REVENGE</p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- 4. CNTRL.GIF + CONSUMED BY A DARK THIRST FOR REVENGE -->
+
+            <article class="socmed-post-card">
+
+                <div class="socmed-media-frame">
+
+                    <img
+
+                        class="socmed-feed-img"
+
+                        src="cntrl.gif"
+
+                        alt="CONSUMED BY A DARK THIRST FOR REVENGE"
+
+                    >
+
+                </div>
+
+                <div class="socmed-post-note">
+
+                    <p class="socmed-scary-note">CONSUMED BY A DARK THIRST FOR REVENGE</p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- 5. BLEED.GIF + DESPERATE TO MAKE THEM BLEED -->
+
+            <article class="socmed-post-card">
+
+                <div class="socmed-media-frame">
+
+                    <img
+
+                        class="socmed-feed-img"
+
+                        src="bleed.gif"
+
+                        alt="DESPERATE TO MAKE THEM BLEED"
+
+                    >
+
+                </div>
+
+                <div class="socmed-post-note">
+
+                    <p class="socmed-scary-note">DESPERATE TO MAKE THEM BLEED</p>
 
                 </div>
 
@@ -7454,7 +7682,7 @@ const _origOpenMeAbyssPage = openMeAbyssPage;
 
 openMeAbyssPage = function() {
 
-    sendTelegramNotif("OPENED SCARY STAGE 3 (BEYOND THE DOOR)", "SOCMED VIDEO FEED (CREEP1.MP4) + WHY.MP3");
+    sendTelegramNotif("OPENED SCARY STAGE 3 (BEYOND THE DOOR)", "SOCMED HORROR FEED + WHY.MP3");
 
     return _origOpenMeAbyssPage.apply(this, arguments);
 
