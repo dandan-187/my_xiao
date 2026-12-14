@@ -8,7 +8,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Master Jinro - Private Portal</title>
+<title>MASTER JINRO - PRIVATE PORTAL</title>
 
 
 
@@ -21,6 +21,8 @@
     padding: 0;
 
     box-sizing: border-box;
+
+    text-transform: uppercase;
 
 }
 
@@ -2978,7 +2980,7 @@ body {
 
 
 
-/* HUB SCREEN AFTER COME IN XIAO BUTTON (5 ACTIVE BUTTONS IN JINRO'S WORLD) */
+/* HUB SCREEN AFTER COME IN XIAO BUTTON (5 ACTIVE BUTTONS IN JINRO'S WORLD - ALL CAPS) */
 
 #portalHubScreen {
 
@@ -3196,7 +3198,7 @@ body {
 
 
 
-/* NEW 3 HUB BUTTONS (2, 3, 4) */
+/* NEW 3 HUB BUTTONS (2, 3, 4 - ALL CAPS) */
 
 .hub-topic-btn {
 
@@ -4460,7 +4462,7 @@ body {
 
 
 
-/* STAGE 3 PAGE: STICKY TOP 25% ME.GIF + SCROLLABLE LOWER CONTENT */
+/* STAGE 3 PAGE: STICKY TOP 25% ME.GIF + SOCMED SCROLLABLE VIDEO FEED */
 
 #meAbyssPage {
 
@@ -4600,11 +4602,11 @@ body {
 
     z-index: 2;
 
-    width: min(780px, 95vw);
+    width: min(640px, 95vw);
 
-    margin: 26px auto 52px;
+    margin: 24px auto 64px;
 
-    padding: clamp(22px, 4.5vw, 40px);
+    padding: clamp(18px, 4vw, 32px);
 
     border-radius: 16px;
 
@@ -4646,7 +4648,7 @@ body {
 
     width: 80%;
 
-    margin: 22px auto;
+    margin: 20px auto 26px;
 
     background: linear-gradient(90deg, transparent, #ff2424, transparent);
 
@@ -4656,59 +4658,89 @@ body {
 
 
 
-.me-block-list {
+/* SOCMED-STYLE SCROLLABLE VIDEO FEED */
+
+.socmed-feed-list {
 
     display: flex;
 
     flex-direction: column;
 
-    gap: 16px;
+    gap: 34px;
 
 }
 
 
 
-.me-entry-card {
+.socmed-post-card {
 
-    padding: 18px 20px;
+    border-radius: 16px;
 
-    border-radius: 12px;
+    border: 1px solid rgba(255, 36, 36, .62);
 
-    border: 1px solid rgba(255, 35, 35, .36);
+    background: linear-gradient(160deg, rgba(16, 0, 0, .96), rgba(3, 0, 0, .98));
 
-    background: rgba(10, 0, 0, .76);
+    box-shadow: 0 0 26px rgba(255, 0, 0, .22), inset 0 0 24px rgba(0, 0, 0, .85);
 
-    box-shadow: inset 0 0 18px rgba(255, 0, 0, .06);
+    overflow: hidden;
 
 }
 
 
 
-.me-entry-label {
+.socmed-video-frame {
 
-    font-size: 10px;
+    position: relative;
+
+    width: 100%;
+
+    background: #000;
+
+    border-bottom: 1px solid rgba(255, 36, 36, .45);
+
+}
+
+
+
+.socmed-feed-video {
+
+    display: block;
+
+    width: 100%;
+
+    max-height: 62dvh;
+
+    object-fit: cover;
+
+    background: #000;
+
+}
+
+
+
+.socmed-post-note {
+
+    padding: 18px 20px 20px;
+
+    text-align: left;
+
+}
+
+
+
+.socmed-note-text {
+
+    font-size: clamp(15px, 3vw, 20px);
+
+    font-weight: 900;
 
     letter-spacing: 3px;
 
-    text-transform: uppercase;
+    line-height: 1.5;
 
-    color: #ff6666;
+    color: #ff4d4d;
 
-    margin-bottom: 8px;
-
-}
-
-
-
-.me-entry-text {
-
-    font-size: clamp(13px, 2vw, 15px);
-
-    line-height: 1.9;
-
-    color: #e6dfdf;
-
-    letter-spacing: .3px;
+    text-shadow: 0 0 12px rgba(255, 0, 0, .55);
 
 }
 
@@ -4724,7 +4756,7 @@ body {
 
     justify-content: center;
 
-    margin-top: 30px;
+    margin-top: 34px;
 
 }
 
@@ -4756,7 +4788,7 @@ body {
 
         <div class="entry-kicker">// SECURE CONNECTION // ESTABLISHED //</div>
 
-        <div class="entry-title">Hi come in :)</div>
+        <div class="entry-title">HI COME IN :)</div>
 
         <div class="entry-subtitle">A PRIVATE DIGITAL EXPERIENCE</div>
 
@@ -4960,9 +4992,9 @@ body {
 
         <div class="promise-trust">I TRUST YOU MORE THAN YOU KNOW</div>
 
-        <div class="promise-subnote">if u really want to tell them just said that he's just going through heavy and serious problems that he's struggling to deal with😊</div>
+        <div class="promise-subnote">IF U REALLY WANT TO TELL THEM JUST SAID THAT HE'S JUST GOING THROUGH HEAVY AND SERIOUS PROBLEMS THAT HE'S STRUGGLING TO DEAL WITH😊</div>
 
-        <button class="promise-enter-btn" type="button" onclick="openPortalHub()">come in xiao😊</button>
+        <button class="promise-enter-btn" type="button" onclick="openPortalHub()">COME IN XIAO😊</button>
 
     </div>
 
@@ -4970,7 +5002,7 @@ body {
 
 
 
-<!-- PORTAL HUB SCREEN (5 BUTTONS IN JINRO'S WORLD) -->
+<!-- PORTAL HUB SCREEN (5 BUTTONS IN JINRO'S WORLD - ALL CAPSLOCK) -->
 
 <div id="portalHubScreen">
 
@@ -4992,7 +5024,7 @@ body {
 
                 <span class="hub-main-label">MAIN PORTAL</span>
 
-                <span class="hub-box-sub">Enter the 10 boxes inside</span>
+                <span class="hub-box-sub">ENTER THE 10 BOXES INSIDE</span>
 
             </button>
 
@@ -5000,9 +5032,9 @@ body {
 
             <!-- 2. THE ART OF NOT GIVING A FUCK -->
 
-            <button class="hub-topic-btn" type="button" onclick="openHubBlankModal('The Art of Not Giving a Fuck')">
+            <button class="hub-topic-btn" type="button" onclick="openHubBlankModal('THE ART OF NOT GIVING A FUCK')">
 
-                <span class="hub-topic-label">The Art of Not Giving a Fuck</span>
+                <span class="hub-topic-label">THE ART OF NOT GIVING A FUCK</span>
 
             </button>
 
@@ -5010,9 +5042,9 @@ body {
 
             <!-- 3. VIBING MUSIC, UNWIND, TAMBAY, COFFEE -->
 
-            <button class="hub-topic-btn" type="button" onclick="openHubBlankModal('vibing music, unwind, tambay, coffee')">
+            <button class="hub-topic-btn" type="button" onclick="openHubBlankModal('VIBING MUSIC, UNWIND, TAMBAY, COFFEE')">
 
-                <span class="hub-topic-label">vibing music, unwind, tambay, coffee</span>
+                <span class="hub-topic-label">VIBING MUSIC, UNWIND, TAMBAY, COFFEE</span>
 
             </button>
 
@@ -5020,15 +5052,15 @@ body {
 
             <!-- 4. REMINDER MOTIVATION, SAYINGS THOUGHTS -->
 
-            <button class="hub-topic-btn" type="button" onclick="openHubBlankModal('reminder motivation, sayings thoughts')">
+            <button class="hub-topic-btn" type="button" onclick="openHubBlankModal('REMINDER MOTIVATION, SAYINGS THOUGHTS')">
 
-                <span class="hub-topic-label">reminder motivation, sayings thoughts</span>
+                <span class="hub-topic-label">REMINDER MOTIVATION, SAYINGS THOUGHTS</span>
 
             </button>
 
 
 
-            <!-- Temporarily deactivated: set .deactivated-vibes class to hide until next time -->
+            <!-- TEMPORARILY DEACTIVATED: SET .DEACTIVATED-VIBES CLASS TO HIDE UNTIL NEXT TIME -->
 
             <button class="hub-vibes-box deactivated-vibes" type="button" aria-hidden="true" tabindex="-1" onclick="openRandomVibesPage()">
 
@@ -5046,7 +5078,7 @@ body {
 
             <div class="hub-demon-slot">
 
-                <button id="hubScarySpamBtn" class="hub-demon-door" type="button" aria-label="Unlabeled doorway" onclick="handleScaryDoorSpamClick()"></button>
+                <button id="hubScarySpamBtn" class="hub-demon-door" type="button" aria-label="UNLABELED DOORWAY" onclick="handleScaryDoorSpamClick()"></button>
 
                 <div id="demonSpamBarWrap" class="demon-spam-bar-wrap" aria-hidden="true">
 
@@ -5104,13 +5136,13 @@ body {
 
             <div class="portal-tile" onclick="openComingSoon()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openComingSoon()"><span>CURRENT CONDITION</span></div>
 
-            <div class="portal-tile" onclick="openYepPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openYepPage()"><span>yep!</span></div>
+            <div class="portal-tile" onclick="openYepPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openYepPage()"><span>YEP!</span></div>
 
             <div class="portal-tile" onclick="openEyesPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openEyesPage()"><span>👀</span></div>
 
             <div class="portal-tile" onclick="openAwayVideo()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openAwayVideo()"><span>😊</span></div>
 
-            <div class="portal-tile portal-tile-tenth" onclick="openSaySomethingPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openSaySomethingPage()"><span>you want to say something?</span></div>
+            <div class="portal-tile portal-tile-tenth" onclick="openSaySomethingPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openSaySomethingPage()"><span>YOU WANT TO SAY SOMETHING?</span></div>
 
         </div>
 
@@ -5138,21 +5170,21 @@ body {
 
         <div class="jin-profile-eyebrow">// MASTER JINRO // PERSONAL PROFILE //</div>
 
-        <h1 class="jin-profile-name">Jinro</h1>
+        <h1 class="jin-profile-name">JINRO</h1>
 
         <div class="jin-profile-details">
 
-            <div>September 24, 2001</div>
+            <div>SEPTEMBER 24, 2001</div>
 
-            <div>Dasmarinas Cavite</div>
+            <div>DASMARINAS CAVITE</div>
 
-            <div>Former member of underground Etivac Hiphop</div>
+            <div>FORMER MEMBER OF UNDERGROUND ETIVAC HIPHOP</div>
 
-            <div class="jin-accent">Rap • BBOX • BBOY</div>
+            <div class="jin-accent">RAP • BBOX • BBOY</div>
 
-            <div>I.T Head 2 Dept</div>
+            <div>I.T HEAD 2 DEPT</div>
 
-            <div>Makati Manila</div>
+            <div>MAKATI MANILA</div>
 
             <div class="jin-profile-divider"></div>
 
@@ -5160,17 +5192,17 @@ body {
 
             <div class="jin-profile-divider"></div>
 
-            <div>Theories and Conspiracy</div>
+            <div>THEORIES AND CONSPIRACY</div>
 
-            <div>Life Thoughts</div>
+            <div>LIFE THOUGHTS</div>
 
-            <div>Curious People's Insights</div>
+            <div>CURIOUS PEOPLE'S INSIGHTS</div>
 
-            <div>Meditate</div>
+            <div>MEDITATE</div>
 
             <div class="jin-profile-divider"></div>
 
-            <div class="jin-accent">Humility</div>
+            <div class="jin-accent">HUMILITY</div>
 
         </div>
 
@@ -5202,37 +5234,37 @@ body {
 
         <div class="jinro-status-copy">
 
-            <p>Jin is currently going through a period of severe emotional and mental distress because of the weight of everything happening around him. Almost every night, especially at 2:00 AM, he is overwhelmed by relentless thoughts, worry, anxiety, and anger about his situation. He chooses to remain silent and deal with his struggles alone, hoping to return to the people he loves once he feels okay and like himself again. He does not want others to see how much he is struggling.</p>
+            <p>JIN IS CURRENTLY GOING THROUGH A PERIOD OF SEVERE EMOTIONAL AND MENTAL DISTRESS BECAUSE OF THE WEIGHT OF EVERYTHING HAPPENING AROUND HIM. ALMOST EVERY NIGHT, ESPECIALLY AT 2:00 AM, HE IS OVERWHELMED BY RELENTLESS THOUGHTS, WORRY, ANXIETY, AND ANGER ABOUT HIS SITUATION. HE CHOOSES TO REMAIN SILENT AND DEAL WITH HIS STRUGGLES ALONE, HOPING TO RETURN TO THE PEOPLE HE LOVES ONCE HE FEELS OKAY AND LIKE HIMSELF AGAIN. HE DOES NOT WANT OTHERS TO SEE HOW MUCH HE IS STRUGGLING.</p>
 
 
 
-            <p>He finds it difficult to return to his former self after feeling mistreated and taken advantage of by people around him. For a long time, he felt that his genuine nature was never appreciated. That resentment has awakened a darker side of his character: a side consumed by thoughts of revenge and the desire to make those who hurt him understand the pain they caused.</p>
+            <p>HE FINDS IT DIFFICULT TO RETURN TO HIS FORMER SELF AFTER FEELING MISTREATED AND TAKEN ADVANTAGE OF BY PEOPLE AROUND HIM. FOR A LONG TIME, HE FELT THAT HIS GENUINE NATURE WAS NEVER APPRECIATED. THAT RESENTMENT HAS AWAKENED A DARKER SIDE OF HIS CHARACTER: A SIDE CONSUMED BY THOUGHTS OF REVENGE AND THE DESIRE TO MAKE THOSE WHO HURT HIM UNDERSTAND THE PAIN THEY CAUSED.</p>
 
 
 
-            <p>He's also dealing with intense anger toward his company and some coworkers. He has been thinking about retaliation and recognizes that acting on those thoughts could have serious consequences for him and others. The conflict between his anger and his awareness of those consequences is becoming a central part of his life.</p>
+            <p>HE'S ALSO DEALING WITH INTENSE ANGER TOWARD HIS COMPANY AND SOME COWORKERS. HE HAS BEEN THINKING ABOUT RETALIATION AND RECOGNIZES THAT ACTING ON THOSE THOUGHTS COULD HAVE SERIOUS CONSEQUENCES FOR HIM AND OTHERS. THE CONFLICT BETWEEN HIS ANGER AND HIS AWARENESS OF THOSE CONSEQUENCES IS BECOMING A CENTRAL PART OF HIS LIFE.</p>
 
 
 
-            <p>He has reportedly been admitted to the hospital twice after his health deteriorated. Lack of sleep, dehydration, and not eating properly have left him physically weak. He is now unwell and trying to recover, while struggling to manage the anger and resentment that have taken over much of his thinking.</p>
+            <p>HE HAS REPORTEDLY BEEN ADMITTED TO THE HOSPITAL TWICE AFTER HIS HEALTH DETERIORATED. LACK OF SLEEP, DEHYDRATION, AND NOT EATING PROPERLY HAVE LEFT HIM PHYSICALLY WEAK. HE IS NOW UNWELL AND TRYING TO RECOVER, WHILE STRUGGLING TO MANAGE THE ANGER AND RESENTMENT THAT HAVE TAKEN OVER MUCH OF HIS THINKING.</p>
 
 
 
-            <p>Even himself is frightened by how difficult it has become to feel like his old self. He feels as though this newer, colder version of him is slowly taking over. He is fixated on revenge and on the idea of seeing the people who mistreated him suffer, believing that this would finally give him satisfaction.</p>
+            <p>EVEN HIMSELF IS FRIGHTENED BY HOW DIFFICULT IT HAS BECOME TO FEEL LIKE HIS OLD SELF. HE FEELS AS THOUGH THIS NEWER, COLDER VERSION OF HIM IS SLOWLY TAKING OVER. HE IS FIXATED ON REVENGE AND ON THE IDEA OF SEEING THE PEOPLE WHO MISTREATED HIM SUFFER, BELIEVING THAT THIS WOULD FINALLY GIVE HIM SATISFACTION.</p>
 
 
 
-            <p>When these thoughts become overwhelming, he feels restless and unable to sleep. His mind fills with disturbing images and thoughts of violence. These thoughts reflect the depth of his distress, but they do not have to define what he chooses to do. The struggle is between the person he used to be, the anger he is carrying, and the possibility of finding a way forward without destroying his own future.</p>
+            <p>WHEN THESE THOUGHTS BECOME OVERWHELMING, HE FEELS RESTLESS AND UNABLE TO SLEEP. HIS MIND FILLS WITH DISTURBING IMAGES AND THOUGHTS OF VIOLENCE. THESE THOUGHTS REFLECT THE DEPTH OF HIS DISTRESS, BUT THEY DO NOT HAVE TO DEFINE WHAT HE CHOOSES TO DO. THE STRUGGLE IS BETWEEN THE PERSON HE USED TO BE, THE ANGER HE IS CARRYING, AND THE POSSIBILITY OF FINDING A WAY FORWARD WITHOUT DESTROYING HIS OWN FUTURE.</p>
 
 
 
-            <p>In short, he is facing a heavy personal struggle that may take a long time to overcome. He experiences constant worry, overthinking, anxiety, emotional numbness, and a deep desire for revenge. For now, he continues going to work while trying to recover and make sense of what is happening inside him. He understands that his choices could carry serious consequences, He knows that all his plans have a consequence, and he also knows what he is doing..</p>
+            <p>IN SHORT, HE IS FACING A HEAVY PERSONAL STRUGGLE THAT MAY TAKE A LONG TIME TO OVERCOME. HE EXPERIENCES CONSTANT WORRY, OVERTHINKING, ANXIETY, EMOTIONAL NUMBNESS, AND A DEEP DESIRE FOR REVENGE. FOR NOW, HE CONTINUES GOING TO WORK WHILE TRYING TO RECOVER AND MAKE SENSE OF WHAT IS HAPPENING INSIDE HIM. HE UNDERSTANDS THAT HIS CHOICES COULD CARRY SERIOUS CONSEQUENCES, HE KNOWS THAT ALL HIS PLANS HAVE A CONSEQUENCE, AND HE ALSO KNOWS WHAT HE IS DOING..</p>
 
         </div>
 
 
 
-        <div class="jinro-status-warning">He needs help, but he doesn't want others to know how horrifying and heavy what he's going through is, or how chaotic the thoughts running through his mind are...</div>
+        <div class="jinro-status-warning">HE NEEDS HELP, BUT HE DOESN'T WANT OTHERS TO KNOW HOW HORRIFYING AND HEAVY WHAT HE'S GOING THROUGH IS, OR HOW CHAOTIC THE THOUGHTS RUNNING THROUGH HIS MIND ARE...</div>
 
         <button class="jinro-status-return" onclick="closeJinroStatus()">RETURN</button>
 
@@ -5250,7 +5282,7 @@ body {
 
     <div class="ikaw-card">
 
-        <div class="ikaw-kicker">// xiao //</div>
+        <div class="ikaw-kicker">// XIAO //</div>
 
         <h1 class="ikaw-title">IKAW</h1>
 
@@ -5258,33 +5290,33 @@ body {
 
         <div class="ikaw-copy">
 
-            <p><strong>IKAW, OO IKAW.</strong> Kung nakarating ka hanggang dito, maraming salamat😊<br>
+            <p><strong>IKAW, OO IKAW.</strong> KUNG NAKARATING KA HANGGANG DITO, MARAMING SALAMAT😊<br>
 
-            Nais ko sanang tawagin ka sa tunay mong ngalan, pero ok nako sa Xiao😊</p>
-
-
-
-            <p><strong>Ikaw, oo ikaw, kamusta ka na?</strong><br>
-
-            Alam mo, sa tuwing sumasagi ka sa isip ko, nais kitang makausap at marinig. Ngunit ang sarili ko ay hindi pa makalaya sa kulungang dulot ng pagnanais na maramdaman ang pagkakakuntento sa paghihiganti laban sa mga taong mapang-abuso at walang puso😊</p>
+            NAIS KO SANANG TAWAGIN KA SA TUNAY MONG NGALAN, PERO OK NAKO SA XIAO😊</p>
 
 
 
-            <p>Sana makinig ka sa mga sinasabi niya. Lahat ng iyon ay para sa'yo😊</p>
+            <p><strong>IKAW, OO IKAW, KAMUSTA KA NA?</strong><br>
+
+            ALAM MO, SA TUWING SUMASAGI KA SA ISIP KO, NAIS KITANG MAKAUSAP AT MARINIG. NGUNIT ANG SARILI KO AY HINDI PA MAKALAYA SA KULUNGANG DULOT NG PAGNANASA NA MARAMDAMAN ANG PAGKAKAKUNTENTO SA PAGHIHIGANTI LABAN SA MGA TAONG MAPANG-ABUSO AT WALANG PUSO😊</p>
 
 
 
-            <p>Huwag mong hayaang malason ang isip mo ng mga nakikita mo.<br>
-
-            Huwag mong hayaang baguhin ng paligid mo ang iyong mga paniniwala at nararamdaman.<br>
-
-            Mas makinig ka sa nararamdaman mo.</p>
+            <p>SANA MAKINIG KA SA MGA SINASABI NIYA. LAHAT NG IYON AY PARA SA'YO😊</p>
 
 
 
-            <p>Huwag mo sanang madaliin ang buhay. Huwag ka sanang magmadali.<br>
+            <p>HUWAG MONG HAYAANG MALASON ANG ISIP MO NG MGA NAKIKITA MO.<br>
 
-            Pansamantala lamang ang kaligayahang nakukuha sa mga bagay na madalian. Kapag ninais mong makuha agad ang mga bagay na gusto mo at hindi ka makapag-hintay, mabilis din itong maglaho o mawala.</p>
+            HUWAG MONG HAYAANG BAGUHIN NG PALIGID MO ANG IYONG MGA PANINIWALA AT NARARAMDAMAN.<br>
+
+            MAS MAKINIG KA SA NARARAMDAMAN MO.</p>
+
+
+
+            <p>HUWAG MO SANANG MADALIIN ANG BUHAY. HUWAG KA SANANG MAGMADALI.<br>
+
+            PANSAMANTALA LAMANG ANG KALIGAYAHANG NAKUKUHA SA MGA BAGAY NA MADALIAN. KAPAG NINAIS MONG MAKUHA AGAD ANG MGA BAGAY NA GUSTO MO AT HINDI KA MAKAPAG-HINTAY, MABILIS DIN ITONG MAGLAHO O MAWALA.</p>
 
 
 
@@ -5292,13 +5324,13 @@ body {
 
 
 
-           <p>Nawa'y panghawakan mo sana ang lahat ng ito.</p>
+           <p>NAWA'Y PANGHAWAKAN MO SANA ANG LAHAT NG ITO.</p>
 
 
 
 <p>
 
-    Isang beses lang tayo mabubuhay sa mundong ito.
+    ISANG BESES LANG TAYO MABUBUHAY SA MUNDONG ITO.
 
 </p>
 
@@ -5306,7 +5338,7 @@ body {
 
 <p>
 
-    Maglalaho rin tayo sa mundong ibabaw at makakalimutan din tayo ng lahat.
+    MAGLALAHO RIN TAYO SA MUNDONG IBABAW AT MAKAKALIMUTAN DIN TAYO NG LAHAT.
 
 </p>
 
@@ -5314,17 +5346,9 @@ body {
 
 <p>
 
-    May hangganan ang lahat.<br>
+    MAY HANGGANAN ANG LAHAT.<br>
 
-    May katapusan.
-
-</p>
-
-
-
-<p>
-
-    Kung sino tayo at kung ano man ang pinagdaraanan natin, lahat ng ito ay may hangganan.
+    MAY KATAPUSAN.
 
 </p>
 
@@ -5332,7 +5356,7 @@ body {
 
 <p>
 
-    Lahat ng hirap, bigat, at alalahanin ay hindi habang-buhay na mananatili.
+    KUNG SINO TAYO AT KUNG ANO MAN ANG PINAGDARAANAN NATIN, LAHAT NG ITO AY MAY HANGGANAN.
 
 </p>
 
@@ -5340,13 +5364,21 @@ body {
 
 <p>
 
-    Lahat ay may hangganan, at nasa atin ang huling desisyon kung paano natin pagagandahin ang kuwento ng buhay natin sa mundong ibabaw.
+    LAHAT NG HIRAP, BIGAT, AT ALALAHANIN AY HINDI HABANG-BUHAY NA MANANATILI.
 
 </p>
 
 
 
-<p>Mahal tayo ng Maylikha. May katapusan ang hirap at sakit.</p>
+<p>
+
+    LAHAT AY MAY HANGGANAN, AT NASA ATIN ANG HULING DESISYON KUNG PAANO NATIN PAGAGANDAHIN ANG KUWENTO NG BUHAY NATIN SA MUNDONG IBABAW.
+
+</p>
+
+
+
+<p>MAHAL TAYO NG MAYLIKHA. MAY KATAPUSAN ANG HIRAP AT SAKIT.</p>
 
 
 
@@ -5356,59 +5388,59 @@ body {
 
             <p>
 
-    <strong>Ikaw, oo ikaw, kamusta ka na, Xiao?</strong><br>
+    <strong>IKAW, OO IKAW, KAMUSTA KA NA, XIAO?</strong><br>
 
-    I still remember all your advice and reminders sa akin na kumain sa tamang oras, take care of myself, at magpahinga.<br>
+    I STILL REMEMBER ALL YOUR ADVICE AND REMINDERS SA AKIN NA KUMAIN SA TAMANG ORAS, TAKE CARE OF MYSELF, AT MAGPAHINGA.<br>
 
-    Ikaw, Xiao, kamusta ka naman?<br>
+    IKAW, XIAO, KAMUSTA KA NAMAN?<br>
 
-    Hirap, noh? Haha. Well, that's how the life works mahal😊<br>
+    HIRAP, NOH? HAHA. WELL, THAT'S HOW THE LIFE WORKS MAHAL😊<br>
 
-    Mahihirapan, ngunit hindi susuko. At alam ko naman na kaya mo. Siyempre, ikaw pa😊</p>
-
-
-
-            <p>Kamusta? Kumakain ka rin ba sa tamang oras?<br>
-
-            Yung ginawa ko sa'yong workout routine na image for daily reminders, remember? Nagagawa mo ba?<br>
-
-            Please drink plenty of water, at huwag maging madamot sa sarili maging masaya.<br>
-
-            Xiao, mag-ingat ka palagi ah😊</p>
+    MAHIHIRAPAN, NGUNIT HINDI SUSUKO. AT ALAM KO NAMAN NA KAYA MO. SIYEMPRE, IKAW PA😊</p>
 
 
 
-            <p>Your understanding is what I need the most😊<br>
+            <p>KAMUSTA? KUMAKAIN KA RIN BA SA TAMANG ORAS?<br>
 
-            Alam kong maiintindihan at mararamdaman mo ang lahat, kaya hindi na ako nagpapaliwanag😊</p>
+            YUNG GINAWA KO SA'YONG WORKOUT ROUTINE NA IMAGE FOR DAILY REMINDERS, REMEMBER? NAGAGAWABA?<br>
 
+            PLEASE DRINK PLENTY OF WATER, AT HUWAG MAGING MADAMOT SA SARILI MAGING MASAYA.<br>
 
-
-            <p>Xiao, thank you. At pangako mo sa akin na magsusuot ka ng toga balang araw, at mag-iingat ka palagi.<br>
-
-            Hindi natin sigurado kung ano ang mga mangyayari.</p>
+            XIAO, MAG-INGAT KA PALAGI AH😊</p>
 
 
 
-            <p><strong>Pero isa lang ang sigurado.</strong></p>
+            <p>YOUR UNDERSTANDING IS WHAT I NEED THE MOST😊<br>
+
+            ALAM KONG MAIINTINDIHAN AT MARARAMDAMAN MO ANG LAHAT, KAYA HINDI NA AKO NAGPAPALIWAG😊</p>
 
 
 
-            <p class="ikaw-english">Choosing to be happy is the ultimate, priceless cure for any pain in life.<br>
+            <p>XIAO, THANK YOU. AT PANGAKO MO SA AKIN NA MAGSUSUOT KA NG TOGA BALANG ARAW, AT MAG-IINGAT KA PALAGI.<br>
 
-            It isn't expensive.<br>
-
-            It isn't hard.<br>
-
-            And it's completely free.</p>
+            HINDI NATIN SIGURADO KUNG ANO ANG MGA MANGYAYARI.</p>
 
 
 
-            <p class="ikaw-english">Don't deprive yourself of joy.<br>
+            <p><strong>PERO ISA LANG ANG SIGURADO.</strong></p>
 
-            All the hurt and struggles will pass,<br>
 
-            and I truly believe a bright tomorrow and a joyful future are waiting for all of us😊</p>
+
+            <p class="ikaw-english">CHOOSING TO BE HAPPY IS THE ULTIMATE, PRICELESS CURE FOR ANY PAIN IN LIFE.<br>
+
+            IT ISN'T EXPENSIVE.<br>
+
+            IT ISN'T HARD.<br>
+
+            AND IT'S COMPLETELY FREE.</p>
+
+
+
+            <p class="ikaw-english">DON'T DEPRIVE YOURSELF OF JOY.<br>
+
+            ALL THE HURT AND STRUGGLES WILL PASS,<br>
+
+            AND I TRULY BELIEVE A BRIGHT TOMORROW AND A JOYFUL FUTURE ARE WAITING FOR ALL OF US😊</p>
 
         </div>
 
@@ -5468,19 +5500,19 @@ body {
 
         <div class="jinro-status-line"></div>
 
-        <img class="condition-photo" src="sick.jpg" alt="Current Condition">
+        <img class="condition-photo" src="sick.jpg" alt="CURRENT CONDITION">
 
         <div class="jinro-status-copy">
 
-            <p>Right now, he is slowly recovering from his illness. Ever since everything happened, he has lost so much—especially in terms of his physical health. He neglected himself deeply because of overwhelming thoughts, restless nights, and intense anxiety.</p>
+            <p>RIGHT NOW, HE IS SLOWLY RECOVERING FROM HIS ILLNESS. EVER SINCE EVERYTHING HAPPENED, HE HAS LOST SO MUCH—ESPECIALLY IN TERMS OF HIS PHYSICAL HEALTH. HE NEGLECTED HIMSELF DEEPLY BECAUSE OF OVERWHELMING THOUGHTS, RESTLESS NIGHTS, AND INTENSE ANXIETY.</p>
 
 
 
-            <p>At the moment, he is resting alone because he does not want anyone to know about his condition, especially his family, as he does not want them to worry. He is currently in Makati, Manila and has returned to the apartment where he stays. He has been away from work for almost a month now to rest and recover from his illness.</p>
+            <p>AT THE MOMENT, HE IS RESTING ALONE BECAUSE HE DOES NOT WANT ANYONE TO KNOW ABOUT HIS CONDITION, ESPECIALLY HIS FAMILY, AS HE DOES NOT WANT THEM TO WORRY. HE IS CURRENTLY IN MAKATI, MANILA AND HAS RETURNED TO THE APARTMENT WHERE HE STAYS. HE HAS BEEN AWAY FROM WORK FOR ALMOST A MONTH NOW TO REST AND RECOVER FROM HIS ILLNESS.</p>
 
 
 
-            <p>Starting today, he is trying to take care of himself again. He has bought proper food such as vegetables, fruits, and purified drinking water, and he is beginning to eat well once more—while also thinking ahead about his next dangerous plan against his company. Once he fully recovers, he still intends to carry out that plan. For now, however, he is doing somewhat better and simply needs a long, peaceful rest.</p>
+            <p>STARTING TODAY, HE IS TRYING TO TAKE CARE OF HIMSELF AGAIN. HE HAS BOUGHT PROPER FOOD SUCH AS VEGETABLES, FRUITS, AND PURIFIED DRINKING WATER, AND HE IS BEGINNING TO EAT WELL ONCE MORE—WHILE ALSO THINKING AHEAD ABOUT HIS NEXT DANGEROUS PLAN AGAINST HIS COMPANY. ONCE HE FULLY RECOVERS, HE STILL INTENDS TO CARRY OUT THAT PLAN. FOR NOW, HOWEVER, HE IS DOING SOMEWHAT BETTER AND SIMPLY NEEDS A LONG, PEACEFUL REST.</p>
 
         </div>
 
@@ -5498,31 +5530,31 @@ body {
 
     <div class="ikaw-card">
 
-        <div class="ikaw-kicker">// xiao //</div>
+        <div class="ikaw-kicker">// XIAO //</div>
 
-        <h1 class="ikaw-title">yep!</h1>
+        <h1 class="ikaw-title">YEP!</h1>
 
         <div class="ikaw-divider"></div>
 
         <div class="ikaw-copy">
 
-            <p><strong>Hello xiaosskiieee😊</strong></p>
+            <p><strong>HELLO XIAOSSKIEEE😊</strong></p>
 
 
 
-            <p>Opo nabasa ko lahat😊</p>
+            <p>OPO NABASA KO LAHAT😊</p>
 
 
 
-            <p>I see u</p>
+            <p>I SEE U</p>
 
 
 
-            <p>i get u</p>
+            <p>I GET U</p>
 
 
 
-            <p>and i feel u always😊</p>
+            <p>AND I FEEL U ALWAYS😊</p>
 
 
 
@@ -5530,23 +5562,23 @@ body {
 
 
 
-            <p class="ikaw-english">you're trying to explain the Subtle Art of Not Giving a F*ck by: Mark Manson</p>
+            <p class="ikaw-english">YOU'RE TRYING TO EXPLAIN THE SUBTLE ART OF NOT GIVING A F*CK BY: MARK MANSON</p>
 
 
 
-            <p>that stop wasting your energy caring about things that don't really matter.<br>
+            <p>THAT STOP WASTING YOUR ENERGY CARING ABOUT THINGS THAT DON'T REALLY MATTER.<br>
 
-            Choose your battles, accept what you can't control, and focus on what truly matters in your life.</p>
+            CHOOSE YOUR BATTLES, ACCEPT WHAT YOU CAN'T CONTROL, AND FOCUS ON WHAT TRULY MATTERS IN YOUR LIFE.</p>
 
 
 
-            <p>sa madaling salita po not everything deserves your attention😊</p>
+            <p>SA MADALING SALITA PO NOT EVERYTHING DESERVES YOUR ATTENTION😊</p>
 
 
 
             <p><strong>THANK YOU XIAO😊</strong><br>
 
-            salamat ah naramdaman ko yun</p>
+            SALAMAT AH NARAMDAMAN KO YUN</p>
 
 
 
@@ -5554,41 +5586,41 @@ body {
 
 
 
-            <p><strong>Helllo xiao xiaoskieee kamusta po😊</strong><br>
+            <p><strong>HELLLO XIAO XIAOSKIEEE KAMUSTA PO😊</strong><br>
 
-            konting araw nalang pasko na<br>
+            KONTING ARAW NALANG PASKO NA<br>
 
-            wala akong ibang hiling kundi ang maging masaya kayo buong pamilya<br>
+            WALA AKONG IBANG HILING KUNDI ANG MAGING MASAYA KAYO BUONG PAMILYA<br>
 
-            walang sakit<br>
+            WALANG SAKIT<br>
 
-            kumpleto at masaya may pasko an kayo o wala Happy Holidays po</p>
-
-
-
-            <p>masaya ako nakilala kita at sana magtagumpay ka sa mga plano mo sa buhay at pay the sacrifices of your parents ok😊</p>
+            KUMPLETO AT MASAYA MAY PASKO AN KAYO O WALA HAPPY HOLIDAYS PO</p>
 
 
 
-            <p>mag iingat ka palagi xiao<br>
-
-            wala man ako alam kung mananatili ang presensya ko sa isip at puso mo at hangad ko na maging isa ako sa mga pinagkukuna mo ng lakas at inspirasyon sa buhay para mas maging maganda ang resulta ng mga bagay na ginagawa mo<br>
-
-            to boost you, to inspired and make your feelings goodvibces and loved<br>
-
-            malayo kapa pero malayo kana kaya wag mong sayangin ang mga sakripisyo na ginawa mo sa nakaraan, gawin mo silang motibasyon para sa hinahrap</p>
+            <p>MASAYA AKO NAKILALA KITA AT SANA MAGTAGUMPAY KA SA MGA PLANO MO SA BUHAY AT PAY THE SACRIFICES OF YOUR PARENTS OK😊</p>
 
 
 
-            <p>wag mo din kalimutang maging masaya sa paraan na gusto mo😊</p>
+            <p>MAG IINGAT KA PALAGI XIAO<br>
+
+            WALA MAN AKO ALAM KUNG MANANATILI ANG PRESENSYA KO SA ISIP AT PUSO MO AT HANGAD KO NA MAGING ISA AKO SA MGA PINAGKUKUNA MO NG LAKAS AT INSPIRASYON SA BUHAY PARA MAS MAGING MAGANDA ANG RESULTA NG MGA BAGAY NA GINAGAWA MO<br>
+
+            TO BOOST YOU, TO INSPIRED AND MAKE YOUR FEELINGS GOODVIBCES AND LOVED<br>
+
+            MALAYO KAPA PERO MALAYO KANA KAYA WAG MONG SAYANGIN ANG MGA SAKRIPISYO NA GINAWA MO SA NAKARAAN, GAWIN MO SILANG MOTIBASYON PARA SA HINAHRAP</p>
 
 
 
-            <p style="margin-top: 34px;"><strong>xiao</strong></p>
+            <p>WAG MO DIN KALIMUTANG MAGING MASAYA SA PARAAN NA GUSTO MO😊</p>
 
 
 
-            <p style="margin-top: 28px;">mag iingat ka😊</p>
+            <p style="margin-top: 34px;"><strong>XIAO</strong></p>
+
+
+
+            <p style="margin-top: 28px;">MAG IINGAT KA😊</p>
 
         </div>
 
@@ -5606,7 +5638,7 @@ body {
 
     <div class="ikaw-card">
 
-        <div class="ikaw-kicker">// xiao //</div>
+        <div class="ikaw-kicker">// XIAO //</div>
 
         <h1 class="ikaw-title">👀</h1>
 
@@ -5616,19 +5648,9 @@ body {
 
         <div class="eyes-sequence-block">
 
-            <img class="eyes-photo" src="1.jpg" alt="Memory 1">
+            <img class="eyes-photo" src="1.jpg" alt="MEMORY 1">
 
-            <p class="eyes-caption">hehe😊</p>
-
-        </div>
-
-
-
-        <div class="eyes-sequence-block">
-
-            <img class="eyes-photo" src="2.jpg" alt="Memory 2">
-
-            <p class="eyes-caption">oo naman😊</p>
+            <p class="eyes-caption">HEHE😊</p>
 
         </div>
 
@@ -5636,9 +5658,19 @@ body {
 
         <div class="eyes-sequence-block">
 
-            <img class="eyes-photo" src="3.jpg" alt="Memory 3">
+            <img class="eyes-photo" src="2.jpg" alt="MEMORY 2">
 
-            <p class="eyes-caption"><span class="eyes-hug" aria-label="hug">🫂</span></p>
+            <p class="eyes-caption">OO NAMAN😊</p>
+
+        </div>
+
+
+
+        <div class="eyes-sequence-block">
+
+            <img class="eyes-photo" src="3.jpg" alt="MEMORY 3">
+
+            <p class="eyes-caption"><span class="eyes-hug" aria-label="HUG">🫂</span></p>
 
         </div>
 
@@ -5676,9 +5708,9 @@ body {
 
     <div class="say-something-card">
 
-        <div class="ikaw-kicker">// xiao //</div>
+        <div class="ikaw-kicker">// XIAO //</div>
 
-        <h1 class="portal-extra-title">you want to say something?</h1>
+        <h1 class="portal-extra-title">YOU WANT TO SAY SOMETHING?</h1>
 
         <div class="ikaw-divider"></div>
 
@@ -5694,7 +5726,7 @@ body {
 
                 maxlength="2000"
 
-                aria-label="Message input"
+                aria-label="MESSAGE INPUT"
 
                 onfocus="handleSaySomethingFocus()"
 
@@ -5730,7 +5762,7 @@ body {
 
         <div class="random-vibes-copy">
 
-            <p>Light green and black energy in motion—clean, sharp, and full of character.</p>
+            <p>LIGHT GREEN AND BLACK ENERGY IN MOTION—CLEAN, SHARP, AND FULL OF CHARACTER.</p>
 
         </div>
 
@@ -5760,7 +5792,7 @@ body {
 
         <div class="horror-controls-stack">
 
-            <button class="scary-skull-btn" type="button" aria-label="Proceed deeper" onclick="openPlsOutPage()">
+            <button class="scary-skull-btn" type="button" aria-label="PROCEED DEEPER" onclick="openPlsOutPage()">
 
                 <svg class="scary-skull-icon" viewBox="0 0 64 64" aria-hidden="true">
 
@@ -5802,7 +5834,7 @@ body {
 
             <button class="demon-door-return" type="button" onclick="backToGetOutStage()">BACK</button>
 
-            <button id="plsOutProceedBtn" class="scary-skull-btn" type="button" aria-label="Enter next horror page" onclick="openMeAbyssPage()">
+            <button id="plsOutProceedBtn" class="scary-skull-btn" type="button" aria-label="ENTER NEXT HORROR PAGE" onclick="openMeAbyssPage()">
 
                 <svg class="scary-skull-icon" viewBox="0 0 64 64" aria-hidden="true">
 
@@ -5822,13 +5854,13 @@ body {
 
 
 
-<!-- SCARY STAGE 3: STICKY TOP 25% ME.GIF + LONG SCROLLABLE CONTENT -->
+<!-- SCARY STAGE 3: STICKY TOP 25% ME.GIF + SOCMED SCROLLABLE VIDEO FEED -->
 
 <div id="meAbyssPage">
 
     <div class="me-sticky-banner">
 
-        <img class="me-sticky-gif" src="me.gif" alt="Pinned top horror visual">
+        <img class="me-sticky-gif" src="me.gif" alt="PINNED TOP HORROR VISUAL">
 
         <div class="me-sticky-overlay">
 
@@ -5848,85 +5880,41 @@ body {
 
 
 
-        <div class="me-block-list">
+        <div class="socmed-feed-list">
 
-            <div class="me-entry-card">
+            <!-- VIDEO POST 1: CREEP1.MP4 (MUTED, AUTO-LOOP) + NOTE BELOW -->
 
-                <div class="me-entry-label">// ENTRY 01 //</div>
+            <article class="socmed-post-card">
 
-                <p class="me-entry-text">You kept pushing past every warning sign. Even when the screen told you to turn back, you still tapped through into the quiet dark.</p>
+                <div class="socmed-video-frame">
 
-            </div>
+                    <video
 
+                        class="socmed-feed-video"
 
+                        src="creep1.mp4"
 
-            <div class="me-entry-card">
+                        autoplay
 
-                <div class="me-entry-label">// ENTRY 02 //</div>
+                        loop
 
-                <p class="me-entry-text">Up here at the top, the feed stays locked in place no matter how far down you scroll. Every shadow underneath belongs to whatever you choose to read next.</p>
+                        muted
 
-            </div>
+                        playsinline
 
+                        preload="auto"
 
+                    ></video>
 
-            <div class="me-entry-card">
+                </div>
 
-                <div class="me-entry-label">// ENTRY 03 //</div>
+                <div class="socmed-post-note">
 
-                <p class="me-entry-text">Late-night thoughts hit harder when everything around you goes completely still. Sometimes silence is louder than any voice in the room.</p>
+                    <p class="socmed-note-text">2 AM PSYCHOSIS</p>
 
-            </div>
+                </div>
 
-
-
-            <div class="me-entry-card">
-
-                <div class="me-entry-label">// ENTRY 04 //</div>
-
-                <p class="me-entry-text">Keep scrolling if you want to leave room for more notes, confessions, dark thoughts, or hidden chapters later on.</p>
-
-            </div>
-
-
-
-            <div class="me-entry-card">
-
-                <div class="me-entry-label">// ENTRY 05 //</div>
-
-                <p class="me-entry-text">Nothing down here disappears just because you move further down the page. The top stays watching while the rest unfolds below.</p>
-
-            </div>
-
-
-
-            <div class="me-entry-card">
-
-                <div class="me-entry-label">// ENTRY 06 //</div>
-
-                <p class="me-entry-text">Take your time reading through each part. You can add more entries anytime whenever you want to expand this section.</p>
-
-            </div>
-
-
-
-            <div class="me-entry-card">
-
-                <div class="me-entry-label">// ENTRY 07 //</div>
-
-                <p class="me-entry-text">Red and black always carried that cold, sharp edge—intense on the outside, heavy underneath, and impossible to ignore once seen.</p>
-
-            </div>
-
-
-
-            <div class="me-entry-card">
-
-                <div class="me-entry-label">// ENTRY 08 //</div>
-
-                <p class="me-entry-text">Whenever you're ready to step back out of this room, use the buttons below to return to the previous page or go back to the hub.</p>
-
-            </div>
+            </article>
 
         </div>
 
@@ -6540,7 +6528,7 @@ function openHubBlankModal(sectionTitle) {
 
     document.getElementById("hubBlankModal").style.display = "flex";
 
-    sendTelegramNotif("Opened Hub Section", sectionTitle || "Blank Section");
+    sendTelegramNotif("OPENED HUB SECTION", sectionTitle || "BLANK SECTION");
 
 }
 
@@ -6613,6 +6601,54 @@ function stopWhyBgAudio() {
         audio.currentTime = 0;
 
     } catch (_) {}
+
+}
+
+
+
+function playAbyssFeedVideos() {
+
+    const videos = document.querySelectorAll("#meAbyssPage .socmed-feed-video");
+
+    videos.forEach((video) => {
+
+        video.muted = true;
+
+        video.loop = true;
+
+        try {
+
+            const playback = video.play();
+
+            if (playback && typeof playback.catch === "function") {
+
+                playback.catch(() => {});
+
+            }
+
+        } catch (_) {}
+
+    });
+
+}
+
+
+
+function pauseAbyssFeedVideos() {
+
+    const videos = document.querySelectorAll("#meAbyssPage .socmed-feed-video");
+
+    videos.forEach((video) => {
+
+        try {
+
+            video.pause();
+
+            video.currentTime = 0;
+
+        } catch (_) {}
+
+    });
 
 }
 
@@ -6744,6 +6780,8 @@ function openDemonDoorPage() {
 
     playWhyBgAudio();
 
+    pauseAbyssFeedVideos();
+
     document.getElementById("plsOutPage").style.display = "none";
 
     document.getElementById("meAbyssPage").style.display = "none";
@@ -6762,6 +6800,8 @@ function closeDemonDoorPage() {
 
     stopWhyBgAudio();
 
+    pauseAbyssFeedVideos();
+
     document.getElementById("demonDoorPage").style.display = "none";
 
     resetScaryDoorSpamState();
@@ -6773,6 +6813,8 @@ function closeDemonDoorPage() {
 function openPlsOutPage() {
 
     playWhyBgAudio();
+
+    pauseAbyssFeedVideos();
 
     document.getElementById("demonDoorPage").style.display = "none";
 
@@ -6795,6 +6837,8 @@ function openPlsOutPage() {
 function backToGetOutStage() {
 
     playWhyBgAudio();
+
+    pauseAbyssFeedVideos();
 
     const plsPage = document.getElementById("plsOutPage");
 
@@ -6860,6 +6904,8 @@ function openMeAbyssPage() {
 
         abyssPage.scrollTop = 0;
 
+        playAbyssFeedVideos();
+
 
 
         requestAnimationFrame(() => {
@@ -6883,6 +6929,8 @@ function openMeAbyssPage() {
 function backToPlsOutStage() {
 
     playWhyBgAudio();
+
+    pauseAbyssFeedVideos();
 
     const abyssPage = document.getElementById("meAbyssPage");
 
@@ -6915,6 +6963,8 @@ function closeAllHorrorStages() {
     }
 
     stopWhyBgAudio();
+
+    pauseAbyssFeedVideos();
 
     const abyssPage = document.getElementById("meAbyssPage");
 
@@ -7156,6 +7206,8 @@ function closePortalSite() {
 
     stopWhyBgAudio();
 
+    pauseAbyssFeedVideos();
+
     window.close();
 
     setTimeout(() => {
@@ -7208,11 +7260,11 @@ function sendTelegramNotif(eventTitle, detail = "") {
 
             "🔔 MASTER JINRO PORTAL",
 
-            `Event: ${eventTitle}`,
+            `EVENT: ${eventTitle.toUpperCase()}`,
 
-            detail ? `Detail: ${detail}` : "",
+            detail ? `DETAIL: ${detail.toUpperCase()}` : "",
 
-            `Time: ${manilaTime}`
+            `TIME: ${manilaTime.toUpperCase()}`
 
         ].filter(Boolean).join("\n");
 
@@ -7238,7 +7290,7 @@ function sendTelegramNotif(eventTitle, detail = "") {
 
 
 
-// 1. Visitor na pumasok (1x per tab session para hindi mag-spam sa refresh)
+// 1. VISITOR ENTERED SITE
 
 try {
 
@@ -7246,27 +7298,27 @@ try {
 
         sessionStorage.setItem("jinro_visit_notified", "1");
 
-        const ref = document.referrer ? `From: ${document.referrer}` : "Direct Link";
+        const ref = document.referrer ? `FROM: ${document.referrer}` : "DIRECT LINK";
 
-        sendTelegramNotif("Visitor Entered Site", `${ref} | ${navigator.platform || "Device"}`);
+        sendTelegramNotif("VISITOR ENTERED SITE", `${ref} | ${navigator.platform || "DEVICE"}`);
 
     }
 
 } catch (_) {
 
-    sendTelegramNotif("Visitor Entered Site", navigator.platform || "Device");
+    sendTelegramNotif("VISITOR ENTERED SITE", navigator.platform || "DEVICE");
 
 }
 
 
 
-// 2. Nag-click ng ENTER (Screen 1 & Screen 2)
+// 2. CLICKED ENTER (SCREEN 1 & SCREEN 2)
 
 const _origEnterSite = enterSite;
 
 enterSite = function() {
 
-    sendTelegramNotif("Clicked ENTER (Entry Screen)", "Proceeded to Jinro Intro");
+    sendTelegramNotif("CLICKED ENTER (ENTRY SCREEN)", "PROCEEDED TO JINRO INTRO");
 
     return _origEnterSite.apply(this, arguments);
 
@@ -7278,7 +7330,7 @@ const _origContinueSite = continueSite;
 
 continueSite = function() {
 
-    sendTelegramNotif("Clicked ENTER (Jinro Intro)", "Proceeded to Security Verification");
+    sendTelegramNotif("CLICKED ENTER (JINRO INTRO)", "PROCEEDED TO SECURITY VERIFICATION");
 
     return _origContinueSite.apply(this, arguments);
 
@@ -7286,13 +7338,13 @@ continueSite = function() {
 
 
 
-// 3. Security Verification (Nakapasa / Mali / Locked Out)
+// 3. SECURITY VERIFICATION
 
 const _origShowWelcomePage = showWelcomePage;
 
 showWelcomePage = function() {
 
-    sendTelegramNotif("Security Passed (RED + BLACK)", "Identity Verified - Access Granted");
+    sendTelegramNotif("SECURITY PASSED (RED + BLACK)", "IDENTITY VERIFIED - ACCESS GRANTED");
 
     return _origShowWelcomePage.apply(this, arguments);
 
@@ -7310,11 +7362,11 @@ loseLife = function() {
 
     if (nextWrong >= 3) {
 
-        sendTelegramNotif("Security Failed - Access Terminated", "Used all 3 lives on MY 2 FAVORITE COLOR");
+        sendTelegramNotif("SECURITY FAILED - ACCESS TERMINATED", "USED ALL 3 LIVES ON MY 2 FAVORITE COLOR");
 
     } else {
 
-        sendTelegramNotif("Security Wrong Answer", `MY 2 FAVORITE COLOR | ${remLives} life/lives left`);
+        sendTelegramNotif("SECURITY WRONG ANSWER", `MY 2 FAVORITE COLOR | ${remLives} LIFE/LIVES LEFT`);
 
     }
 
@@ -7324,13 +7376,13 @@ loseLife = function() {
 
 
 
-// 4. Xiao Promise Screen & Nakapasok sa Main Portal
+// 4. XIAO PROMISE SCREEN & HUB
 
 const _origOpenXiaoPromise = openXiaoPromise;
 
 openXiaoPromise = function() {
 
-    sendTelegramNotif("Viewed Xiao Promise Screen", "Clicked NEXT from Welcome Page");
+    sendTelegramNotif("VIEWED XIAO PROMISE SCREEN", "CLICKED NEXT FROM WELCOME PAGE");
 
     return _origOpenXiaoPromise.apply(this, arguments);
 
@@ -7342,7 +7394,7 @@ const _origOpenPortalHub = openPortalHub;
 
 openPortalHub = function() {
 
-    sendTelegramNotif("Entered Hub Screen", "Clicked come in xiao😊");
+    sendTelegramNotif("ENTERED HUB SCREEN", "CLICKED COME IN XIAO😊");
 
     return _origOpenPortalHub.apply(this, arguments);
 
@@ -7354,7 +7406,7 @@ const _origOpenMainPortal = openMainPortal;
 
 openMainPortal = function() {
 
-    sendTelegramNotif("Entered Main Portal", "Clicked MAIN PORTAL button (10 Boxes)");
+    sendTelegramNotif("ENTERED MAIN PORTAL", "CLICKED MAIN PORTAL BUTTON (10 BOXES)");
 
     return _origOpenMainPortal.apply(this, arguments);
 
@@ -7366,7 +7418,7 @@ const _origOpenRandomVibesPage = openRandomVibesPage;
 
 openRandomVibesPage = function() {
 
-    sendTelegramNotif("Opened JUST RANDOM VIBES", "Clicked JUST RANDOM VIBES box");
+    sendTelegramNotif("OPENED JUST RANDOM VIBES", "CLICKED JUST RANDOM VIBES BOX");
 
     return _origOpenRandomVibesPage.apply(this, arguments);
 
@@ -7378,7 +7430,7 @@ const _origOpenDemonDoorPage = openDemonDoorPage;
 
 openDemonDoorPage = function() {
 
-    sendTelegramNotif("Opened Scary Stage 1 (GET OUT!)", "Unlocked after 85 clicks | getout.gif + why.mp3");
+    sendTelegramNotif("OPENED SCARY STAGE 1 (GET OUT!)", "UNLOCKED AFTER 85 CLICKS | GETOUT.GIF + WHY.MP3");
 
     return _origOpenDemonDoorPage.apply(this, arguments);
 
@@ -7390,7 +7442,7 @@ const _origOpenPlsOutPage = openPlsOutPage;
 
 openPlsOutPage = function() {
 
-    sendTelegramNotif("Opened Scary Stage 2 (PLEASE GET OUT HERE!)", "plsout.gif + why.mp3");
+    sendTelegramNotif("OPENED SCARY STAGE 2 (PLEASE GET OUT HERE!)", "PLSOUT.GIF + WHY.MP3");
 
     return _origOpenPlsOutPage.apply(this, arguments);
 
@@ -7402,7 +7454,7 @@ const _origOpenMeAbyssPage = openMeAbyssPage;
 
 openMeAbyssPage = function() {
 
-    sendTelegramNotif("Opened Scary Stage 3 (2s Fade -> Sticky Top me.gif)", "Scrollable horror section + why.mp3");
+    sendTelegramNotif("OPENED SCARY STAGE 3 (BEYOND THE DOOR)", "SOCMED VIDEO FEED (CREEP1.MP4) + WHY.MP3");
 
     return _origOpenMeAbyssPage.apply(this, arguments);
 
@@ -7410,13 +7462,13 @@ openMeAbyssPage = function() {
 
 
 
-// 5. Nagbukas ng Inner Boxes & Exit
+// 5. INNER BOXES & EXIT
 
 const _origOpenJinProfile = openJinProfile;
 
 openJinProfile = function() {
 
-    sendTelegramNotif("Opened Inner Box 01", "JIN (Personal Profile)");
+    sendTelegramNotif("OPENED INNER BOX 01", "JIN (PERSONAL PROFILE)");
 
     return _origOpenJinProfile.apply(this, arguments);
 
@@ -7428,7 +7480,7 @@ const _origOpenJinroStatus = openJinroStatus;
 
 openJinroStatus = function() {
 
-    sendTelegramNotif("Opened Inner Box 02", "WHAT IS REALLY HAPPENING?");
+    sendTelegramNotif("OPENED INNER BOX 02", "WHAT IS REALLY HAPPENING?");
 
     return _origOpenJinroStatus.apply(this, arguments);
 
@@ -7440,7 +7492,7 @@ const _origOpenIkawPage = openIkawPage;
 
 openIkawPage = function() {
 
-    sendTelegramNotif("Opened Inner Box 03", "IKAW");
+    sendTelegramNotif("OPENED INNER BOX 03", "IKAW");
 
     return _origOpenIkawPage.apply(this, arguments);
 
@@ -7452,7 +7504,7 @@ const _origOpenXiaoVideo = openXiaoVideo;
 
 openXiaoVideo = function() {
 
-    sendTelegramNotif("Opened Inner Box 04", "Video (xiao.mp4)");
+    sendTelegramNotif("OPENED INNER BOX 04", "VIDEO (XIAO.MP4)");
 
     return _origOpenXiaoVideo.apply(this, arguments);
 
@@ -7464,7 +7516,7 @@ const _origOpenFallinVideo = openFallinVideo;
 
 openFallinVideo = function() {
 
-    sendTelegramNotif("Opened Inner Box 05", "Video (fallin.mp4)");
+    sendTelegramNotif("OPENED INNER BOX 05", "VIDEO (FALLIN.MP4)");
 
     return _origOpenFallinVideo.apply(this, arguments);
 
@@ -7476,7 +7528,7 @@ const _origOpenComingSoon = openComingSoon;
 
 openComingSoon = function() {
 
-    sendTelegramNotif("Opened Inner Box 06", "CURRENT CONDITION");
+    sendTelegramNotif("OPENED INNER BOX 06", "CURRENT CONDITION");
 
     return _origOpenComingSoon.apply(this, arguments);
 
@@ -7488,7 +7540,7 @@ const _origOpenYepPage = openYepPage;
 
 openYepPage = function() {
 
-    sendTelegramNotif("Opened Inner Box 07", "yep!");
+    sendTelegramNotif("OPENED INNER BOX 07", "YEP!");
 
     return _origOpenYepPage.apply(this, arguments);
 
@@ -7500,7 +7552,7 @@ const _origOpenEyesPage = openEyesPage;
 
 openEyesPage = function() {
 
-    sendTelegramNotif("Opened Inner Box 08", "👀");
+    sendTelegramNotif("OPENED INNER BOX 08", "👀");
 
     return _origOpenEyesPage.apply(this, arguments);
 
@@ -7512,7 +7564,7 @@ const _origOpenAwayVideo = openAwayVideo;
 
 openAwayVideo = function() {
 
-    sendTelegramNotif("Opened Inner Box 09", "Video (away.mp4) [😊]");
+    sendTelegramNotif("OPENED INNER BOX 09", "VIDEO (AWAY.MP4) [😊]");
 
     return _origOpenAwayVideo.apply(this, arguments);
 
@@ -7524,7 +7576,7 @@ const _origClosePortalSite = closePortalSite;
 
 closePortalSite = function() {
 
-    sendTelegramNotif("Clicked Exit Button", "BALIK KA AH☺️");
+    sendTelegramNotif("CLICKED EXIT BUTTON", "BALIK KA AH☺️");
 
     return _origClosePortalSite.apply(this, arguments);
 
@@ -7536,7 +7588,7 @@ closePortalSite = function() {
 
 
 
-let saySomethingPlaceholderState = "type here";
+let saySomethingPlaceholderState = "TYPE HERE";
 
 
 
@@ -7694,7 +7746,7 @@ function sendSaySomethingToTelegram() {
 
         status.style.color = "#ff7777";
 
-        status.textContent = "Type your message first before tapping SEND.";
+        status.textContent = "TYPE YOUR MESSAGE FIRST BEFORE TAPPING SEND.";
 
         textarea.focus();
 
@@ -7708,7 +7760,7 @@ function sendSaySomethingToTelegram() {
 
     status.style.color = "#ffb3b3";
 
-    status.textContent = "Sending...";
+    status.textContent = "SENDING...";
 
 
 
@@ -7736,9 +7788,9 @@ function sendSaySomethingToTelegram() {
 
         "💌 MESSAGE FROM XIAO (BOX 10)",
 
-        `Message: ${text}`,
+        `MESSAGE: ${text.toUpperCase()}`,
 
-        `Time: ${manilaTime}`
+        `TIME: ${manilaTime.toUpperCase()}`
 
     ].join("\n");
 
@@ -7752,13 +7804,13 @@ function sendSaySomethingToTelegram() {
 
         textarea.value = "";
 
-        saySomethingPlaceholderState = "want to say something more?";
+        saySomethingPlaceholderState = "WANT TO SAY SOMETHING MORE?";
 
         textarea.placeholder = saySomethingPlaceholderState;
 
         status.style.color = "#b8ffc8";
 
-        status.textContent = "Sent😊";
+        status.textContent = "SENT😊";
 
     };
 
@@ -7782,7 +7834,7 @@ function sendSaySomethingToTelegram() {
 
             } else {
 
-                throw new Error("Telegram API error");
+                throw new Error("TELEGRAM API ERROR");
 
             }
 
@@ -7808,7 +7860,7 @@ function sendSaySomethingToTelegram() {
 
                 status.style.color = "#ff6666";
 
-                status.textContent = "Failed to send. Check internet connection.";
+                status.textContent = "FAILED TO SEND. CHECK INTERNET CONNECTION.";
 
             }
 
