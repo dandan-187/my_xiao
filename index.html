@@ -3728,7 +3728,7 @@ body {
 
 
 
-/* BOX 3 IN HUB: ULTRA HORROR — NAGWAWALA SA LOOB + VIBRATING SKULL + NO-SIGNAL RED/BLACK TV */
+/* BOX 3 IN HUB: WAG.GIF FULL-FIT BG + CREEPY SHAKE + RED SHINE (NO TEXT) */
 
 .hub-demon-door {
 
@@ -3740,315 +3740,193 @@ body {
 
     border-radius: 18px;
 
-    border: 1.5px solid #ff1a1a;
+    border: 1.5px solid #ff1e1e;
 
     cursor: pointer;
 
     overflow: hidden;
 
-    display: flex;
+    background-color: #050000;
 
-    flex-direction: column;
+    background-image:
 
-    align-items: center;
+        radial-gradient(circle at 50% 50%, rgba(255, 0, 0, .14), rgba(0, 0, 0, .62) 85%),
 
-    justify-content: center;
+        url("wag.gif");
 
-    background:
+    background-size: cover;
 
-        radial-gradient(circle at 50% 50%, rgba(160, 0, 0, .42), rgba(20, 0, 0, .92) 55%, #000000 88%);
+    background-position: center center;
+
+    background-repeat: no-repeat;
 
     box-shadow:
 
-        0 0 30px rgba(255, 0, 0, .6),
+        0 0 24px rgba(255, 0, 0, .65),
 
-        0 0 75px rgba(150, 0, 0, .45),
+        0 0 60px rgba(175, 0, 0, .48),
 
-        inset 0 0 46px #000000;
+        inset 0 0 32px rgba(0, 0, 0, .82);
 
-    animation: demonThrashBox 2.3s infinite;
+    animation:
+
+        creepyDoorShake 1.9s infinite,
+
+        creepyRedAura 2.2s ease-in-out infinite alternate;
 
     transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 
 }
 
+
+
+.hub-demon-door::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 17px;
+
+    background:
+
+        radial-gradient(circle at 50% 50%, transparent 32%, rgba(0, 0, 0, .78) 100%),
+
+        linear-gradient(180deg, rgba(255, 0, 0, .18), rgba(60, 0, 0, .35));
+
+    box-shadow: inset 0 0 26px rgba(255, 0, 0, .42);
+
+    pointer-events: none;
+
+}
+
+
+
+.hub-demon-door::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: -15%;
+
+    left: -130%;
+
+    width: 75%;
+
+    height: 130%;
+
+    background: linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        rgba(255, 30, 30, .18),
+
+        rgba(255, 90, 90, .42),
+
+        rgba(255, 20, 20, .18),
+
+        transparent
+
+    );
+
+    transform: skewX(-24deg);
+
+    animation: creepyRedShine 2.7s ease-in-out infinite;
+
+    pointer-events: none;
+
+}
+
+
+
 .hub-demon-door:hover {
 
-    transform: scale(1.035);
-
-    border-color: #ff4444;
+    border-color: #ff4d4d;
 
     box-shadow:
 
-        0 0 45px rgba(255, 20, 20, .88),
+        0 0 36px rgba(255, 20, 20, .95),
 
-        0 0 95px rgba(190, 0, 0, .68),
+        0 0 85px rgba(200, 0, 0, .72),
 
-        inset 0 0 55px #000000;
-
-}
-
-
-
-/* Red & Black TV Static Noise */
-
-.door-tv-static {
-
-    position: absolute;
-
-    inset: -12px;
-
-    background:
-
-        repeating-radial-gradient(circle at 25% 35%, rgba(255, 25, 25, .18) 0 1px, transparent 1px 4px),
-
-        repeating-radial-gradient(circle at 75% 65%, rgba(255, 0, 0, .14) 0 1px, transparent 1px 5px),
-
-        repeating-linear-gradient(0deg, rgba(255, 0, 0, .14) 0 2px, rgba(0, 0, 0, .9) 2px 5px);
-
-    opacity: .72;
-
-    animation: tvNoiseShift .15s steps(2) infinite;
-
-    pointer-events: none;
+        inset 0 0 24px rgba(255, 0, 0, .55);
 
 }
 
 
 
-/* Rolling CRT TV Scanline & Horizontal Glitch Tear */
+@keyframes creepyDoorShake {
 
-.door-tv-scanline {
+    0%, 58%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
 
-    position: absolute;
+    60% { transform: translate(-3px, 2px) rotate(-1deg) scale(1.015); }
 
-    left: 0;
+    62% { transform: translate(4px, -2px) rotate(1.1deg) scale(1.02); }
 
-    right: 0;
+    64% { transform: translate(-4px, -1px) rotate(-1.2deg) scale(1.015); }
 
-    height: 22px;
+    66% { transform: translate(3px, 2px) rotate(.9deg) scale(1.02); }
 
-    background: linear-gradient(to bottom, transparent, rgba(255, 40, 40, .45), rgba(255, 120, 120, .2), transparent);
+    68% { transform: translate(-2px, -2px) rotate(-.8deg) scale(1.01); }
 
-    animation: tvScanSweep 2.4s linear infinite;
+    70% { transform: translate(2px, 1px) rotate(.6deg) scale(1); }
 
-    pointer-events: none;
+    72% { transform: translate(0, 0) rotate(0deg) scale(1); }
 
-}
+    88% { transform: translate(-1.5px, 1px) rotate(-.5deg); }
 
+    90% { transform: translate(1.5px, -1px) rotate(.5deg); }
 
-
-/* Violent Claw / Slash Impacts from Something Thrashing Inside */
-
-.door-thrash-slashes {
-
-    position: absolute;
-
-    inset: -12%;
-
-    background:
-
-        linear-gradient(122deg, transparent 43%, rgba(255, 20, 20, .9) 44.5%, transparent 46.5%),
-
-        linear-gradient(58deg, transparent 50%, rgba(255, 0, 0, .82) 51.5%, transparent 53.5%),
-
-        linear-gradient(148deg, transparent 56%, rgba(255, 65, 65, .75) 57.5%, transparent 59%),
-
-        radial-gradient(circle at 50% 50%, rgba(255, 0, 0, .35), transparent 65%);
-
-    opacity: 0;
-
-    animation: thrashSlashFlash 2.9s infinite;
-
-    pointer-events: none;
+    92% { transform: translate(0, 0) rotate(0deg); }
 
 }
 
 
 
-/* Vibrating & Lunging Red Skull */
+@keyframes creepyRedAura {
 
-.door-skull-wrap {
+    from {
 
-    position: relative;
+        box-shadow:
 
-    z-index: 2;
+            0 0 18px rgba(255, 0, 0, .48),
 
-    width: 82px;
+            0 0 46px rgba(140, 0, 0, .34),
 
-    height: 82px;
+            inset 0 0 34px rgba(0, 0, 0, .86);
 
-    margin: 0 auto 6px;
+        filter: contrast(1.08) brightness(.92);
 
-    display: flex;
+    }
 
-    align-items: center;
+    to {
 
-    justify-content: center;
+        box-shadow:
 
-    animation: skullVibrate .12s infinite, skullLunge 3.1s ease-in-out infinite;
+            0 0 34px rgba(255, 20, 20, .9),
 
-    filter: drop-shadow(0 0 12px rgba(255, 0, 0, .95)) drop-shadow(0 0 26px rgba(255, 20, 20, .75));
+            0 0 78px rgba(210, 0, 0, .65),
 
-}
+            inset 0 0 22px rgba(255, 0, 0, .35);
 
-.door-skull-svg {
+        filter: contrast(1.18) brightness(1.05);
 
-    width: 100%;
-
-    height: 100%;
-
-    fill: #ff1e1e;
+    }
 
 }
 
 
 
-/* Flickering NO SIGNAL Tag */
+@keyframes creepyRedShine {
 
-.door-nosignal-badge {
+    0%, 28% { left: -130%; }
 
-    position: relative;
-
-    z-index: 2;
-
-    display: inline-block;
-
-    padding: 3px 11px;
-
-    border: 1px solid rgba(255, 45, 45, .85);
-
-    background: rgba(110, 0, 0, .42);
-
-    color: #ff6666;
-
-    font-size: 9px;
-
-    font-weight: 900;
-
-    letter-spacing: 3px;
-
-    text-shadow: 0 0 10px red;
-
-    animation: signalFlicker 1.15s infinite;
-
-}
-
-
-
-@keyframes demonThrashBox {
-
-    0%, 70%, 100% { transform: translate(0, 0) rotate(0deg); }
-
-    72% { transform: translate(-5px, 2px) rotate(-1.2deg); }
-
-    74% { transform: translate(6px, -3px) rotate(1.4deg); }
-
-    76% { transform: translate(-6px, -2px) rotate(-1.4deg); }
-
-    78% { transform: translate(5px, 3px) rotate(1deg); }
-
-    80% { transform: translate(-3px, 1px) rotate(-.6deg); }
-
-    82% { transform: translate(0, 0) rotate(0deg); }
-
-}
-
-
-
-@keyframes modalThrash {
-
-    0%, 78%, 100% { transform: translate(0, 0) rotate(0deg); }
-
-    80% { transform: translate(-6px, 3px) rotate(-.6deg); }
-
-    82% { transform: translate(7px, -4px) rotate(.7deg); }
-
-    84% { transform: translate(-5px, -2px) rotate(-.5deg); }
-
-    86% { transform: translate(4px, 2px) rotate(.4deg); }
-
-    88% { transform: translate(0, 0) rotate(0deg); }
-
-}
-
-
-
-@keyframes skullVibrate {
-
-    0% { transform: translate(-1.8px, -1.2px) rotate(-1.8deg); }
-
-    25% { transform: translate(1.8px, -1.6px) rotate(1.8deg); }
-
-    50% { transform: translate(-1.6px, 1.8px) rotate(-1.2deg); }
-
-    75% { transform: translate(1.6px, 1.2px) rotate(1.2deg); }
-
-    100% { transform: translate(-1.2px, 0) rotate(0deg); }
-
-}
-
-
-
-@keyframes skullLunge {
-
-    0%, 74%, 100% { scale: 1; }
-
-    79% { scale: 1.28; }
-
-    85% { scale: .93; }
-
-}
-
-
-
-@keyframes thrashSlashFlash {
-
-    0%, 68%, 100% { opacity: 0; transform: scale(1); }
-
-    70% { opacity: 1; transform: scale(1.07); }
-
-    72% { opacity: .15; }
-
-    74% { opacity: 1; transform: scale(1.12); }
-
-    78% { opacity: 0; }
-
-}
-
-
-
-@keyframes tvNoiseShift {
-
-    0% { background-position: 0 0, 0 0, 0 0; }
-
-    100% { background-position: 32px -22px, -24px 18px, 0 14px; }
-
-}
-
-
-
-@keyframes tvScanSweep {
-
-    0% { top: -24px; opacity: .25; }
-
-    50% { opacity: .9; }
-
-    100% { top: 112%; opacity: .25; }
-
-}
-
-
-
-@keyframes signalFlicker {
-
-    0%, 42%, 100% { opacity: 1; }
-
-    45% { opacity: .2; }
-
-    49% { opacity: .95; }
-
-    53% { opacity: .12; }
+    72%, 100% { left: 155%; }
 
 }
 
@@ -4300,7 +4178,7 @@ body {
 
 
 
-/* 3RD BUTTON MODAL PAGE - NO-SIGNAL HORROR TV & VIBRATING SKULL */
+/* 3RD BUTTON MODAL PAGE */
 
 #demonDoorPage {
 
@@ -4330,24 +4208,6 @@ body {
 
 }
 
-.demon-modal-static {
-
-    position: fixed;
-
-    inset: 0;
-
-    background:
-
-        repeating-radial-gradient(circle at 50% 50%, rgba(255, 20, 20, .16) 0 1px, transparent 1px 4px),
-
-        repeating-linear-gradient(0deg, rgba(255, 0, 0, .14) 0 2px, rgba(0, 0, 0, .92) 2px 5px);
-
-    animation: tvNoiseShift .15s steps(2) infinite;
-
-    pointer-events: none;
-
-}
-
 .demon-door-card {
 
     position: relative;
@@ -4367,52 +4227,6 @@ body {
     box-shadow: 0 0 48px rgba(255, 0, 0, .48), inset 0 0 52px rgba(0, 0, 0, .98);
 
     text-align: center;
-
-    animation: modalThrash 3.8s infinite;
-
-}
-
-.demon-tv-frame {
-
-    position: relative;
-
-    width: min(380px, 88%);
-
-    margin: 0 auto 26px;
-
-    padding: 24px 16px;
-
-    border-radius: 14px;
-
-    border: 2px solid rgba(255, 35, 35, .88);
-
-    background: #040000;
-
-    overflow: hidden;
-
-    box-shadow: 0 0 32px rgba(255, 0, 0, .45), inset 0 0 34px rgba(0, 0, 0, .96);
-
-}
-
-.demon-tv-text {
-
-    position: relative;
-
-    z-index: 2;
-
-    margin-top: 10px;
-
-    color: #ff4242;
-
-    font-size: 11px;
-
-    font-weight: 900;
-
-    letter-spacing: 4px;
-
-    text-shadow: 0 0 12px red;
-
-    animation: signalFlicker .9s infinite;
 
 }
 
@@ -4742,27 +4556,7 @@ body {
 
 
 
-            <button class="hub-demon-door" type="button" aria-label="No signal horror door" onclick="openDemonDoorPage()">
-
-                <div class="door-tv-static"></div>
-
-                <div class="door-tv-scanline"></div>
-
-                <div class="door-thrash-slashes"></div>
-
-                <div class="door-skull-wrap">
-
-                    <svg class="door-skull-svg" viewBox="0 0 64 64" aria-hidden="true">
-
-                        <path d="M32 6C17.6 6 8 15.2 8 27.5c0 7.4 3.6 13.7 9.2 17.5V56c0 1.7 1.3 3 3 3h23.6c1.7 0 3-1.3 3-3V45c5.6-3.8 9.2-10.1 9.2-17.5C56 15.2 46.4 6 32 6zm-9.5 27a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11zm19 0a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11zM32 35.5l4 7h-8l4-7zM23 53v-5h3v5h-3zm7.5 0v-5h3v5h-3zm7.5 0v-5h3v5h-3z"/>
-
-                    </svg>
-
-                </div>
-
-                <span class="door-nosignal-badge">NO SIGNAL</span>
-
-            </button>
+            <button class="hub-demon-door" type="button" aria-label="Unlabeled doorway" onclick="openDemonDoorPage()"></button>
 
         </div>
 
@@ -5442,35 +5236,11 @@ body {
 
 
 
-<!-- 3RD BUTTON PAGE - NO-SIGNAL HORROR TV & VIBRATING SKULL -->
+<!-- 3RD BUTTON PAGE -->
 
 <div id="demonDoorPage">
 
-    <div class="demon-modal-static"></div>
-
     <div class="demon-door-card">
-
-        <div class="demon-tv-frame">
-
-            <div class="door-tv-static"></div>
-
-            <div class="door-tv-scanline"></div>
-
-            <div class="door-thrash-slashes"></div>
-
-            <div class="door-skull-wrap" style="width:98px;height:98px;">
-
-                <svg class="door-skull-svg" viewBox="0 0 64 64" aria-hidden="true">
-
-                    <path d="M32 6C17.6 6 8 15.2 8 27.5c0 7.4 3.6 13.7 9.2 17.5V56c0 1.7 1.3 3 3 3h23.6c1.7 0 3-1.3 3-3V45c5.6-3.8 9.2-10.1 9.2-17.5C56 15.2 46.4 6 32 6zm-9.5 27a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11zm19 0a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11zM32 35.5l4 7h-8l4-7zM23 53v-5h3v5h-3zm7.5 0v-5h3v5h-3zm7.5 0v-5h3v5h-3z"/>
-
-                </svg>
-
-            </div>
-
-            <div class="demon-tv-text">NO SIGNAL // SOMETHING IS THRASHING INSIDE</div>
-
-        </div>
 
         <button class="demon-door-return" type="button" onclick="closeDemonDoorPage()">RETURN</button>
 
@@ -6530,7 +6300,7 @@ const _origOpenDemonDoorPage = openDemonDoorPage;
 
 openDemonDoorPage = function() {
 
-    sendTelegramNotif("Opened Horror Doorway", "Clicked 3rd Hub Door");
+    sendTelegramNotif("Opened Unlabeled Doorway", "Clicked 3rd Hub Door");
 
     return _origOpenDemonDoorPage.apply(this, arguments);
 
