@@ -1178,7 +1178,7 @@ body {
 
     color: white;
 
-    font-size: clamp(30px, 6vw, 55px);
+    font-size: clamp(28px, 5.5vw, 48px);
 
     font-weight: 900;
 
@@ -1192,7 +1192,7 @@ body {
 
         0 0 30px rgba(255,0,0,0.5);
 
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 
     opacity: 0;
 
@@ -1236,13 +1236,13 @@ body {
 
 .question-subtitle {
 
-    color: #999;
+    color: #aaa;
 
     font-size: 11px;
 
-    letter-spacing: 3px;
+    letter-spacing: 2.5px;
 
-    margin-bottom: 45px;
+    margin-bottom: 24px;
 
     opacity: 0;
 
@@ -1268,9 +1268,11 @@ body {
 
     justify-content: center;
 
-    gap: 25px;
+    gap: 11px;
 
     flex-wrap: wrap;
+
+    margin-top: 10px;
 
     opacity: 0;
 
@@ -1288,9 +1290,13 @@ body {
 
 .answer-btn {
 
-    width: 145px;
+    width: min(175px, 42vw);
 
-    height: 52px;
+    min-width: 125px;
+
+    height: 46px;
+
+    padding: 0 10px;
 
     background: rgba(255,0,0,0.06);
 
@@ -1298,11 +1304,11 @@ body {
 
     color: #ff3333;
 
-    font-size: 14px;
+    font-size: 12px;
 
     font-weight: bold;
 
-    letter-spacing: 5px;
+    letter-spacing: 3px;
 
     cursor: pointer;
 
@@ -1312,7 +1318,7 @@ body {
 
         inset 0 0 12px rgba(255,0,0,0.1);
 
-    transition: .3s;
+    transition: .25s;
 
 }
 
@@ -1324,7 +1330,7 @@ body {
 
     color: white;
 
-    transform: scale(1.08);
+    transform: scale(1.05);
 
     box-shadow:
 
@@ -1338,13 +1344,31 @@ body {
 
 
 
+.answer-btn.picked-color {
+
+    background: rgba(255, 24, 24, 0.36);
+
+    border-color: #ff9999;
+
+    color: #ffffff;
+
+    box-shadow:
+
+        0 0 18px #ff2424,
+
+        inset 0 0 14px rgba(255, 120, 120, 0.35);
+
+}
+
+
+
 /* FOOTER */
 
 
 
 .security-footer {
 
-    margin-top: 55px;
+    margin-top: 40px;
 
     color: #661111;
 
@@ -1564,76 +1588,6 @@ body {
 
 
 
-/* NEXT QUESTION PLACEHOLDER */
-
-
-
-.next-question {
-
-    display: none;
-
-    opacity: 0;
-
-}
-
-
-
-.next-question.show {
-
-    display: block;
-
-    animation: questionAppear 1s ease forwards;
-
-}
-
-
-
-.next-title {
-
-    color: #ff1717;
-
-    font-size: 12px;
-
-    letter-spacing: 5px;
-
-    margin-bottom: 25px;
-
-}
-
-
-
-.next-description {
-
-    font-size: clamp(24px, 5vw, 40px);
-
-    font-weight: bold;
-
-    color: white;
-
-    letter-spacing: 3px;
-
-    text-shadow: 0 0 20px red;
-
-    margin-bottom: 20px;
-
-}
-
-
-
-.next-info {
-
-    font-size: 11px;
-
-    color: #888;
-
-    letter-spacing: 2px;
-
-    line-height: 2;
-
-}
-
-
-
 /* MOBILE */
 
 
@@ -1666,7 +1620,7 @@ body {
 
     .question-subtitle {
 
-        margin-bottom: 20px;
+        margin-bottom: 16px;
 
     }
 
@@ -1674,7 +1628,7 @@ body {
 
     .security-footer {
 
-        margin-top: 25px;
+        margin-top: 20px;
 
     }
 
@@ -1754,7 +1708,7 @@ body {
 
     display: inline-flex; align-items: center; justify-content: center;
 
-    gap: 9px; margin: 0 auto 18px; padding: 9px 17px;
+    gap: 9px; margin: 0 auto 16px; padding: 9px 17px;
 
     border: 1px solid rgba(255,35,35,.55); border-radius: 30px;
 
@@ -1773,38 +1727,6 @@ body {
     background: #ff2424; box-shadow: 0 0 10px #f00;
 
 }
-
-.question-photo-wrap {
-
-    width: min(220px, 52vw); margin: 22px auto 0;
-
-    opacity: 0; transform: translateY(24px) scale(.94); filter: blur(8px);
-
-}
-
-.question-photo-wrap.show { animation: xiaoPhotoReveal 1.25s ease forwards; }
-
-.question-photo {
-
-    display: block; width: 100%; max-height: 245px; object-fit: contain;
-
-    border-radius: 14px; border: 1px solid rgba(255,35,35,.55);
-
-    box-shadow: 0 0 22px rgba(255,0,0,.25), 0 0 55px rgba(255,0,0,.12);
-
-}
-
-@keyframes xiaoPhotoReveal {
-
-    to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-
-}
-
-.answers { gap: 13px; margin-top: 10px; }
-
-.answer-btn { width: min(230px, 42vw); min-width: 135px; padding: 0 10px; }
-
-.answer-btn.correct-choice { border-color: #ff7777; }
 
 .lives-warning {
 
@@ -2032,9 +1954,9 @@ body {
 
     .security-content { padding:14px 10px; }
 
-    .question { font-size:clamp(25px,7vw,40px); }
+    .question { font-size:clamp(24px,6.5vw,38px); }
 
-    .question-subtitle { margin-bottom:20px; }
+    .question-subtitle { margin-bottom:18px; }
 
 }
 
@@ -2928,166 +2850,6 @@ body {
 
 
 
-/* XIAO REPLY BOX IN MAIN PORTAL */
-
-.xiao-reply-box {
-
-    position: relative;
-
-    z-index: 2;
-
-    margin-top: 24px;
-
-    padding: 16px;
-
-    border: 1px solid rgba(255,35,35,.65);
-
-    background: linear-gradient(145deg, rgba(45,0,0,.48), rgba(6,0,0,.92));
-
-    box-shadow: 0 0 18px rgba(255,0,0,.16), inset 0 0 18px rgba(255,0,0,.06);
-
-}
-
-.xiao-reply-label {
-
-    color: #ff6666;
-
-    font-size: 10px;
-
-    letter-spacing: 3px;
-
-    margin-bottom: 10px;
-
-    text-transform: uppercase;
-
-}
-
-.xiao-reply-row {
-
-    display: flex;
-
-    gap: 10px;
-
-    align-items: center;
-
-}
-
-.xiao-reply-input {
-
-    flex: 1;
-
-    min-width: 0;
-
-    height: 44px;
-
-    padding: 0 14px;
-
-    border: 1px solid rgba(255,55,55,.7);
-
-    border-radius: 6px;
-
-    background: rgba(0,0,0,.78);
-
-    color: #fff;
-
-    font-size: 13px;
-
-    outline: none;
-
-}
-
-.xiao-reply-input::placeholder {
-
-    color: #9b8c8c;
-
-}
-
-.xiao-reply-input:focus {
-
-    border-color: #ff2424;
-
-    box-shadow: 0 0 12px rgba(255,0,0,.35);
-
-}
-
-.xiao-reply-send {
-
-    height: 44px;
-
-    padding: 0 20px;
-
-    border: 1px solid #ff2424;
-
-    border-radius: 6px;
-
-    background: linear-gradient(135deg, rgba(130,0,0,.85), rgba(15,0,0,.96));
-
-    color: #fff;
-
-    font-size: 12px;
-
-    font-weight: 800;
-
-    letter-spacing: 2px;
-
-    cursor: pointer;
-
-    box-shadow: 0 0 12px rgba(255,0,0,.35);
-
-    transition: transform .2s ease, background .2s ease;
-
-}
-
-.xiao-reply-send:hover:not(:disabled) {
-
-    transform: scale(1.03);
-
-    background: linear-gradient(135deg, rgba(175,0,0,.95), rgba(25,0,0,.98));
-
-}
-
-.xiao-reply-send:disabled {
-
-    opacity: .6;
-
-    cursor: not-allowed;
-
-}
-
-.xiao-reply-status {
-
-    margin-top: 8px;
-
-    min-height: 16px;
-
-    font-size: 11px;
-
-    letter-spacing: 1px;
-
-    color: #ff8888;
-
-}
-
-@media (max-width: 600px) {
-
-    .xiao-reply-row {
-
-        flex-direction: column;
-
-        align-items: stretch;
-
-    }
-
-    .xiao-reply-send {
-
-        width: 100%;
-
-    }
-
-}
-
-
-
 /* TENTH BOX - YOU WANT TO SAY SOMETHING? */
 
 #saySomethingPage {
@@ -3450,7 +3212,7 @@ body {
 
 
 
-/* BOX 2 IN HUB: JUST RANDOM VIBES (LIGHT GREEN, RED & BLACK THEME + SPECIAL EFFECTS) */
+/* BOX 2 IN HUB: JUST RANDOM VIBES (LIGHT GREEN THEME + SPECIAL EFFECTS) */
 
 @property --vibe-angle {
 
@@ -3482,29 +3244,27 @@ body {
 
         from var(--vibe-angle),
 
+        #b8ffc8,
+
         #7dff9b,
 
-        #ff1f1f,
+        #071409,
 
-        #050505,
+        #d4ffde,
 
-        #a8ffbe,
+        #8effa8,
 
-        #ff3b3b,
+        #050c06,
 
-        #070707,
-
-        #7dff9b
+        #b8ffc8
 
     );
 
     box-shadow:
 
-        0 0 22px rgba(125, 255, 155, .36),
+        0 0 24px rgba(158, 255, 179, .38),
 
-        0 0 42px rgba(255, 31, 31, .34),
-
-        inset 0 0 16px rgba(125, 255, 155, .14);
+        inset 0 0 16px rgba(158, 255, 179, .14);
 
     animation: vibeBorderSpin 3.8s linear infinite, vibeFloat 3.2s ease-in-out infinite alternate;
 
@@ -3526,19 +3286,19 @@ body {
 
         from var(--vibe-angle),
 
-        rgba(125, 255, 155, .65),
+        rgba(158, 255, 179, .62),
 
-        rgba(255, 31, 31, .6),
+        rgba(125, 255, 155, .45),
 
         rgba(0, 0, 0, .9),
 
-        rgba(125, 255, 155, .65)
+        rgba(158, 255, 179, .62)
 
     );
 
     filter: blur(15px);
 
-    opacity: .68;
+    opacity: .62;
 
     z-index: -1;
 
@@ -3552,9 +3312,7 @@ body {
 
     box-shadow:
 
-        0 0 32px rgba(125, 255, 155, .65),
-
-        0 0 60px rgba(255, 31, 31, .58);
+        0 0 34px rgba(158, 255, 179, .65);
 
 }
 
@@ -3586,17 +3344,15 @@ body {
 
     background:
 
-        radial-gradient(circle at 22% 22%, rgba(125, 255, 155, .20), transparent 46%),
-
-        radial-gradient(circle at 80% 78%, rgba(255, 24, 24, .26), transparent 50%),
+        radial-gradient(circle at 28% 28%, rgba(158, 255, 179, .22), transparent 50%),
 
         repeating-linear-gradient(
 
             135deg,
 
-            rgba(125, 255, 155, .04) 0px,
+            rgba(158, 255, 179, .05) 0px,
 
-            rgba(125, 255, 155, .04) 2px,
+            rgba(158, 255, 179, .05) 2px,
 
             transparent 2px,
 
@@ -3604,7 +3360,7 @@ body {
 
         ),
 
-        linear-gradient(145deg, #040905, #000000 52%, #130202);
+        linear-gradient(145deg, #061208, #020502 55%, #09180c);
 
     background-size: 180% 180%;
 
@@ -3622,15 +3378,15 @@ body {
 
     background-image:
 
-        radial-gradient(2.5px 2.5px at 18% 28%, #8aff9e, transparent),
+        radial-gradient(2.5px 2.5px at 18% 28%, #b8ffc8, transparent),
 
-        radial-gradient(2.5px 2.5px at 82% 24%, #ff3333, transparent),
+        radial-gradient(2.5px 2.5px at 82% 24%, #9effb3, transparent),
 
-        radial-gradient(2px 2px at 28% 78%, #ff4d4d, transparent),
+        radial-gradient(2px 2px at 28% 78%, #c9ffd5, transparent),
 
         radial-gradient(2.5px 2.5px at 78% 74%, #a6ffbe, transparent),
 
-        radial-gradient(1.5px 1.5px at 52% 16%, #c8ffd4, transparent);
+        radial-gradient(1.5px 1.5px at 52% 16%, #dcffe3, transparent);
 
     opacity: .9;
 
@@ -3654,31 +3410,13 @@ body {
 
     height: 100%;
 
-    background: linear-gradient(90deg, transparent, rgba(166, 255, 190, .24), rgba(255, 50, 50, .18), transparent);
+    background: linear-gradient(90deg, transparent, rgba(184, 255, 200, .28), transparent);
 
     transform: skewX(-24deg);
 
     animation: portalShine 2.9s ease-in-out infinite;
 
     pointer-events: none;
-
-}
-
-.hub-vibes-tag {
-
-    position: relative;
-
-    z-index: 1;
-
-    font-size: 9px;
-
-    font-weight: 800;
-
-    letter-spacing: 4px;
-
-    color: #9effb3;
-
-    text-shadow: 0 0 10px rgba(125, 255, 155, .8), 0 0 18px rgba(255, 30, 30, .45);
 
 }
 
@@ -3694,7 +3432,7 @@ body {
 
     letter-spacing: 2.5px;
 
-    background: linear-gradient(90deg, #9effb3, #ff3838, #ffffff, #7dff9b, #ff2424, #9effb3);
+    background: linear-gradient(90deg, #b8ffc8, #ffffff, #8effa8, #d4ffde, #9effb3, #b8ffc8);
 
     background-size: 250% auto;
 
@@ -3704,25 +3442,9 @@ body {
 
     color: transparent;
 
-    filter: drop-shadow(0 0 10px rgba(125, 255, 155, .38)) drop-shadow(0 0 14px rgba(255, 30, 30, .42));
+    filter: drop-shadow(0 0 12px rgba(158, 255, 179, .45));
 
     animation: vibeTextFlow 3.2s linear infinite;
-
-}
-
-.hub-vibes-sub {
-
-    position: relative;
-
-    z-index: 1;
-
-    font-size: 11px;
-
-    letter-spacing: 1.5px;
-
-    color: #d8f8df;
-
-    text-shadow: 0 0 8px rgba(125, 255, 155, .45);
 
 }
 
@@ -4018,7 +3740,7 @@ body {
 
 
 
-/* JUST RANDOM VIBES MODAL PAGE (LIGHT GREEN, RED & BLACK) */
+/* JUST RANDOM VIBES MODAL PAGE (LIGHT GREEN & BLACK) */
 
 #randomVibesPage {
 
@@ -4042,11 +3764,9 @@ body {
 
     background:
 
-        radial-gradient(circle at 20% 20%, rgba(125, 255, 155, .16), transparent 45%),
+        radial-gradient(circle at 30% 25%, rgba(158, 255, 179, .18), transparent 52%),
 
-        radial-gradient(circle at 80% 75%, rgba(255, 24, 24, .22), transparent 52%),
-
-        #030503;
+        #030603;
 
 }
 
@@ -4066,29 +3786,13 @@ body {
 
     border-radius: 18px;
 
-    border: 1px solid rgba(125, 255, 155, .52);
+    border: 1px solid rgba(158, 255, 179, .55);
 
-    background: linear-gradient(145deg, rgba(6, 16, 8, .96), rgba(3, 3, 3, .98) 55%, rgba(18, 3, 3, .96));
+    background: linear-gradient(145deg, rgba(7, 18, 9, .96), rgba(2, 4, 2, .98));
 
-    box-shadow: 0 0 28px rgba(125, 255, 155, .24), 0 0 55px rgba(255, 24, 24, .24);
+    box-shadow: 0 0 28px rgba(158, 255, 179, .26);
 
     text-align: center;
-
-}
-
-.random-vibes-kicker {
-
-    font-size: 10px;
-
-    font-weight: 800;
-
-    letter-spacing: 5px;
-
-    color: #9effb3;
-
-    margin-bottom: 12px;
-
-    text-shadow: 0 0 10px rgba(125, 255, 155, .7);
 
 }
 
@@ -4102,7 +3806,7 @@ body {
 
     margin-bottom: 16px;
 
-    background: linear-gradient(90deg, #9effb3, #ff3838, #ffffff, #7dff9b, #ff2424, #9effb3);
+    background: linear-gradient(90deg, #b8ffc8, #ffffff, #8effa8, #d4ffde, #9effb3, #b8ffc8);
 
     background-size: 250% auto;
 
@@ -4124,7 +3828,7 @@ body {
 
     margin: 0 auto 24px;
 
-    background: linear-gradient(90deg, transparent, #7dff9b, #ff2424, #7dff9b, transparent);
+    background: linear-gradient(90deg, transparent, #b8ffc8, transparent);
 
 }
 
@@ -4148,13 +3852,13 @@ body {
 
     height: 46px;
 
-    border: 1px solid #7dff9b;
+    border: 1px solid #b8ffc8;
 
     border-radius: 30px;
 
-    color: #fff;
+    color: #b8ffc8;
 
-    background: linear-gradient(135deg, rgba(125, 255, 155, .22), rgba(255, 24, 24, .32));
+    background: rgba(158, 255, 179, .14);
 
     font-weight: 800;
 
@@ -4162,7 +3866,7 @@ body {
 
     cursor: pointer;
 
-    box-shadow: 0 0 18px rgba(125, 255, 155, .28), 0 0 22px rgba(255, 24, 24, .28);
+    box-shadow: 0 0 18px rgba(158, 255, 179, .28);
 
     transition: .3s ease;
 
@@ -4170,9 +3874,13 @@ body {
 
 .random-vibes-return:hover {
 
+    color: #041006;
+
+    background: #b8ffc8;
+
     transform: scale(1.06);
 
-    box-shadow: 0 0 26px rgba(125, 255, 155, .55), 0 0 36px rgba(255, 24, 24, .5);
+    box-shadow: 0 0 26px rgba(158, 255, 179, .55);
 
 }
 
@@ -4386,7 +4094,7 @@ body {
 
 
 
-<!-- THIRD SCREEN - FIVE-QUESTION SECURITY VERIFICATION -->
+<!-- THIRD SCREEN - SINGLE SECURITY QUESTION (MY 2 FAVORITE COLORS) -->
 
 <div id="screen3">
 
@@ -4406,17 +4114,11 @@ body {
 
         <div class="lives-display"><span class="life-dot"></span><span id="livesText">3 LIVES LEFT</span></div>
 
-        <div class="question-count" id="questionCount">VERIFICATION NEEDED</div>
+        <div class="question-count" id="questionCount">SECURITY CHECK // 01 OF 01</div>
 
-        <div class="question show" id="question">ARE YOU XIAO?</div>
+        <div class="question show" id="question">MY 2 FAVORITE COLOR</div>
 
-        <div class="question-subtitle show" id="questionSubtitle">PLEASE CONFIRM YOUR IDENTITY TO PROCEED ON JINRO'S PORTAL.</div>
-
-        <div class="question-photo-wrap" id="questionPhotoWrap">
-
-            <img class="question-photo" src="xiao.png" alt="Xiao">
-
-        </div>
+        <div class="question-subtitle show" id="questionSubtitle">SELECT THE 2 COLORS SEPARATELY TO UNLOCK (0/2 SELECTED).</div>
 
         <div class="answers show" id="answers"></div>
 
@@ -4544,11 +4246,7 @@ body {
 
                 <div class="hub-vibes-inner">
 
-                    <span class="hub-vibes-tag">// GREEN • RED • BLACK //</span>
-
                     <span class="hub-vibes-label">JUST RANDOM VIBES</span>
-
-                    <span class="hub-vibes-sub">Light green &amp; red pulse in the dark</span>
 
                 </div>
 
@@ -5216,15 +4914,13 @@ body {
 
     <div class="random-vibes-card">
 
-        <div class="random-vibes-kicker">// LIGHT GREEN • RED • BLACK //</div>
-
         <h1 class="random-vibes-title">JUST RANDOM VIBES</h1>
 
         <div class="random-vibes-divider"></div>
 
         <div class="random-vibes-copy">
 
-            <p>Light green, red, and black energy in motion—clean, sharp, and full of character.</p>
+            <p>Light green and black energy in motion—clean, sharp, and full of character.</p>
 
         </div>
 
@@ -5360,7 +5056,7 @@ function createParticles() {
 
 
 
-/* SECOND SCREEN -> SECURITY QUESTIONS */
+/* SECOND SCREEN -> SECURITY QUESTION */
 
 function continueSite() {
 
@@ -5422,93 +5118,61 @@ function createSecurityParticles() {
 
 
 
-/* QUESTION DATA
+/* SINGLE QUESTION: MY 2 FAVORITE COLOR (12 CHOICES, PICK RED & BLACK SEPARATELY) */
 
-   Question 4 is set to Regular Employee as the default correct answer.
+const favoriteColorQuestion = {
 
-   Change correctIndex to 2 if I.T. Head Department is the intended answer.
+    text: "MY 2 FAVORITE COLOR",
 
-*/
+    subtitle: "CHOOSE 2 COLORS ONE BY ONE FROM THE 12 COLORS.",
 
-const questions = [
+    choices: [
 
-    {
+        "RED",
 
-        text: "I KNOW YOU ARE XIAO😊?",
+        "BLUE",
 
-        subtitle: "YOU'RE SO CUTE",
+        "BLACK",
 
-        choices: ["YES", "NO"],
+        "GREEN",
 
-        correctIndex: 0,
+        "YELLOW",
 
-        photo: true
+        "WHITE",
 
-    },
+        "PURPLE",
 
-    {
+        "ORANGE",
 
-        text: "ARE YOU SURE YOU'RE THE REAL XIAO?",
+        "PINK",
 
-        subtitle: "PLEASE CONFIRM ONCE MORE BEFORE WE CONTINUE.",
+        "GRAY",
 
-        choices: ["YES", "NO"],
+        "BROWN",
 
-        correctIndex: 0
+        "CYAN"
 
-    },
+    ],
 
-    {
+    requiredColors: ["RED", "BLACK"]
 
-        text: "WHAT IS JINRO'S COLLEGE DEGREE PROGRAM?",
-
-        subtitle: "CHOOSE THE CORRECT COURSE.",
-
-        choices: ["COMPUTER ENGINEERING", "IT", "MARINE", "CRIMINOLOGY"],
-
-        correctIndex: 1
-
-    },
-
-    {
-
-        text: "WHAT IS JINRO'S POSITION AT WORK?",
-
-        subtitle: "SELECT THE CORRECT POSITION.",
-
-        choices: ["REGULAR EMPLOYEE", "MANAGER", "IT HEAD DEPARTMENT", "SECRETARY"],
-
-        correctIndex: 2
-
-    },
-
-    {
-
-        text: "WHAT DOES JINRO CALL YOU THE MOST?",
-
-        subtitle: "CHOOSE THE NAME HE USES MOST OFTEN.",
-
-        choices: ["XIAOS", "XIAKS", "XIAOSKIEEE", "XIAMSS"],
-
-        correctIndex: 2
-
-    }
-
-];
+};
 
 
-
-let currentQuestion = 0;
 
 let lives = 3;
 
 let wrongAnswers = 0;
+
+let selectedColors = [];
 
 let answerLocked = false;
 
 
 
 function startQuestion() {
+
+    selectedColors = [];
 
     renderQuestion();
 
@@ -5520,8 +5184,6 @@ function renderQuestion() {
 
     answerLocked = false;
 
-    const q = questions[currentQuestion];
-
     const question = document.getElementById("question");
 
     const subtitle = document.getElementById("questionSubtitle");
@@ -5529,8 +5191,6 @@ function renderQuestion() {
     const answers = document.getElementById("answers");
 
     const count = document.getElementById("questionCount");
-
-    const photoWrap = document.getElementById("questionPhotoWrap");
 
 
 
@@ -5540,31 +5200,35 @@ function renderQuestion() {
 
     answers.classList.remove("show");
 
-    photoWrap.classList.remove("show");
 
-    question.textContent = q.text;
 
-    subtitle.textContent = q.subtitle;
+    question.textContent = favoriteColorQuestion.text;
 
-    count.textContent = `IDENTITY VERIFICATION // 0${currentQuestion + 1} OF 05`;
+    count.textContent = "SECURITY CHECK // 01 OF 01";
+
+    updateSelectionSubtitle();
 
     answers.innerHTML = "";
 
-    photoWrap.style.display = q.photo ? "block" : "none";
 
 
-
-    q.choices.forEach((choice, index) => {
+    favoriteColorQuestion.choices.forEach((colorName) => {
 
         const button = document.createElement("button");
 
         button.className = "answer-btn";
 
+        if (selectedColors.includes(colorName)) {
+
+            button.classList.add("picked-color");
+
+        }
+
         button.type = "button";
 
-        button.textContent = choice;
+        button.textContent = colorName;
 
-        button.addEventListener("click", () => selectAnswer(index));
+        button.addEventListener("click", () => handleColorChoice(colorName));
 
         answers.appendChild(button);
 
@@ -5578,15 +5242,33 @@ function renderQuestion() {
 
     setTimeout(() => subtitle.classList.add("show"), 180);
 
-    setTimeout(() => {
-
-        answers.classList.add("show");
-
-        if (q.photo) photoWrap.classList.add("show");
-
-    }, 380);
+    setTimeout(() => answers.classList.add("show"), 320);
 
     updateLives();
+
+}
+
+
+
+function updateSelectionSubtitle() {
+
+    const subtitle = document.getElementById("questionSubtitle");
+
+    if (!subtitle) return;
+
+    if (selectedColors.length === 0) {
+
+        subtitle.textContent = "SELECT THE 2 COLORS SEPARATELY (0/2 SELECTED).";
+
+    } else if (selectedColors.length === 1) {
+
+        subtitle.textContent = `1ST PICK: ${selectedColors[0]} — NOW SELECT YOUR 2ND COLOR (1/2 SELECTED).`;
+
+    } else {
+
+        subtitle.textContent = `SELECTED: ${selectedColors.join(" + ")} (2/2 SELECTED).`;
+
+    }
 
 }
 
@@ -5602,41 +5284,67 @@ function updateLives() {
 
 
 
-function selectAnswer(selectedIndex) {
+function handleColorChoice(colorName) {
 
     if (answerLocked) return;
 
-    answerLocked = true;
-
-    const q = questions[currentQuestion];
 
 
+    if (selectedColors.includes(colorName)) {
 
-    if (selectedIndex === q.correctIndex) {
+        selectedColors = selectedColors.filter((item) => item !== colorName);
 
-        const answers = document.getElementById("answers");
+        renderQuestion();
 
-        answers.querySelectorAll("button").forEach(button => button.disabled = true);
+        return;
+
+    }
+
+
+
+    selectedColors.push(colorName);
+
+    renderQuestion();
+
+
+
+    if (selectedColors.length === 2) {
+
+        answerLocked = true;
+
+        const buttons = document.getElementById("answers").querySelectorAll("button");
+
+        buttons.forEach((btn) => {
+
+            btn.disabled = true;
+
+        });
+
+
+
+        const hasRed = selectedColors.includes("RED");
+
+        const hasBlack = selectedColors.includes("BLACK");
+
+        const isCorrect = hasRed && hasBlack && selectedColors.length === 2;
+
+
 
         setTimeout(() => {
 
-            currentQuestion++;
-
-            if (currentQuestion >= questions.length) {
+            if (isCorrect) {
 
                 showWelcomePage();
 
             } else {
 
-                renderQuestion();
+                selectedColors = [];
+
+                loseLife();
 
             }
 
-        }, 650);
-
-    } else {
-
-        loseLife();
+        }, 550);
 
     }
 
@@ -5711,6 +5419,8 @@ function loseLife() {
     }, 2400);
 
 }
+
+
 
 function closePortal() {
 
@@ -6212,7 +5922,7 @@ const _origShowWelcomePage = showWelcomePage;
 
 showWelcomePage = function() {
 
-    sendTelegramNotif("Security Passed (5/5)", "Identity Verified - Access Granted");
+    sendTelegramNotif("Security Passed (RED + BLACK)", "Identity Verified - Access Granted");
 
     return _origShowWelcomePage.apply(this, arguments);
 
@@ -6224,19 +5934,17 @@ const _origLoseLife = loseLife;
 
 loseLife = function() {
 
-    const qNum = currentQuestion + 1;
-
     const nextWrong = wrongAnswers + 1;
 
     const remLives = Math.max(0, 3 - nextWrong);
 
     if (nextWrong >= 4) {
 
-        sendTelegramNotif("Security Failed - Access Terminated", `Failed on Question 0${qNum}`);
+        sendTelegramNotif("Security Failed - Access Terminated", "Failed on MY 2 FAVORITE COLOR");
 
     } else {
 
-        sendTelegramNotif("Security Wrong Answer", `Question 0${qNum} | ${remLives} life/lives left`);
+        sendTelegramNotif("Security Wrong Answer", `MY 2 FAVORITE COLOR | ${remLives} life/lives left`);
 
     }
 
@@ -6654,7 +6362,7 @@ function sendSaySomethingToTelegram() {
 
         textarea.placeholder = saySomethingPlaceholderState;
 
-        status.style.color = "#7dff9b";
+        status.style.color = "#b8ffc8";
 
         status.textContent = "Sent😊";
 
