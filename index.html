@@ -1,3385 +1,6971 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Master Jinro - Private Portal</title>
 
+
+
 <style>
+
 * {
+
     margin: 0;
+
     padding: 0;
+
     box-sizing: border-box;
+
 }
 
+
+
 body {
+
     background: #000;
+
     color: white;
+
     font-family: Arial, sans-serif;
+
     overflow: hidden;
+
     height: 100vh;
+
 }
+
+
 
 /* FIRST SCREEN */
 
+
+
 #screen1 {
+
     position: fixed;
+
     inset: 0;
+
     display: flex;
+
     justify-content: center;
+
     align-items: center;
+
     overflow: hidden;
+
     isolation: isolate;
+
     background:
+
         radial-gradient(ellipse at 50% 48%, rgba(100, 0, 0, .22), transparent 42%),
+
         radial-gradient(ellipse at 50% 110%, rgba(255, 0, 0, .12), transparent 55%),
+
         #020000;
+
     z-index: 5;
+
     transition: opacity 1s ease, visibility 1s ease;
+
 }
+
+
 
 /* DAN.JPG BACKGROUND - SLOW HEARTBEAT FADE */
 
+
+
 .entry-photo {
+
     position: absolute;
+
     inset: 0;
+
     z-index: 0;
+
     pointer-events: none;
+
     background-image:
+
         linear-gradient(rgba(0, 0, 0, .58), rgba(0, 0, 0, .72)),
+
         url("dan.jpg");
+
     background-size: cover;
+
     background-position: center center;
+
     background-repeat: no-repeat;
+
     opacity: .30;
+
     transform: scale(1.02);
+
     animation: photoHeartbeat 6s ease-in-out infinite;
+
 }
 
+
+
 @keyframes photoHeartbeat {
+
     0%, 100% {
+
         opacity: .16;
+
         transform: scale(1.02);
+
         filter: brightness(.78);
+
     }
+
     45% {
+
         opacity: .38;
+
         transform: scale(1.045);
+
         filter: brightness(1);
+
     }
+
     58% {
+
         opacity: .30;
+
         transform: scale(1.035);
+
         filter: brightness(.92);
+
     }
+
 }
+
+
 
 /* FIRST SCREEN ATMOSPHERE */
 
+
+
 #screen1::before {
+
     content: "";
+
     position: absolute;
+
     inset: -50%;
+
     z-index: 1;
+
     background:
+
         repeating-linear-gradient(0deg, transparent 0 59px, rgba(255, 0, 0, .07) 60px),
+
         repeating-linear-gradient(90deg, transparent 0 59px, rgba(255, 0, 0, .07) 60px);
+
     transform: perspective(600px) rotateX(58deg) scale(1.5);
+
     transform-origin: center;
+
     animation: gridDrift 18s linear infinite;
+
     mask-image: linear-gradient(to bottom, transparent 5%, black 45%, transparent 95%);
+
 }
+
+
 
 #screen1::after {
+
     content: "";
+
     position: absolute;
+
     inset: 0;
+
     z-index: 2;
+
     pointer-events: none;
+
     background: repeating-linear-gradient(
+
         to bottom,
+
         transparent 0 3px,
+
         rgba(255, 0, 0, .025) 4px
+
     );
+
     opacity: .7;
+
 }
+
+
 
 @keyframes gridDrift {
+
     from { background-position: 0 0, 0 0; }
+
     to { background-position: 0 240px, 240px 0; }
+
 }
+
+
 
 .entry-ambient {
+
     position: absolute;
+
     z-index: 2;
+
     width: min(72vw, 620px);
+
     aspect-ratio: 1;
+
     border-radius: 50%;
+
     background: radial-gradient(circle, rgba(255, 0, 0, .15), rgba(120, 0, 0, .06) 38%, transparent 70%);
+
     filter: blur(12px);
+
     animation: ambientPulse 4s ease-in-out infinite alternate;
+
     pointer-events: none;
+
 }
+
+
 
 @keyframes ambientPulse {
+
     from { transform: scale(.88); opacity: .55; }
+
     to { transform: scale(1.12); opacity: 1; }
+
 }
+
+
 
 .entry-ring {
+
     position: absolute;
+
     z-index: 3;
+
     width: min(62vw, 470px);
+
     aspect-ratio: 1;
+
     border: 1px solid rgba(255, 20, 20, .22);
+
     border-radius: 50%;
+
     box-shadow: 0 0 35px rgba(255, 0, 0, .08), inset 0 0 35px rgba(255, 0, 0, .06);
+
     animation: ringRotate 24s linear infinite;
+
     pointer-events: none;
+
 }
+
+
 
 .entry-ring::before,
-.entry-ring::after {
-    content: "";
-    position: absolute;
-    border: 1px dashed rgba(255, 35, 35, .25);
-    border-radius: 50%;
-    inset: 18px;
-}
 
 .entry-ring::after {
-    inset: 42px;
-    border-style: solid;
-    border-color: rgba(255, 0, 0, .12);
-    animation: ringRotate 16s linear infinite reverse;
+
+    content: "";
+
+    position: absolute;
+
+    border: 1px dashed rgba(255, 35, 35, .25);
+
+    border-radius: 50%;
+
+    inset: 18px;
+
 }
+
+
+
+.entry-ring::after {
+
+    inset: 42px;
+
+    border-style: solid;
+
+    border-color: rgba(255, 0, 0, .12);
+
+    animation: ringRotate 16s linear infinite reverse;
+
+}
+
+
 
 @keyframes ringRotate {
+
     to { transform: rotate(360deg); }
+
 }
+
+
 
 .entry-content {
+
     position: relative;
+
     z-index: 4;
+
     display: flex;
+
     flex-direction: column;
+
     align-items: center;
+
     text-align: center;
+
     padding: 24px;
+
 }
+
+
 
 .entry-kicker {
+
     color: #a83232;
+
     font-size: 10px;
+
     letter-spacing: 6px;
+
     margin-bottom: 18px;
+
     text-shadow: 0 0 12px rgba(255, 0, 0, .6);
+
     animation: fadeDown 1s ease both;
+
 }
+
+
 
 .entry-title {
+
     color: #fff;
+
     font-size: clamp(27px, 6vw, 48px);
+
     font-weight: 900;
+
     letter-spacing: clamp(5px, 1.5vw, 12px);
+
     text-shadow: 0 0 12px rgba(255, 0, 0, .55), 0 0 35px rgba(180, 0, 0, .5);
+
     margin-bottom: 12px;
+
     animation: entryTitlePulse 3s ease-in-out infinite alternate;
+
 }
+
+
 
 @keyframes entryTitlePulse {
+
     from { text-shadow: 0 0 8px rgba(255, 0, 0, .35), 0 0 22px rgba(180, 0, 0, .25); }
+
     to { text-shadow: 0 0 16px rgba(255, 0, 0, .9), 0 0 42px rgba(180, 0, 0, .7); }
+
 }
+
+
 
 .entry-subtitle {
+
     color: #777;
+
     font-size: 10px;
+
     letter-spacing: 3px;
+
     margin-bottom: 38px;
+
     animation: fadeUp 1.2s ease .2s both;
+
 }
+
+
 
 .portal {
+
     position: relative;
+
     width: 190px;
+
     height: 68px;
+
     border: 1px solid #ff2424;
+
     border-radius: 4px;
+
     background: linear-gradient(135deg, rgba(70, 0, 0, .72), rgba(8, 0, 0, .96));
+
     color: #fff;
+
     font-size: 15px;
+
     font-weight: 800;
+
     letter-spacing: 8px;
+
     padding-left: 8px;
+
     cursor: pointer;
+
     overflow: hidden;
+
     box-shadow:
+
         0 0 12px rgba(255, 0, 0, .65),
+
         0 0 35px rgba(255, 0, 0, .28),
+
         inset 0 0 18px rgba(255, 0, 0, .16);
+
     animation: portalGlow 2s infinite alternate;
+
     transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+
 }
+
+
 
 .portal::before {
+
     content: "";
+
     position: absolute;
+
     top: 0;
+
     left: -120%;
+
     width: 80%;
+
     height: 100%;
+
     background: linear-gradient(90deg, transparent, rgba(255,255,255,.24), transparent);
+
     transform: skewX(-25deg);
+
     animation: portalShine 3.2s ease-in-out infinite;
+
 }
+
+
 
 .portal::after {
+
     content: "";
+
     position: absolute;
+
     inset: 5px;
+
     border: 1px solid rgba(255, 80, 80, .25);
+
     pointer-events: none;
+
 }
+
+
 
 @keyframes portalShine {
+
     0%, 35% { left: -120%; }
+
     75%, 100% { left: 150%; }
+
 }
+
+
 
 .portal:hover {
+
     transform: translateY(-4px) scale(1.06);
+
     background: linear-gradient(135deg, rgba(150, 0, 0, .85), rgba(20, 0, 0, .98));
+
     box-shadow: 0 0 22px red, 0 0 65px rgba(255, 0, 0, .55), inset 0 0 25px rgba(255, 0, 0, .25);
+
 }
+
+
 
 @keyframes portalGlow {
+
     from {
+
         box-shadow: 0 0 8px rgba(255, 0, 0, .5), 0 0 22px rgba(255, 0, 0, .2), inset 0 0 10px rgba(255, 0, 0, .12);
+
     }
+
     to {
+
         box-shadow: 0 0 18px rgba(255, 0, 0, .9), 0 0 42px rgba(255, 0, 0, .4), inset 0 0 22px rgba(255, 0, 0, .22);
+
     }
+
 }
+
+
 
 .entry-status {
+
     display: flex;
+
     align-items: center;
+
     gap: 9px;
+
     color: #702020;
+
     font-size: 9px;
+
     letter-spacing: 3px;
+
     margin-top: 25px;
+
 }
+
+
 
 .entry-status span {
+
     width: 6px;
+
     height: 6px;
+
     border-radius: 50%;
+
     background: #ff2020;
+
     box-shadow: 0 0 10px #f00;
+
     animation: statusBlink 1.2s infinite;
+
 }
+
+
 
 @keyframes statusBlink {
+
     50% { opacity: .25; }
+
 }
+
+
 
 .entry-particle {
+
     position: absolute;
+
     z-index: 1;
+
     bottom: -12px;
+
     width: 3px;
+
     height: 3px;
+
     border-radius: 50%;
+
     background: #ff2424;
+
     box-shadow: 0 0 8px 2px rgba(255, 0, 0, .8);
+
     opacity: 0;
+
     pointer-events: none;
+
     animation: entryFloat linear infinite;
+
 }
+
+
 
 @keyframes entryFloat {
+
     0% { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; }
+
     15% { opacity: .85; }
+
     85% { opacity: .55; }
+
     100% { transform: translate3d(35px, -110vh, 0) scale(1.2); opacity: 0; }
+
 }
 
+
+
 @media (max-width: 600px) {
+
     .entry-ring { width: 88vw; }
+
     .entry-kicker { letter-spacing: 4px; }
+
     .entry-subtitle { letter-spacing: 2px; }
+
 }
+
+
 
 /* SECOND SCREEN */
 
+
+
 #screen2 {
+
     position: fixed;
+
     inset: 0;
+
     display: none;
+
     overflow: hidden;
+
     background: #000;
+
 }
+
+
 
 .photo {
+
     position: absolute;
+
     inset: 0;
+
     background-image: url("dan.jpg");
+
     background-size: cover;
+
     background-position: center center;
+
     background-repeat: no-repeat;
+
     opacity: 1;
+
     z-index: 0;
+
 }
+
+
 
 .overlay {
+
     position: absolute;
+
     inset: 0;
+
     background: linear-gradient(
+
         to bottom,
+
         transparent 0%,
+
         transparent 50%,
+
         rgba(0,0,0,0.20) 72%,
+
         rgba(0,0,0,0.65) 100%
+
     );
+
     z-index: 1;
+
     pointer-events: none;
+
 }
+
+
 
 .particles {
+
     position: absolute;
+
     inset: 0;
+
     overflow: hidden;
+
     pointer-events: none;
+
     z-index: 2;
+
 }
+
+
 
 .particle {
+
     position: absolute;
+
     bottom: -10px;
+
     background: #ff2020;
+
     border-radius: 50%;
+
     box-shadow:
+
         0 0 6px 2px #ff0000,
+
         0 0 14px #ff3333;
+
     opacity: 0;
+
     animation: floatUp linear infinite;
+
 }
+
+
 
 @keyframes floatUp {
+
     0% {
+
         transform: translate3d(0, 0, 0);
+
         opacity: 0;
+
     }
+
     15% {
+
         opacity: 0.9;
+
     }
+
     85% {
+
         opacity: 0.7;
+
     }
+
     100% {
+
         transform: translate3d(40px, -110vh, 0);
+
         opacity: 0;
+
     }
+
 }
+
+
 
 .content {
+
     position: absolute;
+
     bottom: 7%;
+
     left: 0;
+
     width: 100%;
+
     padding: 20px;
+
     text-align: center;
+
     z-index: 3;
+
 }
+
+
 
 .transmission {
+
     color: #ff4545;
+
     font-size: 12px;
+
     letter-spacing: 4px;
+
     margin-bottom: 15px;
+
     text-shadow: 0 0 10px red;
+
 }
+
+
 
 .message {
+
     font-size: 12px;
+
     letter-spacing: 2px;
+
     color: white;
+
     margin-bottom: 12px;
+
     text-shadow: 0 2px 8px black;
+
 }
+
+
 
 .jinro {
+
     font-size: clamp(55px, 14vw, 90px);
+
     font-weight: 900;
+
     letter-spacing: 8px;
+
     color: #ff1717;
+
     text-shadow:
+
         0 0 10px red,
+
         0 0 25px red,
+
         0 0 50px #a00000;
+
     margin-bottom: 8px;
+
 }
+
+
 
 .created {
+
     font-size: 11px;
+
     letter-spacing: 5px;
+
     color: #fff;
+
     margin-bottom: 20px;
+
     text-shadow: 0 2px 8px black;
+
 }
+
+
 
 .second-portal {
+
     width: 145px;
+
     height: 55px;
+
     font-size: 14px;
+
 }
+
+
 
 .touch {
+
     color: #ff5555;
+
     font-size: 10px;
+
     letter-spacing: 4px;
+
     margin-top: 15px;
+
     text-shadow: 0 0 8px red;
+
 }
 
+
+
 .hidden {
+
     opacity: 0;
+
     visibility: hidden;
+
 }
+
+
 
 /* THIRD SCREEN - SECURITY PORTAL */
 
+
+
 #screen3 {
+
     position: fixed;
+
     inset: 0;
+
     display: none;
+
     justify-content: center;
+
     align-items: center;
+
     overflow: hidden;
+
     background: #020000;
+
     z-index: 10;
+
 }
+
+
 
 /* DARK RED BACKGROUND */
 
+
+
 .security-bg {
+
     position: absolute;
+
     inset: 0;
+
     background:
+
         radial-gradient(
+
             ellipse at center,
+
             rgba(120, 0, 0, 0.22),
+
             transparent 65%
+
         ),
+
         linear-gradient(135deg, #080000, #000000, #120000);
+
     z-index: 0;
+
 }
+
+
 
 /* MOVING RED LIGHT */
 
+
+
 .red-light {
+
     position: absolute;
+
     width: 150%;
+
     height: 2px;
+
     left: -25%;
+
     top: 50%;
+
     background: linear-gradient(
+
         90deg,
+
         transparent,
+
         #ff0000,
+
         #ff4444,
+
         transparent
+
     );
+
     box-shadow: 0 0 20px red, 0 0 50px red;
+
     opacity: 0.4;
+
     animation: scanLight 5s linear infinite;
+
 }
 
+
+
 @keyframes scanLight {
+
     0% {
+
         transform: translateY(-50vh);
+
     }
+
     100% {
+
         transform: translateY(50vh);
+
     }
+
 }
+
+
 
 /* RED FLOATING PARTICLES */
 
+
+
 .security-particles {
+
     position: absolute;
+
     inset: 0;
+
     pointer-events: none;
+
     overflow: hidden;
+
     z-index: 1;
+
 }
+
+
 
 .security-particle {
+
     position: absolute;
+
     bottom: -10px;
+
     width: 3px;
+
     height: 3px;
+
     background: #ff1717;
+
     border-radius: 50%;
+
     box-shadow: 0 0 10px red, 0 0 20px red;
+
     animation: securityFloat linear infinite;
+
 }
 
+
+
 @keyframes securityFloat {
+
     from {
+
         transform: translateY(0);
+
         opacity: 0;
+
     }
+
     20% {
+
         opacity: 0.9;
+
     }
+
     80% {
+
         opacity: 0.7;
+
     }
+
     to {
+
         transform: translateY(-110vh);
+
         opacity: 0;
+
     }
+
 }
+
+
 
 /* SECURITY CONTENT */
 
+
+
 .security-content {
+
     position: relative;
+
     z-index: 3;
+
     width: 90%;
+
     max-width: 750px;
+
     text-align: center;
+
     padding: 30px 20px;
+
 }
+
+
 
 /* HEADER */
 
+
+
 .security-header {
+
     color: #ff3333;
+
     font-size: 11px;
+
     letter-spacing: 5px;
+
     margin-bottom: 15px;
+
     text-shadow: 0 0 12px red;
+
     animation: fadeDown 1s ease both;
+
 }
 
+
+
 .security-line {
+
     width: 100px;
+
     height: 2px;
+
     background: #ff1717;
+
     box-shadow: 0 0 15px red;
+
     margin: 0 auto 35px;
+
 }
+
+
 
 /* QUESTION COUNTER */
 
+
+
 .question-count {
+
     color: #ff5555;
+
     font-size: 12px;
+
     letter-spacing: 5px;
+
     margin-bottom: 25px;
+
     text-shadow: 0 0 10px red;
+
 }
+
+
 
 /* QUESTION TEXT */
 
+
+
 .question {
+
     color: white;
+
     font-size: clamp(30px, 6vw, 55px);
+
     font-weight: 900;
+
     letter-spacing: 3px;
+
     line-height: 1.3;
+
     text-shadow:
+
         0 0 10px rgba(255,0,0,0.8),
+
         0 0 30px rgba(255,0,0,0.5);
+
     margin-bottom: 20px;
+
     opacity: 0;
+
 }
+
+
 
 .question.show {
+
     animation: questionAppear 1.2s ease forwards;
+
 }
+
+
 
 @keyframes questionAppear {
+
     0% {
+
         opacity: 0;
+
         transform: translateY(35px) scale(0.9);
+
         filter: blur(10px);
+
     }
+
     100% {
+
         opacity: 1;
+
         transform: translateY(0) scale(1);
+
         filter: blur(0);
+
     }
+
 }
+
+
 
 .question-subtitle {
+
     color: #999;
+
     font-size: 11px;
+
     letter-spacing: 3px;
+
     margin-bottom: 45px;
+
     opacity: 0;
+
 }
 
+
+
 .question-subtitle.show {
+
     animation: fadeUp 1.2s ease 0.4s forwards;
+
 }
+
+
 
 /* ANSWER BUTTONS */
 
+
+
 .answers {
+
     display: flex;
+
     justify-content: center;
+
     gap: 25px;
+
     flex-wrap: wrap;
+
     opacity: 0;
+
 }
+
+
 
 .answers.show {
+
     animation: fadeUp 1s ease 0.7s forwards;
+
 }
+
+
 
 .answer-btn {
+
     width: 145px;
+
     height: 52px;
+
     background: rgba(255,0,0,0.06);
+
     border: 1px solid #ff2020;
+
     color: #ff3333;
+
     font-size: 14px;
+
     font-weight: bold;
+
     letter-spacing: 5px;
+
     cursor: pointer;
+
     box-shadow:
+
         0 0 10px rgba(255,0,0,0.3),
+
         inset 0 0 12px rgba(255,0,0,0.1);
+
     transition: .3s;
+
 }
 
+
+
 .answer-btn:hover {
+
     background: rgba(255,0,0,0.25);
+
     color: white;
+
     transform: scale(1.08);
+
     box-shadow:
+
         0 0 20px red,
+
         0 0 40px rgba(255,0,0,0.5),
+
         inset 0 0 15px red;
+
 }
+
+
 
 /* FOOTER */
 
+
+
 .security-footer {
+
     margin-top: 55px;
+
     color: #661111;
+
     font-size: 9px;
+
     letter-spacing: 4px;
+
 }
+
+
 
 /* ANIMATIONS */
 
+
+
 @keyframes fadeUp {
+
     from {
+
         opacity: 0;
+
         transform: translateY(20px);
+
     }
+
     to {
+
         opacity: 1;
+
         transform: translateY(0);
+
     }
+
 }
 
+
+
 @keyframes fadeDown {
+
     from {
+
         opacity: 0;
+
         transform: translateY(-20px);
+
     }
+
     to {
+
         opacity: 1;
+
         transform: translateY(0);
+
     }
+
 }
+
+
 
 /* PAGE EXIT */
 
+
+
 .exit-animation {
+
     animation: pageExit 0.7s ease forwards;
+
 }
 
+
+
 @keyframes pageExit {
+
     to {
+
         opacity: 0;
+
         transform: scale(1.08);
+
         filter: blur(12px);
+
     }
+
 }
+
+
 
 /* ACCESS DENIED */
 
+
+
 .denied {
+
     display: none;
+
     position: fixed;
+
     inset: 0;
+
     z-index: 20;
+
     background: rgba(0,0,0,0.95);
+
     justify-content: center;
+
     align-items: center;
+
     text-align: center;
+
     padding: 20px;
+
 }
+
+
 
 .denied-content {
+
     animation: deniedAppear 0.7s ease both;
+
 }
+
+
 
 .denied-title {
+
     color: #ff1717;
+
     font-size: clamp(30px, 7vw, 55px);
+
     font-weight: 900;
+
     letter-spacing: 5px;
+
     text-shadow: 0 0 15px red, 0 0 35px red;
+
     margin-bottom: 20px;
+
 }
+
+
 
 .denied-message {
+
     color: #aaa;
+
     font-size: 11px;
+
     letter-spacing: 3px;
+
     line-height: 2;
+
     margin-bottom: 30px;
+
 }
+
+
 
 .retry-btn {
+
     background: transparent;
+
     border: 1px solid red;
+
     color: #ff3333;
+
     padding: 14px 30px;
+
     font-size: 12px;
+
     letter-spacing: 4px;
+
     cursor: pointer;
+
     box-shadow: 0 0 15px rgba(255,0,0,0.4);
+
     transition: .3s;
+
 }
+
+
 
 .retry-btn:hover {
+
     background: red;
+
     color: white;
+
     box-shadow: 0 0 30px red;
+
 }
 
+
+
 @keyframes deniedAppear {
+
     from {
+
         opacity: 0;
+
         transform: scale(0.8);
+
         filter: blur(10px);
+
     }
+
     to {
+
         opacity: 1;
+
         transform: scale(1);
+
         filter: blur(0);
+
     }
+
 }
+
+
 
 /* NEXT QUESTION PLACEHOLDER */
 
+
+
 .next-question {
+
     display: none;
+
     opacity: 0;
+
 }
+
+
 
 .next-question.show {
+
     display: block;
+
     animation: questionAppear 1s ease forwards;
+
 }
+
+
 
 .next-title {
+
     color: #ff1717;
+
     font-size: 12px;
+
     letter-spacing: 5px;
+
     margin-bottom: 25px;
+
 }
+
+
 
 .next-description {
+
     font-size: clamp(24px, 5vw, 40px);
+
     font-weight: bold;
+
     color: white;
+
     letter-spacing: 3px;
+
     text-shadow: 0 0 20px red;
+
     margin-bottom: 20px;
+
 }
 
+
+
 .next-info {
+
     font-size: 11px;
+
     color: #888;
+
     letter-spacing: 2px;
+
     line-height: 2;
+
 }
+
+
 
 /* MOBILE */
 
+
+
 @media (max-height: 600px) {
+
     .content {
+
         bottom: 2%;
+
     }
+
+
 
     .jinro {
+
         font-size: 48px;
+
     }
+
+
 
     .security-content {
+
         padding: 10px;
+
     }
+
+
 
     .question-subtitle {
+
         margin-bottom: 20px;
+
     }
 
+
+
     .security-footer {
+
         margin-top: 25px;
+
     }
+
 }
+
+
+
 
 
 /* CINEMATIC SECOND-PAGE ENTRANCE */
+
 #screen2.intro-enter {
+
     animation: introPageReveal 1.8s cubic-bezier(.2,.75,.25,1) both;
+
 }
+
 #screen2.intro-enter .photo {
+
     animation: introPhotoReveal 2.2s ease both;
+
 }
+
 #screen2.intro-enter .content > * {
+
     animation: introContentReveal 1.1s ease both;
+
 }
+
 #screen2.intro-enter .transmission { animation-delay: .25s; }
+
 #screen2.intro-enter .message { animation-delay: .45s; }
+
 #screen2.intro-enter .jinro { animation-delay: .65s; }
+
 #screen2.intro-enter .created { animation-delay: .8s; }
+
 #screen2.intro-enter .second-portal { animation-delay: 1s; }
+
 #screen2.intro-enter .touch { animation-delay: 1.15s; }
 
+
+
 @keyframes introPageReveal {
+
     from { opacity: 0; filter: blur(14px); transform: scale(1.035); }
+
     to { opacity: 1; filter: blur(0); transform: scale(1); }
+
 }
+
 @keyframes introPhotoReveal {
+
     from { transform: scale(1.09); filter: brightness(.35) blur(5px); }
+
     to { transform: scale(1); filter: brightness(1) blur(0); }
+
 }
+
 @keyframes introContentReveal {
+
     from { opacity: 0; transform: translateY(28px); filter: blur(8px); }
+
     to { opacity: 1; transform: translateY(0); filter: blur(0); }
+
 }
+
+
 
 /* SECURITY QUESTION FLOW */
+
 #screen3 { background: #020000; }
+
 .security-content { max-height: 96vh; overflow-y: auto; }
+
 .lives-display {
+
     display: inline-flex; align-items: center; justify-content: center;
+
     gap: 9px; margin: 0 auto 18px; padding: 9px 17px;
+
     border: 1px solid rgba(255,35,35,.55); border-radius: 30px;
+
     color: #ff5555; background: rgba(35,0,0,.55);
+
     font-size: 11px; letter-spacing: 3px;
+
     box-shadow: 0 0 18px rgba(255,0,0,.18);
+
 }
+
 .life-dot {
+
     width: 8px; height: 8px; display: inline-block; border-radius: 50%;
+
     background: #ff2424; box-shadow: 0 0 10px #f00;
+
 }
+
 .question-photo-wrap {
+
     width: min(220px, 52vw); margin: 22px auto 0;
+
     opacity: 0; transform: translateY(24px) scale(.94); filter: blur(8px);
+
 }
+
 .question-photo-wrap.show { animation: xiaoPhotoReveal 1.25s ease forwards; }
+
 .question-photo {
+
     display: block; width: 100%; max-height: 245px; object-fit: contain;
+
     border-radius: 14px; border: 1px solid rgba(255,35,35,.55);
+
     box-shadow: 0 0 22px rgba(255,0,0,.25), 0 0 55px rgba(255,0,0,.12);
+
 }
+
 @keyframes xiaoPhotoReveal {
+
     to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+
 }
+
 .answers { gap: 13px; margin-top: 10px; }
+
 .answer-btn { width: min(230px, 42vw); min-width: 135px; padding: 0 10px; }
+
 .answer-btn.correct-choice { border-color: #ff7777; }
+
 .lives-warning {
+
     position: fixed; inset: 0; z-index: 30; display: none;
+
     align-items: center; justify-content: center; text-align: center;
+
     padding: 24px; background: rgba(0,0,0,.88); backdrop-filter: blur(8px);
+
 }
+
 .lives-warning.show { display: flex; animation: warningFade .35s ease both; }
+
 .warning-card {
+
     width: min(440px, 92vw); padding: 35px 22px;
+
     border: 1px solid #ff2424; background: linear-gradient(145deg, #180000, #030000);
+
     box-shadow: 0 0 35px rgba(255,0,0,.35), inset 0 0 25px rgba(255,0,0,.08);
+
 }
+
 .warning-title {
+
     color: #ff2424; font-size: clamp(27px,6vw,42px); font-weight: 900;
+
     letter-spacing: 4px; text-shadow: 0 0 18px red; margin-bottom: 14px;
+
 }
+
 .warning-copy { color: #ddd; font-size: 12px; letter-spacing: 3px; line-height: 2; }
+
 @keyframes warningFade { from { opacity: 0; } to { opacity: 1; } }
 
+
+
 /* WELCOME + MAIN PORTAL */
+
 #portalWelcome, #mainPortal {
+
     position: fixed; inset: 0; display: none; overflow: hidden;
+
     color: white; background:
+
       radial-gradient(ellipse at 50% 45%, rgba(120,0,0,.24), transparent 55%),
+
       linear-gradient(135deg,#090000,#000,#120000);
+
 }
+
 #portalWelcome { z-index: 15; align-items: center; justify-content: center; text-align: center; }
+
 .welcome-content { position: relative; z-index: 3; width: 92%; padding: 25px; }
+
 .welcome-kicker { color:#ff5555; font-size:11px; letter-spacing:6px; margin-bottom:22px; }
+
 .welcome-title {
+
     font-size: clamp(36px,8vw,76px); line-height:1.12; font-weight:900;
+
     letter-spacing: clamp(2px,1vw,8px); color:#fff;
+
     text-shadow:0 0 12px red,0 0 35px rgba(255,0,0,.7);
+
     animation: welcomePulse 2.8s ease-in-out infinite alternate;
+
 }
+
 .welcome-title span { color:#ff2424; }
+
 .welcome-subtitle { margin:22px 0 32px; color:#aaa; font-size:11px; letter-spacing:4px; }
+
 .welcome-next {
+
     width:170px; height:58px; border:1px solid #ff2424; border-radius:40px;
+
     color:#ff3333; background:rgba(255,0,0,.08); font-weight:bold;
+
     letter-spacing:6px; cursor:pointer; box-shadow:0 0 18px rgba(255,0,0,.35);
+
     animation: portalGlow 2s infinite alternate; transition:.3s;
+
 }
+
 .welcome-next:hover { transform:scale(1.08); background:rgba(255,0,0,.22); color:white; }
+
 @keyframes welcomePulse {
+
     from { text-shadow:0 0 10px rgba(255,0,0,.45),0 0 24px rgba(180,0,0,.3); }
+
     to { text-shadow:0 0 20px red,0 0 55px rgba(255,0,0,.75); }
+
 }
+
 #mainPortal {
+
     z-index:16;
+
     padding: clamp(16px,4vw,45px);
+
     overflow-y:auto;
+
     -webkit-overflow-scrolling: touch;
+
     touch-action: pan-y;
+
 }
+
 .portal-particles { position:fixed; inset:0; overflow:hidden; pointer-events:none; }
+
 .portal-particle {
+
     position:absolute; bottom:-15px; width:3px; height:3px; border-radius:50%;
+
     background:#ff2525; box-shadow:0 0 10px red; animation:securityFloat linear infinite;
+
 }
+
 .main-portal-inner { position:relative; z-index:2; max-width:1050px; min-height:100%; margin:0 auto; display:flex; flex-direction:column; justify-content:flex-start; padding-bottom:24px; }
+
 .main-portal-heading { text-align:center; margin-bottom:22px; }
+
 .main-portal-heading .eyebrow { color:#ff4444; font-size:10px; letter-spacing:6px; margin-bottom:8px; }
+
 .main-portal-heading h2 { font-size:clamp(28px,5.5vw,52px); letter-spacing:5px; text-shadow:0 0 22px red; }
+
 .portal-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+
 .portal-tile {
+
     min-height:132px; display:flex; align-items:center; justify-content:center;
+
     position:relative; overflow:hidden; border:1px solid rgba(255,35,35,.65);
+
     background:linear-gradient(145deg,rgba(70,0,0,.38),rgba(5,0,0,.88));
+
     box-shadow:0 0 18px rgba(255,0,0,.12),inset 0 0 22px rgba(255,0,0,.06);
+
     animation:tileFloat 5s ease-in-out infinite alternate;
+
 }
+
 .portal-tile:nth-child(2n) { animation-delay:-2s; }
+
 .portal-tile[onclick] { cursor:pointer; }
+
 .portal-tile::before {
+
     content:""; position:absolute; inset:-60%;
+
     background:linear-gradient(115deg,transparent 45%,rgba(255,50,50,.12),transparent 55%);
+
     transform:translateX(-55%); animation:tileSweep 6s linear infinite;
+
 }
+
 .portal-tile span { position:relative; z-index:1; display:flex; align-items:center; justify-content:center; width:100%; height:100%; padding:0 12px; text-align:center; color:#ff5555; font-size:12px; letter-spacing:5px; line-height:1.6; }
+
 .comeback-exit {
+
     position:relative; align-self:center; margin-top:28px; min-width:230px; min-height:48px;
+
     padding:0 24px; overflow:hidden; border:1px solid rgba(255,70,70,.9); border-radius:30px;
+
     color:#fff; background:linear-gradient(135deg,rgba(90,0,0,.78),rgba(8,0,0,.96));
+
     font-size:11px; font-weight:800; letter-spacing:4px; cursor:pointer;
+
     box-shadow:0 0 12px rgba(255,0,0,.45),0 0 28px rgba(255,0,0,.2),inset 0 0 14px rgba(255,0,0,.14);
+
     text-shadow:0 0 8px rgba(255,70,70,.8);
+
     animation:comebackGlow 2.2s ease-in-out infinite alternate;
+
 }
+
 .comeback-exit::before {
+
     content:""; position:absolute; top:0; left:-130%; width:75%; height:100%;
+
     background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);
+
     transform:skewX(-24deg); animation:comebackShine 3.4s ease-in-out infinite;
+
 }
+
 .comeback-exit span { position:relative; z-index:1; }
+
 .comeback-exit:active { transform:scale(.97); }
+
 @keyframes comebackGlow {
+
     from { box-shadow:0 0 10px rgba(255,0,0,.35),0 0 20px rgba(255,0,0,.14),inset 0 0 12px rgba(255,0,0,.1); }
+
     to { box-shadow:0 0 18px rgba(255,30,30,.75),0 0 38px rgba(255,0,0,.35),inset 0 0 18px rgba(255,0,0,.2); }
+
 }
+
 @keyframes comebackShine { 0%,35% { left:-130%; } 75%,100% { left:150%; } }
+
 @keyframes tileFloat { from { transform:translateY(0); } to { transform:translateY(-8px); } }
+
 @keyframes tileSweep { to { transform:translateX(55%); } }
+
 .portal-tile.portal-tile-tenth {
+
     grid-column: 2 / 3;
+
 }
+
 @media(max-width:650px) {
+
     #mainPortal { padding: 18px 14px 48px; }
+
     .main-portal-heading { margin-bottom:18px; }
+
     .portal-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+
     .portal-tile { min-height:112px; }
+
     .portal-tile.portal-tile-tenth { grid-column: auto; }
+
     .comeback-exit { margin-top:24px; margin-bottom:28px; min-height:48px; }
+
     .security-content { padding:14px 10px; }
+
     .question { font-size:clamp(25px,7vw,40px); }
+
     .question-subtitle { margin-bottom:20px; }
+
 }
+
+
+
+
 
 
 
 /* JIN PROFILE PAGE - FIRST MAIN PORTAL BOX ONLY */
+
 #jinProfile {
+
     position: fixed;
+
     inset: 0;
+
     z-index: 50;
+
     display: none;
+
     align-items: center;
+
     justify-content: center;
+
     overflow-y: auto;
+
     padding: 28px 18px;
+
     color: #fff;
+
     background: #020000;
+
 }
+
 #jinProfile::before {
+
     content: "";
+
     position: fixed;
+
     inset: 0;
+
     z-index: 0;
+
     background-image: url("dan.jpg");
+
     background-size: cover;
+
     background-position: center;
+
     background-repeat: no-repeat;
+
     opacity: .60;
+
 }
+
 #jinProfile::after {
+
     content: "";
+
     position: fixed;
+
     inset: 0;
+
     z-index: 0;
+
     pointer-events: none;
+
     background: linear-gradient(145deg, rgba(0,0,0,.48), rgba(12,0,0,.62));
+
 }
+
 .jin-profile-card {
+
     position: relative;
+
     z-index: 1;
+
     width: min(680px, 94vw);
+
     margin: auto;
+
     padding: clamp(25px, 5vw, 46px);
+
     border: 1px solid rgba(255,35,35,.72);
+
     background: rgba(3,0,0,.72);
+
     box-shadow: 0 0 35px rgba(255,0,0,.22), inset 0 0 28px rgba(255,0,0,.07);
+
     backdrop-filter: blur(5px);
+
     text-align: center;
+
 }
+
 .jin-profile-eyebrow {
+
     color: #ff5555;
+
     font-size: 10px;
+
     letter-spacing: 5px;
+
     margin-bottom: 14px;
+
 }
+
 .jin-profile-name {
+
     color: #fff;
+
     font-size: clamp(38px, 8vw, 62px);
+
     letter-spacing: 7px;
+
     text-shadow: 0 0 14px red, 0 0 32px rgba(255,0,0,.55);
+
     margin-bottom: 25px;
+
 }
+
 .jin-profile-details {
+
     color: #eee;
+
     font-size: clamp(12px, 2.5vw, 14px);
+
     line-height: 2.05;
+
     letter-spacing: 1.2px;
+
     overflow-wrap: anywhere;
+
 }
+
 .jin-profile-details .jin-accent {
+
     color: #ff6262;
+
 }
+
 .jin-profile-divider {
+
     width: 68%;
+
     height: 1px;
+
     margin: 21px auto;
+
     background: linear-gradient(90deg, transparent, #ff2424, transparent);
+
     box-shadow: 0 0 10px rgba(255,0,0,.55);
+
 }
+
 .jin-profile-return {
+
     width: 155px;
+
     height: 48px;
+
     margin-top: 28px;
+
     border: 1px solid #ff2424;
+
     border-radius: 40px;
+
     color: #ff4444;
+
     background: rgba(255,0,0,.08);
+
     font-weight: bold;
+
     letter-spacing: 4px;
+
     cursor: pointer;
+
     box-shadow: 0 0 18px rgba(255,0,0,.25);
+
     transition: .3s;
+
 }
+
 .jin-profile-return:hover {
+
     transform: scale(1.06);
+
     color: #fff;
+
     background: rgba(255,0,0,.2);
+
 }
+
+
+
 
 
 /* SECOND BOX - WHAT IS REALLY HAPPENING */
+
 #jinroStatus {
+
     position: fixed;
+
     inset: 0;
+
     z-index: 51;
+
     display: none;
+
     align-items: center;
+
     justify-content: center;
+
     overflow-y: auto;
+
     padding: 24px 14px;
+
     color: #fff;
+
     background:
+
         radial-gradient(ellipse at 50% 15%, rgba(150,0,0,.22), transparent 55%),
+
         rgba(0,0,0,.97);
+
 }
+
 #jinroStatus::before {
+
     content: "";
+
     position: fixed;
+
     inset: 0;
+
     pointer-events: none;
+
     background: repeating-linear-gradient(to bottom, transparent 0 4px, rgba(255,0,0,.025) 5px);
+
 }
+
 .jinro-status-card {
+
     position: relative;
+
     z-index: 1;
+
     width: min(850px, 96vw);
+
     max-height: 92vh;
+
     overflow-y: auto;
+
     padding: clamp(22px, 4vw, 42px);
+
     border: 1px solid rgba(255,35,35,.78);
+
     background: linear-gradient(145deg, rgba(20,0,0,.97), rgba(2,0,0,.98) 55%, rgba(18,0,0,.96));
+
     box-shadow: 0 0 25px rgba(255,0,0,.28), 0 0 70px rgba(150,0,0,.15), inset 0 0 35px rgba(255,0,0,.06);
+
     backdrop-filter: blur(8px);
+
 }
+
 .jinro-status-kicker {
+
     color: #ff5555;
+
     text-align: center;
+
     font-size: 10px;
+
     letter-spacing: 5px;
+
     margin-bottom: 12px;
+
     text-shadow: 0 0 12px red;
+
 }
+
 .jinro-status-title {
+
     color: #fff;
+
     text-align: center;
+
     font-size: clamp(25px, 5vw, 42px);
+
     letter-spacing: clamp(2px, .8vw, 7px);
+
     line-height: 1.2;
+
     margin-bottom: 8px;
+
     text-shadow: 0 0 12px red, 0 0 32px rgba(255,0,0,.55);
+
 }
+
 .jinro-status-subtitle {
+
     color: #a94444;
+
     text-align: center;
+
     font-size: 9px;
+
     letter-spacing: 3px;
+
     margin-bottom: 25px;
+
 }
+
 .jinro-status-line {
+
     height: 1px;
+
     margin: 0 auto 24px;
+
     background: linear-gradient(90deg, transparent, #ff2424, transparent);
+
     box-shadow: 0 0 12px red;
+
 }
+
 .jinro-status-copy {
+
     color: #d8d0d0;
+
     font-size: clamp(12px, 1.8vw, 14px);
+
     line-height: 2;
+
     letter-spacing: .35px;
+
     overflow-wrap: anywhere;
+
 }
+
 .jinro-status-copy p { margin: 0 0 17px; }
+
 .jinro-status-copy strong { color: #ff6666; font-weight: 700; }
+
 .jinro-status-warning {
+
     margin-top: 22px;
+
     padding: 13px 15px;
+
     border-left: 2px solid #ff2424;
+
     color: #ff7777;
+
     background: rgba(120,0,0,.13);
+
     font-size: 10px;
+
     letter-spacing: 1.5px;
+
     line-height: 1.9;
+
 }
+
 .jinro-status-return {
+
     display: block;
+
     width: 155px;
+
     height: 46px;
+
     margin: 25px auto 0;
+
     border: 1px solid #ff2424;
+
     border-radius: 30px;
+
     color: #ff5555;
+
     background: rgba(255,0,0,.08);
+
     font-weight: bold;
+
     letter-spacing: 4px;
+
     cursor: pointer;
+
     box-shadow: 0 0 18px rgba(255,0,0,.25);
+
     transition: .3s;
+
 }
+
 .jinro-status-return:hover {
+
     transform: scale(1.06);
+
     color: #fff;
+
     background: rgba(255,0,0,.2);
+
     box-shadow: 0 0 28px rgba(255,0,0,.5);
+
 }
+
 .portal-tile[onclick] { cursor: pointer; }
 
 
+
+
+
 /* THIRD BOX - IKAW */
+
 #ikawPage {
+
     position: fixed; inset: 0; z-index: 52; display: none;
+
     align-items: center; justify-content: center; overflow-y: auto;
+
     padding: 24px 14px; color: #fff;
+
     background: radial-gradient(ellipse at 50% 12%, rgba(150,0,0,.24), transparent 56%), linear-gradient(145deg,#080000,#000 58%,#100000);
+
 }
+
 #ikawPage::before {
+
     content: ""; position: fixed; inset: 0; pointer-events: none;
+
     background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
+
 }
+
 .ikaw-card {
+
     position: relative; z-index: 1; width: min(850px,96vw); max-height: 92vh;
+
     overflow-y: auto; padding: clamp(22px,4vw,42px);
+
     border: 1px solid rgba(255,35,35,.78);
+
     background: linear-gradient(145deg,rgba(20,0,0,.97),rgba(2,0,0,.98) 55%,rgba(18,0,0,.96));
+
     box-shadow: 0 0 25px rgba(255,0,0,.28),0 0 70px rgba(150,0,0,.15),inset 0 0 35px rgba(255,0,0,.06);
+
     backdrop-filter: blur(8px);
+
 }
+
 .ikaw-kicker { color:#ff5555; text-align:center; font-size:10px; letter-spacing:5px; margin-bottom:12px; text-shadow:0 0 12px red; }
+
 .ikaw-title {
+
     color:#fff; text-align:center; font-size:clamp(36px,7vw,58px);
+
     letter-spacing:9px; line-height:1.2; margin-bottom:24px;
+
     text-shadow:0 0 12px red,0 0 32px rgba(255,0,0,.55);
+
 }
+
 .ikaw-divider { height:1px; margin:22px auto; background:linear-gradient(90deg,transparent,#ff2424,transparent); box-shadow:0 0 12px red; }
+
 .ikaw-copy { color:#e2dada; font-size:clamp(13px,1.9vw,15px); line-height:2.05; letter-spacing:.25px; overflow-wrap:anywhere; }
+
 .ikaw-copy p { margin:0 0 19px; }
+
 .ikaw-copy .ikaw-emphasis {
+
     display:block; margin:28px 0; color:#ff6262; text-align:center;
+
     font-size:clamp(17px,3vw,22px); line-height:1.7; font-weight:800;
+
     letter-spacing:.7px; text-shadow:0 0 14px rgba(255,0,0,.45);
+
 }
+
 .ikaw-copy .ikaw-english { color:#fff; font-weight:600; }
+
 .ikaw-return {
+
     display:block; width:155px; height:46px; margin:25px auto 0;
+
     border:1px solid #ff2424; border-radius:30px; color:#ff5555;
+
     background:rgba(255,0,0,.08); font-weight:bold; letter-spacing:4px;
+
     cursor:pointer; box-shadow:0 0 18px rgba(255,0,0,.25); transition:.3s;
+
 }
+
 .ikaw-return:hover { transform:scale(1.06); color:#fff; background:rgba(255,0,0,.2); box-shadow:0 0 28px rgba(255,0,0,.5); }
 
 
 
+
+
+
+
 /* FOURTH BOX - XIAO VIDEO / FUTURE BOX NOTICES */
+
 #xiaoVideoPage, #fallinVideoPage, #comingSoonPage {
+
     position: fixed; inset: 0; z-index: 53; display: none;
+
     align-items: center; justify-content: center; overflow-y: auto;
+
     padding: 24px 14px; color: #fff;
+
     background: radial-gradient(ellipse at 50% 12%, rgba(150,0,0,.24), transparent 56%), linear-gradient(145deg,#080000,#000 58%,#100000);
+
 }
+
 #xiaoVideoPage::before, #fallinVideoPage::before, #comingSoonPage::before {
+
     content: ""; position: fixed; inset: 0; pointer-events: none;
+
     background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
+
 }
+
 .portal-extra-card {
+
     position: relative; z-index: 1; width: min(760px,96vw);
+
     max-height: 92vh; overflow-y: auto; padding: clamp(22px,4vw,38px);
+
     border: 1px solid rgba(255,35,35,.78);
+
     background: linear-gradient(145deg,rgba(20,0,0,.97),rgba(2,0,0,.98) 55%,rgba(18,0,0,.96));
+
     box-shadow: 0 0 25px rgba(255,0,0,.28),0 0 70px rgba(150,0,0,.15),inset 0 0 35px rgba(255,0,0,.06);
+
     backdrop-filter: blur(8px); text-align: center;
+
 }
+
 .portal-extra-note {
+
     color: #ff7777; font-size: 10px; letter-spacing: 2px;
+
     line-height: 1.9; margin: 0 auto 22px; max-width: 620px;
+
 }
+
 .portal-extra-title {
+
     color: #fff; font-size: clamp(25px,5vw,40px); letter-spacing: 6px;
+
     margin-bottom: 12px; text-shadow: 0 0 12px red,0 0 32px rgba(255,0,0,.55);
+
 }
+
 .xiao-video {
+
     display: block; width: min(560px,100%); max-height: 55vh;
+
     margin: 0 auto; object-fit: contain; background: #000;
+
     border: 1px solid rgba(255,35,35,.65);
+
     box-shadow: 0 0 22px rgba(255,0,0,.25),0 0 45px rgba(255,0,0,.12);
+
 }
+
 .portal-extra-message {
+
     color: #ddd; font-size: 13px; line-height: 2;
+
     letter-spacing: 1.5px; margin: 18px auto 4px;
+
 }
+
 .portal-extra-return {
+
     width: 155px; height: 46px; margin: 25px auto 0;
+
     border: 1px solid #ff2424; border-radius: 30px; color: #ff5555;
+
     background: rgba(255,0,0,.08); font-weight: bold; letter-spacing: 4px;
+
     cursor: pointer; box-shadow: 0 0 18px rgba(255,0,0,.25); transition: .3s;
+
 }
+
 .portal-extra-return:hover { transform: scale(1.06); color: #fff; background: rgba(255,0,0,.2); box-shadow: 0 0 28px rgba(255,0,0,.5); }
 
 
+
+
+
 .condition-photo {
+
     display: block;
+
     width: min(340px, 82%);
+
     max-height: 290px;
+
     object-fit: cover;
+
     margin: 0 auto 24px;
+
     border-radius: 12px;
+
     border: 1px solid rgba(255,35,35,.65);
+
     box-shadow: 0 0 22px rgba(255,0,0,.28), 0 0 45px rgba(255,0,0,.14);
+
 }
+
+
 
 /* SEVENTH BOX - YEP! */
+
 #yepPage {
+
     position: fixed; inset: 0; z-index: 54; display: none;
+
     align-items: center; justify-content: center; overflow-y: auto;
+
     padding: 24px 14px; color: #fff;
+
     background: radial-gradient(ellipse at 50% 12%, rgba(150,0,0,.24), transparent 56%), linear-gradient(145deg,#080000,#000 58%,#100000);
+
 }
+
 #yepPage::before {
+
     content: ""; position: fixed; inset: 0; pointer-events: none;
+
     background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
+
 }
+
+
 
 /* EIGHTH BOX - EYES */
+
 #eyesPage {
+
     position: fixed; inset: 0; z-index: 55; display: none;
+
     align-items: center; justify-content: center; overflow-y: auto;
+
     padding: 24px 14px; color: #fff;
+
     background: radial-gradient(ellipse at 50% 12%, rgba(150,0,0,.24), transparent 56%), linear-gradient(145deg,#080000,#000 58%,#100000);
+
 }
+
 #eyesPage::before {
+
     content: ""; position: fixed; inset: 0; pointer-events: none;
+
     background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
+
 }
+
 .eyes-sequence-block {
+
     text-align: center;
+
     margin-bottom: 48px;
+
 }
+
 .eyes-sequence-block:last-of-type {
+
     margin-bottom: 18px;
+
 }
+
 .eyes-photo {
+
     display: block;
+
     width: min(360px, 86%);
+
     max-height: 320px;
+
     object-fit: cover;
+
     margin: 0 auto 18px;
+
     border-radius: 12px;
+
     border: 1px solid rgba(255,35,35,.65);
+
     box-shadow: 0 0 22px rgba(255,0,0,.28), 0 0 45px rgba(255,0,0,.14);
+
 }
+
 .eyes-caption {
+
     color: #fff;
+
     font-size: clamp(16px, 2.8vw, 20px);
+
     letter-spacing: 1px;
+
     line-height: 1.7;
+
     margin: 0;
+
 }
+
 .eyes-hug {
+
     display: inline-block;
+
     font-size: clamp(28px, 5vw, 38px);
+
     line-height: 1.25;
+
 }
+
+
 
 /* NINTH BOX - AWAY VIDEO */
+
 #awayVideoPage {
+
     position: fixed; inset: 0; z-index: 56; display: none;
+
     align-items: center; justify-content: center; overflow-y: auto;
+
     padding: 24px 14px; color: #fff;
+
     background: radial-gradient(ellipse at 50% 12%, rgba(150,0,0,.24), transparent 56%), linear-gradient(145deg,#080000,#000 58%,#100000);
+
 }
+
 #awayVideoPage::before {
+
     content: ""; position: fixed; inset: 0; pointer-events: none;
+
     background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
+
 }
+
+
 
 /* XIAO PROMISE INTERSTITIAL BEFORE MAIN PORTAL */
+
 #xiaoPromiseScreen {
+
     position: fixed; inset: 0; z-index: 16; display: none;
+
     align-items: center; justify-content: center; overflow-y: auto;
+
     padding: 24px 16px; text-align: center; color: #fff;
+
     background:
+
       radial-gradient(ellipse at 50% 42%, rgba(135,0,0,.26), transparent 58%),
+
       linear-gradient(135deg,#090000,#000 55%,#120000);
+
 }
+
 #xiaoPromiseScreen::before {
+
     content: ""; position: fixed; inset: 0; pointer-events: none;
+
     background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
+
 }
+
 .promise-content {
+
     position: relative; z-index: 2; width: min(760px, 95vw);
+
     margin: auto; padding: clamp(22px, 4.5vw, 40px) clamp(14px, 3vw, 28px);
+
 }
+
 .promise-kicker {
+
     color: #ff5555; font-size: 10px; letter-spacing: 5px;
+
     margin-bottom: 18px; text-shadow: 0 0 12px red;
+
 }
+
 .promise-headline {
+
     font-size: clamp(26px, 6.2vw, 48px);
+
     font-weight: 900;
+
     line-height: 1.32;
+
     letter-spacing: clamp(1px, .4vw, 3px);
+
     color: #fff;
+
     text-shadow: 0 0 14px rgba(255,0,0,.85), 0 0 38px rgba(180,0,0,.55);
+
     margin-bottom: 22px;
+
 }
+
 .promise-trust {
+
     font-size: clamp(20px, 4.8vw, 34px);
+
     font-weight: 900;
+
     line-height: 1.35;
+
     letter-spacing: clamp(1px, .3vw, 2.5px);
+
     color: #ff5555;
+
     text-shadow: 0 0 14px rgba(255,0,0,.65);
+
     margin-bottom: 26px;
+
 }
+
 .promise-subnote {
+
     max-width: 600px;
+
     margin: 0 auto 34px;
+
     font-size: clamp(11px, 2.3vw, 13px);
+
     line-height: 1.85;
+
     letter-spacing: 1px;
+
     color: #b8aeae;
+
 }
+
 .promise-enter-btn {
+
     position: relative;
+
     display: inline-flex;
+
     align-items: center;
+
     justify-content: center;
+
     min-width: 210px;
+
     min-height: 54px;
+
     padding: 12px 28px;
+
     border: 1px solid #ff2424;
+
     border-radius: 40px;
+
     background: linear-gradient(135deg, rgba(95,0,0,.78), rgba(10,0,0,.96));
+
     color: #fff;
+
     font-size: clamp(14px, 3.2vw, 18px);
+
     font-weight: 800;
+
     letter-spacing: 2.5px;
+
     cursor: pointer;
+
     box-shadow: 0 0 16px rgba(255,0,0,.45), 0 0 36px rgba(255,0,0,.22), inset 0 0 14px rgba(255,0,0,.15);
+
     text-shadow: 0 0 10px rgba(255,60,60,.8);
+
     animation: portalGlow 2s infinite alternate;
+
     transition: transform .3s ease, background .3s ease, box-shadow .3s ease;
+
 }
+
 .promise-enter-btn:hover {
+
     transform: scale(1.06);
+
     background: linear-gradient(135deg, rgba(155,0,0,.88), rgba(20,0,0,.98));
+
     box-shadow: 0 0 24px red, 0 0 55px rgba(255,0,0,.5);
+
 }
+
+
 
 /* XIAO REPLY BOX IN MAIN PORTAL */
+
 .xiao-reply-box {
+
     position: relative;
+
     z-index: 2;
+
     margin-top: 24px;
+
     padding: 16px;
+
     border: 1px solid rgba(255,35,35,.65);
+
     background: linear-gradient(145deg, rgba(45,0,0,.48), rgba(6,0,0,.92));
+
     box-shadow: 0 0 18px rgba(255,0,0,.16), inset 0 0 18px rgba(255,0,0,.06);
+
 }
+
 .xiao-reply-label {
+
     color: #ff6666;
+
     font-size: 10px;
+
     letter-spacing: 3px;
+
     margin-bottom: 10px;
+
     text-transform: uppercase;
+
 }
+
 .xiao-reply-row {
+
     display: flex;
+
     gap: 10px;
+
     align-items: center;
+
 }
+
 .xiao-reply-input {
+
     flex: 1;
+
     min-width: 0;
+
     height: 44px;
+
     padding: 0 14px;
+
     border: 1px solid rgba(255,55,55,.7);
+
     border-radius: 6px;
+
     background: rgba(0,0,0,.78);
+
     color: #fff;
+
     font-size: 13px;
+
     outline: none;
+
 }
+
 .xiao-reply-input::placeholder {
+
     color: #9b8c8c;
+
 }
+
 .xiao-reply-input:focus {
+
     border-color: #ff2424;
+
     box-shadow: 0 0 12px rgba(255,0,0,.35);
+
 }
+
 .xiao-reply-send {
+
     height: 44px;
+
     padding: 0 20px;
+
     border: 1px solid #ff2424;
+
     border-radius: 6px;
+
     background: linear-gradient(135deg, rgba(130,0,0,.85), rgba(15,0,0,.96));
+
     color: #fff;
+
     font-size: 12px;
+
     font-weight: 800;
+
     letter-spacing: 2px;
+
     cursor: pointer;
+
     box-shadow: 0 0 12px rgba(255,0,0,.35);
+
     transition: transform .2s ease, background .2s ease;
+
 }
+
 .xiao-reply-send:hover:not(:disabled) {
+
     transform: scale(1.03);
+
     background: linear-gradient(135deg, rgba(175,0,0,.95), rgba(25,0,0,.98));
+
 }
+
 .xiao-reply-send:disabled {
+
     opacity: .6;
+
     cursor: not-allowed;
+
 }
+
 .xiao-reply-status {
+
     margin-top: 8px;
+
     min-height: 16px;
+
     font-size: 11px;
+
     letter-spacing: 1px;
+
     color: #ff8888;
+
 }
+
 @media (max-width: 600px) {
+
     .xiao-reply-row {
+
         flex-direction: column;
+
         align-items: stretch;
+
     }
+
     .xiao-reply-send {
+
         width: 100%;
+
     }
+
 }
+
+
 
 /* TENTH BOX - YOU WANT TO SAY SOMETHING? */
+
 #saySomethingPage {
+
     position: fixed; inset: 0; z-index: 57; display: none;
+
     align-items: center; justify-content: center; overflow-y: auto;
+
     padding: 24px 14px; color: #fff;
+
     background: radial-gradient(ellipse at 50% 12%, rgba(150,0,0,.24), transparent 56%), linear-gradient(145deg,#080000,#000 58%,#100000);
+
 }
+
 #saySomethingPage::before {
+
     content: ""; position: fixed; inset: 0; pointer-events: none;
+
     background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
+
 }
+
 .say-something-card {
+
     position: relative; z-index: 1; width: min(680px, 96vw);
+
     max-height: 92vh; overflow-y: auto; padding: clamp(22px, 4vw, 38px);
+
     border: 1px solid rgba(255,35,35,.78);
+
     background: linear-gradient(145deg,rgba(20,0,0,.97),rgba(2,0,0,.98) 55%,rgba(18,0,0,.96));
+
     box-shadow: 0 0 25px rgba(255,0,0,.28),0 0 70px rgba(150,0,0,.15),inset 0 0 35px rgba(255,0,0,.06);
+
     backdrop-filter: blur(8px); text-align: center;
+
 }
+
 .say-something-wrap {
+
     margin-top: 18px;
+
 }
+
 .say-something-area {
+
     width: 100%;
+
     min-height: 130px;
+
     padding: 14px 16px;
+
     border: 1px solid rgba(255,55,55,.7);
+
     border-radius: 10px;
+
     background: rgba(0,0,0,.78);
+
     color: #fff;
+
     font-family: Arial, sans-serif;
+
     font-size: 14px;
+
     line-height: 1.6;
+
     resize: vertical;
+
     outline: none;
+
 }
+
 .say-something-area:focus {
+
     border-color: #ff2424;
+
     box-shadow: 0 0 14px rgba(255,0,0,.35);
+
 }
+
 .say-something-send {
+
     display: block;
+
     width: 100%;
+
     height: 46px;
+
     margin-top: 12px;
+
     border: 1px solid #ff2424;
+
     border-radius: 8px;
+
     background: linear-gradient(135deg, rgba(145,0,0,.88), rgba(15,0,0,.96));
+
     color: #fff;
+
     font-size: 13px;
+
     font-weight: 800;
+
     letter-spacing: 3px;
+
     cursor: pointer;
+
     box-shadow: 0 0 14px rgba(255,0,0,.35);
+
     transition: transform .2s ease, background .2s ease;
+
 }
+
 .say-something-send:hover:not(:disabled) {
+
     transform: scale(1.01);
+
     background: linear-gradient(135deg, rgba(185,0,0,.95), rgba(25,0,0,.98));
+
 }
+
 .say-something-send:disabled {
+
     opacity: .6;
+
     cursor: not-allowed;
+
 }
+
 .say-something-status {
+
     margin-top: 10px;
+
     min-height: 18px;
+
     font-size: 11px;
+
     letter-spacing: 1px;
+
     color: #ff8888;
+
 }
+
+
 
 /* HUB SCREEN AFTER COME IN XIAO BUTTON */
+
 #portalHubScreen {
+
     position: fixed;
+
     inset: 0;
+
     z-index: 16;
+
     display: none;
+
     align-items: center;
+
     justify-content: center;
+
     overflow-y: auto;
+
     padding: 28px 18px;
+
     color: #fff;
+
     background:
+
         radial-gradient(ellipse at 50% 35%, rgba(125, 0, 0, .25), transparent 58%),
+
         linear-gradient(135deg, #070000, #000 55%, #110000);
+
 }
+
 #portalHubScreen::before {
+
     content: "";
+
     position: fixed;
+
     inset: 0;
+
     pointer-events: none;
+
     background: repeating-linear-gradient(to bottom, transparent 0 4px, rgba(255, 0, 0, .025) 5px);
+
 }
+
 .hub-inner {
+
     position: relative;
+
     z-index: 2;
+
     width: min(980px, 95vw);
+
     margin: auto;
+
     text-align: center;
+
 }
+
 .hub-kicker {
+
     color: #ff5555;
+
     font-size: 10px;
+
     letter-spacing: 5px;
+
     margin-bottom: 12px;
+
     text-shadow: 0 0 12px red;
+
 }
+
 .hub-title {
+
     font-size: clamp(26px, 5.5vw, 46px);
+
     font-weight: 900;
+
     letter-spacing: 5px;
+
     margin-bottom: 34px;
+
     text-shadow: 0 0 18px rgba(255, 0, 0, .7);
+
 }
+
 .hub-grid {
+
     display: grid;
+
     grid-template-columns: repeat(3, minmax(0, 1fr));
+
     gap: 22px;
+
     align-items: stretch;
+
 }
+
 @media (max-width: 820px) {
+
     .hub-grid {
+
         grid-template-columns: 1fr;
+
         gap: 20px;
+
     }
+
 }
+
+
 
 /* BOX 1 IN HUB: MAIN PORTAL */
+
 .hub-main-btn {
+
     position: relative;
-    min-height: 175px;
+
+    min-height: 185px;
+
     padding: 28px 22px;
+
     border: 1px solid #ff2424;
+
     border-radius: 16px;
+
     background: linear-gradient(145deg, rgba(85, 0, 0, .55), rgba(6, 0, 0, .95));
+
     color: #fff;
+
     cursor: pointer;
+
     overflow: hidden;
+
     display: flex;
+
     flex-direction: column;
+
     align-items: center;
+
     justify-content: center;
+
     gap: 10px;
+
     box-shadow: 0 0 22px rgba(255, 0, 0, .32), inset 0 0 22px rgba(255, 0, 0, .1);
+
     animation: portalGlow 2.4s infinite alternate;
+
     transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+
 }
+
 .hub-main-btn::before {
+
     content: "";
+
     position: absolute;
+
     top: 0;
+
     left: -120%;
+
     width: 75%;
+
     height: 100%;
+
     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .22), transparent);
+
     transform: skewX(-24deg);
+
     animation: portalShine 3.4s ease-in-out infinite;
+
 }
+
 .hub-main-btn:hover {
+
     transform: translateY(-5px) scale(1.03);
+
     background: linear-gradient(145deg, rgba(145, 0, 0, .72), rgba(14, 0, 0, .98));
+
     box-shadow: 0 0 32px rgba(255, 0, 0, .65), inset 0 0 26px rgba(255, 0, 0, .22);
+
 }
+
 .hub-box-tag {
+
     font-size: 9px;
+
     letter-spacing: 4px;
+
     color: #ff7777;
+
 }
+
 .hub-main-label {
+
     font-size: clamp(20px, 3vw, 28px);
+
     font-weight: 900;
+
     letter-spacing: 4px;
+
     text-shadow: 0 0 14px red;
+
 }
+
 .hub-box-sub {
+
     font-size: 11px;
+
     letter-spacing: 2px;
+
     color: #c9bcbc;
+
 }
+
+
 
 /* BOX 2 IN HUB: JUST RANDOM VIBES (LIGHT GREEN, RED & BLACK THEME + SPECIAL EFFECTS) */
+
 @property --vibe-angle {
+
     syntax: "<angle>";
+
     initial-value: 0deg;
+
     inherits: false;
+
 }
+
+
 
 .hub-vibes-box {
+
     position: relative;
-    min-height: 175px;
+
+    min-height: 185px;
+
     padding: 3px;
+
     border-radius: 18px;
+
     border: none;
+
     cursor: pointer;
+
     background: conic-gradient(
+
         from var(--vibe-angle),
+
         #7dff9b,
+
         #ff1f1f,
+
         #050505,
+
         #a8ffbe,
+
         #ff3b3b,
+
         #070707,
+
         #7dff9b
+
     );
+
     box-shadow:
+
         0 0 22px rgba(125, 255, 155, .36),
+
         0 0 42px rgba(255, 31, 31, .34),
+
         inset 0 0 16px rgba(125, 255, 155, .14);
+
     animation: vibeBorderSpin 3.8s linear infinite, vibeFloat 3.2s ease-in-out infinite alternate;
+
     transition: transform .3s ease, box-shadow .3s ease;
+
 }
+
 .hub-vibes-box::before {
+
     content: "";
+
     position: absolute;
+
     inset: -6px;
+
     border-radius: 22px;
+
     background: conic-gradient(
+
         from var(--vibe-angle),
+
         rgba(125, 255, 155, .65),
+
         rgba(255, 31, 31, .6),
+
         rgba(0, 0, 0, .9),
+
         rgba(125, 255, 155, .65)
+
     );
+
     filter: blur(15px);
+
     opacity: .68;
+
     z-index: -1;
+
     animation: vibeBorderSpin 3.8s linear infinite;
+
 }
+
 .hub-vibes-box:hover {
+
     transform: translateY(-6px) scale(1.04);
+
     box-shadow:
+
         0 0 32px rgba(125, 255, 155, .65),
+
         0 0 60px rgba(255, 31, 31, .58);
+
 }
+
 .hub-vibes-inner {
+
     position: relative;
+
     width: 100%;
+
     height: 100%;
-    min-height: 169px;
+
+    min-height: 179px;
+
     padding: 26px 20px;
+
     border-radius: 15px;
+
     overflow: hidden;
+
     display: flex;
+
     flex-direction: column;
+
     align-items: center;
+
     justify-content: center;
+
     gap: 10px;
+
     background:
+
         radial-gradient(circle at 22% 22%, rgba(125, 255, 155, .20), transparent 46%),
+
         radial-gradient(circle at 80% 78%, rgba(255, 24, 24, .26), transparent 50%),
+
         repeating-linear-gradient(
+
             135deg,
+
             rgba(125, 255, 155, .04) 0px,
+
             rgba(125, 255, 155, .04) 2px,
+
             transparent 2px,
+
             transparent 12px
+
         ),
+
         linear-gradient(145deg, #040905, #000000 52%, #130202);
+
     background-size: 180% 180%;
+
     animation: vibeBgShift 5.5s ease infinite alternate;
+
 }
+
 .hub-vibes-inner::before {
+
     content: "";
+
     position: absolute;
+
     inset: 0;
+
     background-image:
+
         radial-gradient(2.5px 2.5px at 18% 28%, #8aff9e, transparent),
+
         radial-gradient(2.5px 2.5px at 82% 24%, #ff3333, transparent),
+
         radial-gradient(2px 2px at 28% 78%, #ff4d4d, transparent),
+
         radial-gradient(2.5px 2.5px at 78% 74%, #a6ffbe, transparent),
+
         radial-gradient(1.5px 1.5px at 52% 16%, #c8ffd4, transparent);
+
     opacity: .9;
+
     animation: vibeSparkle 2.2s ease-in-out infinite alternate;
+
     pointer-events: none;
+
 }
+
 .hub-vibes-inner::after {
+
     content: "";
+
     position: absolute;
+
     top: 0;
+
     left: -130%;
+
     width: 75%;
+
     height: 100%;
+
     background: linear-gradient(90deg, transparent, rgba(166, 255, 190, .24), rgba(255, 50, 50, .18), transparent);
+
     transform: skewX(-24deg);
+
     animation: portalShine 2.9s ease-in-out infinite;
+
     pointer-events: none;
+
 }
+
 .hub-vibes-tag {
+
     position: relative;
+
     z-index: 1;
+
     font-size: 9px;
+
     font-weight: 800;
+
     letter-spacing: 4px;
+
     color: #9effb3;
+
     text-shadow: 0 0 10px rgba(125, 255, 155, .8), 0 0 18px rgba(255, 30, 30, .45);
+
 }
+
 .hub-vibes-label {
+
     position: relative;
+
     z-index: 1;
+
     font-size: clamp(19px, 3vw, 27px);
+
     font-weight: 900;
+
     letter-spacing: 2.5px;
+
     background: linear-gradient(90deg, #9effb3, #ff3838, #ffffff, #7dff9b, #ff2424, #9effb3);
+
     background-size: 250% auto;
+
     -webkit-background-clip: text;
+
     background-clip: text;
+
     color: transparent;
+
     filter: drop-shadow(0 0 10px rgba(125, 255, 155, .38)) drop-shadow(0 0 14px rgba(255, 30, 30, .42));
+
     animation: vibeTextFlow 3.2s linear infinite;
+
 }
+
 .hub-vibes-sub {
+
     position: relative;
+
     z-index: 1;
+
     font-size: 11px;
+
     letter-spacing: 1.5px;
+
     color: #d8f8df;
+
     text-shadow: 0 0 8px rgba(125, 255, 155, .45);
+
 }
 
-/* BOX 3 IN HUB: NO NAME / NO LABEL — HAUNTED HOUSE DEMON DOORWAY */
+
+
+/* BOX 3 IN HUB: ULTRA HORROR — NAGWAWALA SA LOOB + VIBRATING SKULL + NO-SIGNAL RED/BLACK TV */
+
 .hub-demon-door {
+
     position: relative;
-    min-height: 175px;
+
+    min-height: 185px;
+
     padding: 0;
+
     border-radius: 18px;
-    border: 1px solid rgba(185, 0, 0, .75);
+
+    border: 1.5px solid #ff1a1a;
+
     cursor: pointer;
+
     overflow: hidden;
-    background:
-        radial-gradient(circle at 50% 58%, rgba(255, 0, 0, .22), rgba(25, 0, 0, .85) 48%, #000000 85%);
-    box-shadow:
-        0 0 26px rgba(170, 0, 0, .45),
-        0 0 65px rgba(90, 0, 0, .35),
-        inset 0 0 42px rgba(0, 0, 0, .96);
-    animation: demonDoorBreath 3.6s ease-in-out infinite, demonJitter 8s infinite;
-    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-}
 
-/* Creeping blood-red vignette & abyssal doorway frame */
-.hub-demon-door::before {
-    content: "";
-    position: absolute;
-    inset: 10px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 0, 0, .22);
-    background:
-        radial-gradient(ellipse at 50% 52%, rgba(255, 0, 0, .34) 0%, rgba(95, 0, 0, .28) 34%, rgba(0, 0, 0, .96) 72%),
-        repeating-linear-gradient(
-            90deg,
-            rgba(255, 0, 0, .06) 0px,
-            rgba(255, 0, 0, .06) 2px,
-            transparent 2px,
-            transparent 18px
-        );
-    box-shadow:
-        inset 0 0 45px #000000,
-        inset 0 0 18px rgba(255, 0, 0, .32);
-    animation: demonVoidPulse 2.7s ease-in-out infinite alternate;
-    pointer-events: none;
-}
+    display: flex;
 
-/* Demonic slit eyes & jagged shadow crack lurking inside the door */
-.hub-demon-door::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-        radial-gradient(ellipse 9px 3px at calc(50% - 15px) 46%, rgba(255, 32, 32, .95) 0%, rgba(255, 0, 0, .4) 65%, transparent 100%),
-        radial-gradient(ellipse 9px 3px at calc(50% + 15px) 46%, rgba(255, 32, 32, .95) 0%, rgba(255, 0, 0, .4) 65%, transparent 100%),
-        linear-gradient(180deg, transparent 52%, rgba(255, 0, 0, .18) 54%, transparent 56%),
-        linear-gradient(168deg, transparent 48%, rgba(0, 0, 0, .92) 49.5%, rgba(255, 0, 0, .28) 50.5%, rgba(0, 0, 0, .95) 52%, transparent 54%);
-    opacity: .18;
-    filter: drop-shadow(0 0 8px rgba(255, 0, 0, .85));
-    animation: demonLurk 5.2s infinite;
-    pointer-events: none;
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+
+        radial-gradient(circle at 50% 50%, rgba(160, 0, 0, .42), rgba(20, 0, 0, .92) 55%, #000000 88%);
+
+    box-shadow:
+
+        0 0 30px rgba(255, 0, 0, .6),
+
+        0 0 75px rgba(150, 0, 0, .45),
+
+        inset 0 0 46px #000000;
+
+    animation: demonThrashBox 2.3s infinite;
+
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+
 }
 
 .hub-demon-door:hover {
-    transform: scale(1.03);
-    border-color: rgba(255, 24, 24, .95);
+
+    transform: scale(1.035);
+
+    border-color: #ff4444;
+
     box-shadow:
-        0 0 36px rgba(255, 0, 0, .75),
-        0 0 85px rgba(150, 0, 0, .55),
+
+        0 0 45px rgba(255, 20, 20, .88),
+
+        0 0 95px rgba(190, 0, 0, .68),
+
         inset 0 0 55px #000000;
-}
-.hub-demon-door:hover::after {
-    opacity: .92;
+
 }
 
-@keyframes demonDoorBreath {
-    0%, 100% {
-        box-shadow:
-            0 0 20px rgba(140, 0, 0, .38),
-            0 0 50px rgba(70, 0, 0, .28),
-            inset 0 0 42px #000000;
-    }
-    50% {
-        box-shadow:
-            0 0 34px rgba(255, 0, 0, .68),
-            0 0 80px rgba(140, 0, 0, .48),
-            inset 0 0 48px #000000;
-    }
+
+
+/* Red & Black TV Static Noise */
+
+.door-tv-static {
+
+    position: absolute;
+
+    inset: -12px;
+
+    background:
+
+        repeating-radial-gradient(circle at 25% 35%, rgba(255, 25, 25, .18) 0 1px, transparent 1px 4px),
+
+        repeating-radial-gradient(circle at 75% 65%, rgba(255, 0, 0, .14) 0 1px, transparent 1px 5px),
+
+        repeating-linear-gradient(0deg, rgba(255, 0, 0, .14) 0 2px, rgba(0, 0, 0, .9) 2px 5px);
+
+    opacity: .72;
+
+    animation: tvNoiseShift .15s steps(2) infinite;
+
+    pointer-events: none;
+
 }
 
-@keyframes demonVoidPulse {
-    0% {
-        transform: scale(1);
-        filter: brightness(.85) contrast(1.08);
-    }
-    50% {
-        transform: scale(1.025);
-        filter: brightness(1.18) contrast(1.22);
-    }
-    100% {
-        transform: scale(.99);
-        filter: brightness(.92) contrast(1.12);
-    }
+
+
+/* Rolling CRT TV Scanline & Horizontal Glitch Tear */
+
+.door-tv-scanline {
+
+    position: absolute;
+
+    left: 0;
+
+    right: 0;
+
+    height: 22px;
+
+    background: linear-gradient(to bottom, transparent, rgba(255, 40, 40, .45), rgba(255, 120, 120, .2), transparent);
+
+    animation: tvScanSweep 2.4s linear infinite;
+
+    pointer-events: none;
+
 }
 
-@keyframes demonLurk {
-    0%, 66% { opacity: .06; transform: scale(1); }
-    68% { opacity: .88; transform: scale(1.04) translateX(-1px); }
-    70% { opacity: .12; transform: scale(1); }
-    72% { opacity: .95; transform: scale(1.06) translateX(1px); }
-    76%, 100% { opacity: .15; transform: scale(1); }
+
+
+/* Violent Claw / Slash Impacts from Something Thrashing Inside */
+
+.door-thrash-slashes {
+
+    position: absolute;
+
+    inset: -12%;
+
+    background:
+
+        linear-gradient(122deg, transparent 43%, rgba(255, 20, 20, .9) 44.5%, transparent 46.5%),
+
+        linear-gradient(58deg, transparent 50%, rgba(255, 0, 0, .82) 51.5%, transparent 53.5%),
+
+        linear-gradient(148deg, transparent 56%, rgba(255, 65, 65, .75) 57.5%, transparent 59%),
+
+        radial-gradient(circle at 50% 50%, rgba(255, 0, 0, .35), transparent 65%);
+
+    opacity: 0;
+
+    animation: thrashSlashFlash 2.9s infinite;
+
+    pointer-events: none;
+
 }
 
-@keyframes demonJitter {
-    0%, 91%, 100% { transform: translate(0, 0); }
-    92% { transform: translate(-2px, 1px); }
-    93% { transform: translate(2px, -1px); }
-    94% { transform: translate(-1px, -1px); }
-    95% { transform: translate(0, 0); }
+
+
+/* Vibrating & Lunging Red Skull */
+
+.door-skull-wrap {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 82px;
+
+    height: 82px;
+
+    margin: 0 auto 6px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    animation: skullVibrate .12s infinite, skullLunge 3.1s ease-in-out infinite;
+
+    filter: drop-shadow(0 0 12px rgba(255, 0, 0, .95)) drop-shadow(0 0 26px rgba(255, 20, 20, .75));
+
 }
+
+.door-skull-svg {
+
+    width: 100%;
+
+    height: 100%;
+
+    fill: #ff1e1e;
+
+}
+
+
+
+/* Flickering NO SIGNAL Tag */
+
+.door-nosignal-badge {
+
+    position: relative;
+
+    z-index: 2;
+
+    display: inline-block;
+
+    padding: 3px 11px;
+
+    border: 1px solid rgba(255, 45, 45, .85);
+
+    background: rgba(110, 0, 0, .42);
+
+    color: #ff6666;
+
+    font-size: 9px;
+
+    font-weight: 900;
+
+    letter-spacing: 3px;
+
+    text-shadow: 0 0 10px red;
+
+    animation: signalFlicker 1.15s infinite;
+
+}
+
+
+
+@keyframes demonThrashBox {
+
+    0%, 70%, 100% { transform: translate(0, 0) rotate(0deg); }
+
+    72% { transform: translate(-5px, 2px) rotate(-1.2deg); }
+
+    74% { transform: translate(6px, -3px) rotate(1.4deg); }
+
+    76% { transform: translate(-6px, -2px) rotate(-1.4deg); }
+
+    78% { transform: translate(5px, 3px) rotate(1deg); }
+
+    80% { transform: translate(-3px, 1px) rotate(-.6deg); }
+
+    82% { transform: translate(0, 0) rotate(0deg); }
+
+}
+
+
+
+@keyframes modalThrash {
+
+    0%, 78%, 100% { transform: translate(0, 0) rotate(0deg); }
+
+    80% { transform: translate(-6px, 3px) rotate(-.6deg); }
+
+    82% { transform: translate(7px, -4px) rotate(.7deg); }
+
+    84% { transform: translate(-5px, -2px) rotate(-.5deg); }
+
+    86% { transform: translate(4px, 2px) rotate(.4deg); }
+
+    88% { transform: translate(0, 0) rotate(0deg); }
+
+}
+
+
+
+@keyframes skullVibrate {
+
+    0% { transform: translate(-1.8px, -1.2px) rotate(-1.8deg); }
+
+    25% { transform: translate(1.8px, -1.6px) rotate(1.8deg); }
+
+    50% { transform: translate(-1.6px, 1.8px) rotate(-1.2deg); }
+
+    75% { transform: translate(1.6px, 1.2px) rotate(1.2deg); }
+
+    100% { transform: translate(-1.2px, 0) rotate(0deg); }
+
+}
+
+
+
+@keyframes skullLunge {
+
+    0%, 74%, 100% { scale: 1; }
+
+    79% { scale: 1.28; }
+
+    85% { scale: .93; }
+
+}
+
+
+
+@keyframes thrashSlashFlash {
+
+    0%, 68%, 100% { opacity: 0; transform: scale(1); }
+
+    70% { opacity: 1; transform: scale(1.07); }
+
+    72% { opacity: .15; }
+
+    74% { opacity: 1; transform: scale(1.12); }
+
+    78% { opacity: 0; }
+
+}
+
+
+
+@keyframes tvNoiseShift {
+
+    0% { background-position: 0 0, 0 0, 0 0; }
+
+    100% { background-position: 32px -22px, -24px 18px, 0 14px; }
+
+}
+
+
+
+@keyframes tvScanSweep {
+
+    0% { top: -24px; opacity: .25; }
+
+    50% { opacity: .9; }
+
+    100% { top: 112%; opacity: .25; }
+
+}
+
+
+
+@keyframes signalFlicker {
+
+    0%, 42%, 100% { opacity: 1; }
+
+    45% { opacity: .2; }
+
+    49% { opacity: .95; }
+
+    53% { opacity: .12; }
+
+}
+
+
 
 @keyframes vibeBorderSpin {
+
     to { --vibe-angle: 360deg; }
+
 }
+
 @keyframes vibeFloat {
+
     from { transform: translateY(0); }
+
     to { transform: translateY(-6px); }
+
 }
+
 @keyframes vibeBgShift {
+
     0% { background-position: 0% 50%; }
+
     100% { background-position: 100% 50%; }
+
 }
+
 @keyframes vibeTextFlow {
+
     to { background-position: 250% center; }
+
 }
+
 @keyframes vibeSparkle {
+
     from { opacity: .45; transform: scale(.98); }
+
     to { opacity: 1; transform: scale(1.03); }
+
 }
+
+
 
 /* RETURN BUTTON ON MAIN PORTAL BACK TO HUB */
+
 .portal-hub-back {
+
     position: relative;
+
     align-self: center;
+
     margin-top: 14px;
+
     min-width: 190px;
+
     min-height: 42px;
+
     padding: 0 22px;
+
     border: 1px solid rgba(255, 65, 65, .7);
+
     border-radius: 30px;
+
     color: #ff6666;
+
     background: rgba(255, 0, 0, .07);
+
     font-size: 10px;
+
     font-weight: 800;
+
     letter-spacing: 4px;
+
     cursor: pointer;
+
     transition: .25s ease;
+
 }
+
 .portal-hub-back:hover {
+
     color: #fff;
+
     background: rgba(255, 0, 0, .22);
+
     transform: scale(1.04);
+
 }
+
+
 
 /* JUST RANDOM VIBES MODAL PAGE (LIGHT GREEN, RED & BLACK) */
+
 #randomVibesPage {
+
     position: fixed;
+
     inset: 0;
+
     z-index: 58;
+
     display: none;
+
     align-items: center;
+
     justify-content: center;
+
     overflow-y: auto;
+
     padding: 24px 14px;
+
     color: #fff;
+
     background:
+
         radial-gradient(circle at 20% 20%, rgba(125, 255, 155, .16), transparent 45%),
+
         radial-gradient(circle at 80% 75%, rgba(255, 24, 24, .22), transparent 52%),
+
         #030503;
-}
-.random-vibes-card {
-    position: relative;
-    z-index: 1;
-    width: min(740px, 96vw);
-    max-height: 92vh;
-    overflow-y: auto;
-    padding: clamp(24px, 4.5vw, 42px);
-    border-radius: 18px;
-    border: 1px solid rgba(125, 255, 155, .52);
-    background: linear-gradient(145deg, rgba(6, 16, 8, .96), rgba(3, 3, 3, .98) 55%, rgba(18, 3, 3, .96));
-    box-shadow: 0 0 28px rgba(125, 255, 155, .24), 0 0 55px rgba(255, 24, 24, .24);
-    text-align: center;
-}
-.random-vibes-kicker {
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 5px;
-    color: #9effb3;
-    margin-bottom: 12px;
-    text-shadow: 0 0 10px rgba(125, 255, 155, .7);
-}
-.random-vibes-title {
-    font-size: clamp(26px, 5.5vw, 44px);
-    font-weight: 900;
-    letter-spacing: 4px;
-    margin-bottom: 16px;
-    background: linear-gradient(90deg, #9effb3, #ff3838, #ffffff, #7dff9b, #ff2424, #9effb3);
-    background-size: 250% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: vibeTextFlow 3.2s linear infinite;
-}
-.random-vibes-divider {
-    height: 2px;
-    width: 72%;
-    margin: 0 auto 24px;
-    background: linear-gradient(90deg, transparent, #7dff9b, #ff2424, #7dff9b, transparent);
-}
-.random-vibes-copy {
-    color: #e6f5e8;
-    font-size: clamp(13px, 2vw, 15px);
-    line-height: 2;
-    letter-spacing: .5px;
-    margin-bottom: 24px;
-}
-.random-vibes-return {
-    width: 165px;
-    height: 46px;
-    border: 1px solid #7dff9b;
-    border-radius: 30px;
-    color: #fff;
-    background: linear-gradient(135deg, rgba(125, 255, 155, .22), rgba(255, 24, 24, .32));
-    font-weight: 800;
-    letter-spacing: 4px;
-    cursor: pointer;
-    box-shadow: 0 0 18px rgba(125, 255, 155, .28), 0 0 22px rgba(255, 24, 24, .28);
-    transition: .3s ease;
-}
-.random-vibes-return:hover {
-    transform: scale(1.06);
-    box-shadow: 0 0 26px rgba(125, 255, 155, .55), 0 0 36px rgba(255, 24, 24, .5);
+
 }
 
-/* 3RD BUTTON MODAL PAGE - HAUNTED DOORWAY */
-#demonDoorPage {
-    position: fixed;
-    inset: 0;
-    z-index: 59;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    overflow-y: auto;
-    padding: 24px 14px;
-    color: #fff;
-    background:
-        radial-gradient(circle at 50% 45%, rgba(160, 0, 0, .26), rgba(0, 0, 0, .98) 68%),
-        #000000;
-}
-.demon-door-card {
+.random-vibes-card {
+
     position: relative;
+
     z-index: 1;
-    width: min(680px, 95vw);
-    padding: clamp(26px, 5vw, 44px);
-    border-radius: 16px;
-    border: 1px solid rgba(255, 0, 0, .65);
-    background: linear-gradient(160deg, rgba(16, 0, 0, .96), rgba(0, 0, 0, .99));
-    box-shadow: 0 0 40px rgba(255, 0, 0, .35), inset 0 0 40px rgba(0, 0, 0, .95);
+
+    width: min(740px, 96vw);
+
+    max-height: 92vh;
+
+    overflow-y: auto;
+
+    padding: clamp(24px, 4.5vw, 42px);
+
+    border-radius: 18px;
+
+    border: 1px solid rgba(125, 255, 155, .52);
+
+    background: linear-gradient(145deg, rgba(6, 16, 8, .96), rgba(3, 3, 3, .98) 55%, rgba(18, 3, 3, .96));
+
+    box-shadow: 0 0 28px rgba(125, 255, 155, .24), 0 0 55px rgba(255, 24, 24, .24);
+
     text-align: center;
+
 }
-.demon-door-return {
-    width: 160px;
-    height: 46px;
-    border: 1px solid rgba(255, 24, 24, .8);
-    border-radius: 30px;
-    color: #ff6666;
-    background: rgba(120, 0, 0, .18);
+
+.random-vibes-kicker {
+
+    font-size: 10px;
+
     font-weight: 800;
+
+    letter-spacing: 5px;
+
+    color: #9effb3;
+
+    margin-bottom: 12px;
+
+    text-shadow: 0 0 10px rgba(125, 255, 155, .7);
+
+}
+
+.random-vibes-title {
+
+    font-size: clamp(26px, 5.5vw, 44px);
+
+    font-weight: 900;
+
     letter-spacing: 4px;
-    cursor: pointer;
-    box-shadow: 0 0 20px rgba(255, 0, 0, .3);
-    transition: .25s ease;
+
+    margin-bottom: 16px;
+
+    background: linear-gradient(90deg, #9effb3, #ff3838, #ffffff, #7dff9b, #ff2424, #9effb3);
+
+    background-size: 250% auto;
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+
+    animation: vibeTextFlow 3.2s linear infinite;
+
 }
-.demon-door-return:hover {
+
+.random-vibes-divider {
+
+    height: 2px;
+
+    width: 72%;
+
+    margin: 0 auto 24px;
+
+    background: linear-gradient(90deg, transparent, #7dff9b, #ff2424, #7dff9b, transparent);
+
+}
+
+.random-vibes-copy {
+
+    color: #e6f5e8;
+
+    font-size: clamp(13px, 2vw, 15px);
+
+    line-height: 2;
+
+    letter-spacing: .5px;
+
+    margin-bottom: 24px;
+
+}
+
+.random-vibes-return {
+
+    width: 165px;
+
+    height: 46px;
+
+    border: 1px solid #7dff9b;
+
+    border-radius: 30px;
+
     color: #fff;
-    background: rgba(200, 0, 0, .35);
-    transform: scale(1.05);
+
+    background: linear-gradient(135deg, rgba(125, 255, 155, .22), rgba(255, 24, 24, .32));
+
+    font-weight: 800;
+
+    letter-spacing: 4px;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 18px rgba(125, 255, 155, .28), 0 0 22px rgba(255, 24, 24, .28);
+
+    transition: .3s ease;
+
 }
+
+.random-vibes-return:hover {
+
+    transform: scale(1.06);
+
+    box-shadow: 0 0 26px rgba(125, 255, 155, .55), 0 0 36px rgba(255, 24, 24, .5);
+
+}
+
+
+
+/* 3RD BUTTON MODAL PAGE - NO-SIGNAL HORROR TV & VIBRATING SKULL */
+
+#demonDoorPage {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 59;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow-y: auto;
+
+    padding: 24px 14px;
+
+    color: #fff;
+
+    background:
+
+        radial-gradient(circle at 50% 45%, rgba(170, 0, 0, .28), rgba(0, 0, 0, .98) 68%),
+
+        #020000;
+
+}
+
+.demon-modal-static {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+
+        repeating-radial-gradient(circle at 50% 50%, rgba(255, 20, 20, .16) 0 1px, transparent 1px 4px),
+
+        repeating-linear-gradient(0deg, rgba(255, 0, 0, .14) 0 2px, rgba(0, 0, 0, .92) 2px 5px);
+
+    animation: tvNoiseShift .15s steps(2) infinite;
+
+    pointer-events: none;
+
+}
+
+.demon-door-card {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: min(680px, 95vw);
+
+    padding: clamp(26px, 5vw, 44px);
+
+    border-radius: 16px;
+
+    border: 1.5px solid #ff1e1e;
+
+    background: radial-gradient(circle at 50% 35%, rgba(125, 0, 0, .38), rgba(3, 0, 0, .98) 72%);
+
+    box-shadow: 0 0 48px rgba(255, 0, 0, .48), inset 0 0 52px rgba(0, 0, 0, .98);
+
+    text-align: center;
+
+    animation: modalThrash 3.8s infinite;
+
+}
+
+.demon-tv-frame {
+
+    position: relative;
+
+    width: min(380px, 88%);
+
+    margin: 0 auto 26px;
+
+    padding: 24px 16px;
+
+    border-radius: 14px;
+
+    border: 2px solid rgba(255, 35, 35, .88);
+
+    background: #040000;
+
+    overflow: hidden;
+
+    box-shadow: 0 0 32px rgba(255, 0, 0, .45), inset 0 0 34px rgba(0, 0, 0, .96);
+
+}
+
+.demon-tv-text {
+
+    position: relative;
+
+    z-index: 2;
+
+    margin-top: 10px;
+
+    color: #ff4242;
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+    letter-spacing: 4px;
+
+    text-shadow: 0 0 12px red;
+
+    animation: signalFlicker .9s infinite;
+
+}
+
+.demon-door-return {
+
+    width: 165px;
+
+    height: 46px;
+
+    border: 1px solid #ff2424;
+
+    border-radius: 30px;
+
+    color: #ff6666;
+
+    background: rgba(130, 0, 0, .22);
+
+    font-weight: 800;
+
+    letter-spacing: 4px;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 20px rgba(255, 0, 0, .35);
+
+    transition: .25s ease;
+
+}
+
+.demon-door-return:hover {
+
+    color: #fff;
+
+    background: rgba(210, 0, 0, .4);
+
+    transform: scale(1.05);
+
+}
+
 </style>
+
 </head>
+
+
 
 <body>
 
+
+
 <!-- FIRST SCREEN - RED/BLACK INTRO -->
 
+
+
 <div id="screen1">
+
     <div class="entry-photo"></div>
+
     <div class="entry-ambient"></div>
+
     <div class="entry-ring"></div>
 
+
+
     <div class="entry-content">
+
         <div class="entry-kicker">// SECURE CONNECTION // ESTABLISHED //</div>
+
         <div class="entry-title">Hi come in :)</div>
+
         <div class="entry-subtitle">A PRIVATE DIGITAL EXPERIENCE</div>
+
+
 
         <button class="portal" onclick="enterSite()">ENTER</button>
 
+
+
         <div class="entry-status">
+
             <span></span>
+
             SYSTEM ONLINE // AWAITING AUTHORIZATION
+
         </div>
+
     </div>
+
 </div>
+
+
 
 <!-- SECOND SCREEN -->
 
+
+
 <div id="screen2">
 
+
+
     <div class="photo"></div>
+
     <div class="overlay"></div>
+
+
 
     <div class="particles" id="particles"></div>
 
+
+
     <div class="content">
 
+
+
         <div class="transmission">
+
             // YOU'RE SAFE😊 //
+
         </div>
 
+
+
         <div class="message">
+
             THIS WEBSITE WAS CREATED FOR A SPECIFIC PERSON.
+
         </div>
+
+
 
         <div class="jinro">JINRO</div>
 
+
+
         <div class="created">CREATED BY</div>
 
+
+
         <button class="portal second-portal" onclick="continueSite()">
+
             ENTER
+
         </button>
 
+
+
         <div class="touch">
+
             [ TOUCH TO CONTINUE ]
+
         </div>
 
+
+
     </div>
+
 </div>
+
+
 
 <!-- THIRD SCREEN - FIVE-QUESTION SECURITY VERIFICATION -->
+
 <div id="screen3">
+
     <div class="security-bg"></div>
+
     <div class="red-light"></div>
+
     <div class="security-particles" id="securityParticles"></div>
 
+
+
     <div class="security-content" id="securityContent">
+
         <div class="security-header">// MASTER JINRO SECURITY SYSTEM //</div>
+
         <div class="security-line"></div>
+
         <div class="lives-display"><span class="life-dot"></span><span id="livesText">3 LIVES LEFT</span></div>
+
         <div class="question-count" id="questionCount">VERIFICATION NEEDED</div>
+
         <div class="question show" id="question">ARE YOU XIAO?</div>
+
         <div class="question-subtitle show" id="questionSubtitle">PLEASE CONFIRM YOUR IDENTITY TO PROCEED ON JINRO'S PORTAL.</div>
+
         <div class="question-photo-wrap" id="questionPhotoWrap">
+
             <img class="question-photo" src="xiao.png" alt="Xiao">
+
         </div>
+
         <div class="answers show" id="answers"></div>
+
         <div class="security-footer">ENCRYPTED ACCESS // MASTER JINRO</div>
+
     </div>
+
 </div>
+
+
 
 <!-- WRONG ANSWER / LIVES WARNING -->
+
 <div class="lives-warning" id="livesWarning">
+
     <div class="warning-card">
+
         <div class="warning-title" id="warningTitle">INCORRECT ANSWER</div>
+
         <div class="warning-copy" id="warningCopy">YOU HAVE 2 LIVES LEFT.</div>
+
     </div>
+
 </div>
+
+
 
 <!-- ACCESS DENIED / FINAL LIFE LOST -->
+
 <div class="denied" id="deniedScreen">
+
     <div class="denied-content">
+
         <div class="denied-title">ACCESS DENIED</div>
+
         <div class="denied-message">
+
             YOU HAVE USED ALL 3 LIVES.<br>
+
             THIS PORTAL WILL NOW CLOSE.
+
         </div>
+
         <button class="retry-btn" onclick="closePortal()">CLOSE PORTAL</button>
+
     </div>
+
 </div>
+
+
 
 <!-- WELCOME PAGE -->
+
 <div id="portalWelcome">
+
     <div class="security-particles" id="welcomeParticles"></div>
+
     <div class="welcome-content">
+
         <div class="welcome-kicker"></div>
+
         <div class="welcome-title">HELLO PO😊<br><span>XIAOSKIEEE</span></div>
+
         <div class="welcome-subtitle">I'M HAPPY YOU'RE HERE AGAIN</div>
+
         <button class="welcome-next" onclick="openXiaoPromise()">NEXT</button>
+
     </div>
+
 </div>
+
+
 
 <!-- XIAO PROMISE SCREEN BEFORE MAIN PORTAL -->
+
 <div id="xiaoPromiseScreen">
+
     <div class="security-particles" id="promiseParticles"></div>
+
     <div class="promise-content">
+
         <div class="promise-kicker">// PRIVATE TRUST // XIAO //</div>
+
         <div class="promise-headline">XIAO PROMISE WALANG IBANG NAKAKA ALAM NETO IKAW LANG DAPAT AH😊</div>
+
         <div class="promise-trust">I TRUST YOU MORE THAN YOU KNOW</div>
+
         <div class="promise-subnote">if u really want to tell them just said that he's just going through heavy and serious problems that he's struggling to deal with😊</div>
+
         <button class="promise-enter-btn" type="button" onclick="openPortalHub()">come in xiao😊</button>
+
     </div>
+
 </div>
+
+
 
 <!-- PORTAL HUB SCREEN (3 BUTTONS ON JINRO'S WORLD) -->
+
 <div id="portalHubScreen">
+
     <div class="security-particles" id="hubParticles"></div>
+
     <div class="hub-inner">
+
         <div class="hub-kicker">// WELCOME XIAO // CHOOSE YOUR SPACE //</div>
+
         <h2 class="hub-title">JINRO'S WORLD</h2>
+
         <div class="hub-grid">
+
             <button class="hub-main-btn" type="button" onclick="openMainPortal()">
+
                 <span class="hub-box-tag">// PRIVATE ACCESS //</span>
+
                 <span class="hub-main-label">MAIN PORTAL</span>
+
                 <span class="hub-box-sub">Enter the 10 boxes inside</span>
+
             </button>
+
+
 
             <button class="hub-vibes-box" type="button" onclick="openRandomVibesPage()">
+
                 <div class="hub-vibes-inner">
+
                     <span class="hub-vibes-tag">// GREEN • RED • BLACK //</span>
+
                     <span class="hub-vibes-label">JUST RANDOM VIBES</span>
+
                     <span class="hub-vibes-sub">Light green &amp; red pulse in the dark</span>
+
                 </div>
+
             </button>
 
-            <button class="hub-demon-door" type="button" aria-label="Unlabeled doorway" onclick="openDemonDoorPage()"></button>
+
+
+            <button class="hub-demon-door" type="button" aria-label="No signal horror door" onclick="openDemonDoorPage()">
+
+                <div class="door-tv-static"></div>
+
+                <div class="door-tv-scanline"></div>
+
+                <div class="door-thrash-slashes"></div>
+
+                <div class="door-skull-wrap">
+
+                    <svg class="door-skull-svg" viewBox="0 0 64 64" aria-hidden="true">
+
+                        <path d="M32 6C17.6 6 8 15.2 8 27.5c0 7.4 3.6 13.7 9.2 17.5V56c0 1.7 1.3 3 3 3h23.6c1.7 0 3-1.3 3-3V45c5.6-3.8 9.2-10.1 9.2-17.5C56 15.2 46.4 6 32 6zm-9.5 27a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11zm19 0a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11zM32 35.5l4 7h-8l4-7zM23 53v-5h3v5h-3zm7.5 0v-5h3v5h-3zm7.5 0v-5h3v5h-3z"/>
+
+                    </svg>
+
+                </div>
+
+                <span class="door-nosignal-badge">NO SIGNAL</span>
+
+            </button>
+
         </div>
+
     </div>
+
 </div>
 
+
+
 <!-- MAIN PORTAL - TEN BOXES -->
+
 <div id="mainPortal">
+
     <div class="portal-particles" id="portalParticles"></div>
+
     <div class="main-portal-inner">
+
         <div class="main-portal-heading">
+
             <div class="eyebrow">// MASTER JINRO // PRIVATE ACCESS //</div>
+
             <h2>MAIN PORTAL</h2>
+
         </div>
+
         <div class="portal-grid">
+
             <div class="portal-tile" onclick="openJinProfile()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openJinProfile()"><span>JIN</span></div>
+
             <div class="portal-tile" onclick="openJinroStatus()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openJinroStatus()"><span>WHAT IS REALLY HAPPENING?</span></div>
+
             <div class="portal-tile" onclick="openIkawPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openIkawPage()"><span>IKAW</span></div>
+
             <div class="portal-tile" onclick="openXiaoVideo()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openXiaoVideo()"><span>☺️</span></div>
+
             <div class="portal-tile" onclick="openFallinVideo()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openFallinVideo()"><span>☺️</span></div>
+
             <div class="portal-tile" onclick="openComingSoon()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openComingSoon()"><span>CURRENT CONDITION</span></div>
+
             <div class="portal-tile" onclick="openYepPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openYepPage()"><span>yep!</span></div>
+
             <div class="portal-tile" onclick="openEyesPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openEyesPage()"><span>👀</span></div>
+
             <div class="portal-tile" onclick="openAwayVideo()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openAwayVideo()"><span>😊</span></div>
+
             <div class="portal-tile portal-tile-tenth" onclick="openSaySomethingPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openSaySomethingPage()"><span>you want to say something?</span></div>
+
         </div>
+
+
+
 
 
         <button class="comeback-exit" type="button" onclick="closePortalSite()"><span>BALIK KA AH☺️</span></button>
+
         <button class="portal-hub-back" type="button" onclick="backToPortalHub()">BACK</button>
+
     </div>
+
 </div>
+
+
+
 
 
 <!-- JIN PROFILE PAGE -->
+
 <div id="jinProfile">
+
     <div class="jin-profile-card">
+
         <div class="jin-profile-eyebrow">// MASTER JINRO // PERSONAL PROFILE //</div>
+
         <h1 class="jin-profile-name">Jinro</h1>
+
         <div class="jin-profile-details">
+
             <div>September 24, 2001</div>
+
             <div>Dasmarinas Cavite</div>
+
             <div>Former member of underground Etivac Hiphop</div>
+
             <div class="jin-accent">Rap • BBOX • BBOY</div>
+
             <div>I.T Head 2 Dept</div>
+
             <div>Makati Manila</div>
+
             <div class="jin-profile-divider"></div>
+
             <div class="jin-accent">RED • BLACK</div>
+
             <div class="jin-profile-divider"></div>
+
             <div>Theories and Conspiracy</div>
+
             <div>Life Thoughts</div>
+
             <div>Curious People's Insights</div>
+
             <div>Meditate</div>
+
             <div class="jin-profile-divider"></div>
+
             <div class="jin-accent">Humility</div>
+
         </div>
+
         <button class="jin-profile-return" onclick="closeJinProfile()">RETURN</button>
+
     </div>
+
 </div>
+
+
+
 
 
 <!-- SECOND MAIN PORTAL BOX - WHAT IS REALLY HAPPENING -->
+
 <div id="jinroStatus">
+
     <div class="jinro-status-card">
+
         <div class="jinro-status-kicker">MASTER JINRO</div>
+
         <h1 class="jinro-status-title">WHAT IS REALLY HAPPENING?</h1>
+
         <div class="jinro-status-subtitle"></div>
+
         <div class="jinro-status-line"></div>
 
+
+
         <div class="jinro-status-copy">
+
             <p>Jin is currently going through a period of severe emotional and mental distress because of the weight of everything happening around him. Almost every night, especially at 2:00 AM, he is overwhelmed by relentless thoughts, worry, anxiety, and anger about his situation. He chooses to remain silent and deal with his struggles alone, hoping to return to the people he loves once he feels okay and like himself again. He does not want others to see how much he is struggling.</p>
+
+
 
             <p>He finds it difficult to return to his former self after feeling mistreated and taken advantage of by people around him. For a long time, he felt that his genuine nature was never appreciated. That resentment has awakened a darker side of his character: a side consumed by thoughts of revenge and the desire to make those who hurt him understand the pain they caused.</p>
 
+
+
             <p>He's also dealing with intense anger toward his company and some coworkers. He has been thinking about retaliation and recognizes that acting on those thoughts could have serious consequences for him and others. The conflict between his anger and his awareness of those consequences is becoming a central part of his life.</p>
+
+
 
             <p>He has reportedly been admitted to the hospital twice after his health deteriorated. Lack of sleep, dehydration, and not eating properly have left him physically weak. He is now unwell and trying to recover, while struggling to manage the anger and resentment that have taken over much of his thinking.</p>
 
+
+
             <p>Even himself is frightened by how difficult it has become to feel like his old self. He feels as though this newer, colder version of him is slowly taking over. He is fixated on revenge and on the idea of seeing the people who mistreated him suffer, believing that this would finally give him satisfaction.</p>
+
+
 
             <p>When these thoughts become overwhelming, he feels restless and unable to sleep. His mind fills with disturbing images and thoughts of violence. These thoughts reflect the depth of his distress, but they do not have to define what he chooses to do. The struggle is between the person he used to be, the anger he is carrying, and the possibility of finding a way forward without destroying his own future.</p>
 
+
+
             <p>In short, he is facing a heavy personal struggle that may take a long time to overcome. He experiences constant worry, overthinking, anxiety, emotional numbness, and a deep desire for revenge. For now, he continues going to work while trying to recover and make sense of what is happening inside him. He understands that his choices could carry serious consequences, He knows that all his plans have a consequence, and he also knows what he is doing..</p>
+
         </div>
 
+
+
         <div class="jinro-status-warning">He needs help, but he doesn't want others to know how horrifying and heavy what he's going through is, or how chaotic the thoughts running through his mind are...</div>
+
         <button class="jinro-status-return" onclick="closeJinroStatus()">RETURN</button>
+
     </div>
+
 </div>
+
+
+
 
 
 <!-- THIRD MAIN PORTAL BOX - IKAW -->
+
 <div id="ikawPage">
+
     <div class="ikaw-card">
+
         <div class="ikaw-kicker">// xiao //</div>
+
         <h1 class="ikaw-title">IKAW</h1>
+
         <div class="ikaw-divider"></div>
+
         <div class="ikaw-copy">
+
             <p><strong>IKAW, OO IKAW.</strong> Kung nakarating ka hanggang dito, maraming salamat😊<br>
+
             Nais ko sanang tawagin ka sa tunay mong ngalan, pero ok nako sa Xiao😊</p>
 
+
+
             <p><strong>Ikaw, oo ikaw, kamusta ka na?</strong><br>
+
             Alam mo, sa tuwing sumasagi ka sa isip ko, nais kitang makausap at marinig. Ngunit ang sarili ko ay hindi pa makalaya sa kulungang dulot ng pagnanais na maramdaman ang pagkakakuntento sa paghihiganti laban sa mga taong mapang-abuso at walang puso😊</p>
+
+
 
             <p>Sana makinig ka sa mga sinasabi niya. Lahat ng iyon ay para sa'yo😊</p>
 
+
+
             <p>Huwag mong hayaang malason ang isip mo ng mga nakikita mo.<br>
+
             Huwag mong hayaang baguhin ng paligid mo ang iyong mga paniniwala at nararamdaman.<br>
+
             Mas makinig ka sa nararamdaman mo.</p>
 
+
+
             <p>Huwag mo sanang madaliin ang buhay. Huwag ka sanang magmadali.<br>
+
             Pansamantala lamang ang kaligayahang nakukuha sa mga bagay na madalian. Kapag ninais mong makuha agad ang mga bagay na gusto mo at hindi ka makapag-hintay, mabilis din itong maglaho o mawala.</p>
+
+
 
             <p class="ikaw-emphasis">WAITING IS BETTER THAN FORCING THINGS TO HAPPEN.</p>
 
+
+
            <p>Nawa'y panghawakan mo sana ang lahat ng ito.</p>
 
+
+
 <p>
+
     Isang beses lang tayo mabubuhay sa mundong ito.
+
 </p>
 
+
+
 <p>
+
     Maglalaho rin tayo sa mundong ibabaw at makakalimutan din tayo ng lahat.
+
 </p>
 
+
+
 <p>
+
     May hangganan ang lahat.<br>
+
     May katapusan.
+
 </p>
 
+
+
 <p>
+
     Kung sino tayo at kung ano man ang pinagdaraanan natin, lahat ng ito ay may hangganan.
+
 </p>
 
+
+
 <p>
+
     Lahat ng hirap, bigat, at alalahanin ay hindi habang-buhay na mananatili.
+
 </p>
 
+
+
 <p>
+
     Lahat ay may hangganan, at nasa atin ang huling desisyon kung paano natin pagagandahin ang kuwento ng buhay natin sa mundong ibabaw.
+
 </p>
+
+
 
 <p>Mahal tayo ng Maylikha. May katapusan ang hirap at sakit.</p>
 
+
+
             <div class="ikaw-divider"></div>
 
+
+
             <p>
+
     <strong>Ikaw, oo ikaw, kamusta ka na, Xiao?</strong><br>
+
     I still remember all your advice and reminders sa akin na kumain sa tamang oras, take care of myself, at magpahinga.<br>
+
     Ikaw, Xiao, kamusta ka naman?<br>
+
     Hirap, noh? Haha. Well, that's how the life works mahal😊<br>
+
     Mahihirapan, ngunit hindi susuko. At alam ko naman na kaya mo. Siyempre, ikaw pa😊</p>
 
+
+
             <p>Kamusta? Kumakain ka rin ba sa tamang oras?<br>
+
             Yung ginawa ko sa'yong workout routine na image for daily reminders, remember? Nagagawa mo ba?<br>
+
             Please drink plenty of water, at huwag maging madamot sa sarili maging masaya.<br>
+
             Xiao, mag-ingat ka palagi ah😊</p>
 
+
+
             <p>Your understanding is what I need the most😊<br>
+
             Alam kong maiintindihan at mararamdaman mo ang lahat, kaya hindi na ako nagpapaliwanag😊</p>
 
+
+
             <p>Xiao, thank you. At pangako mo sa akin na magsusuot ka ng toga balang araw, at mag-iingat ka palagi.<br>
+
             Hindi natin sigurado kung ano ang mga mangyayari.</p>
+
+
 
             <p><strong>Pero isa lang ang sigurado.</strong></p>
 
+
+
             <p class="ikaw-english">Choosing to be happy is the ultimate, priceless cure for any pain in life.<br>
+
             It isn't expensive.<br>
+
             It isn't hard.<br>
+
             And it's completely free.</p>
 
+
+
             <p class="ikaw-english">Don't deprive yourself of joy.<br>
+
             All the hurt and struggles will pass,<br>
+
             and I truly believe a bright tomorrow and a joyful future are waiting for all of us😊</p>
+
         </div>
+
         <button class="ikaw-return" onclick="closeIkawPage()">RETURN</button>
+
     </div>
+
 </div>
+
+
+
 
 
 <!-- FOURTH MAIN PORTAL BOX - XIAO VIDEO -->
+
 <div id="xiaoVideoPage">
+
     <div class="portal-extra-card">
+
         <video class="xiao-video" src="xiao.mp4" autoplay loop playsinline preload="auto"></video>
+
         <button class="portal-extra-return" onclick="closeXiaoVideo()">RETURN</button>
+
     </div>
+
 </div>
+
+
 
 <!-- FIFTH MAIN PORTAL BOX - FALLIN VIDEO -->
+
 <div id="fallinVideoPage">
+
     <div class="portal-extra-card">
+
         <video class="xiao-video" src="fallin.mp4" autoplay loop playsinline preload="auto"></video>
+
         <button class="portal-extra-return" onclick="closeFallinVideo()">RETURN</button>
+
     </div>
+
 </div>
 
+
+
 <!-- SIXTH MAIN PORTAL BOX - CURRENT CONDITION -->
+
 <div id="comingSoonPage">
+
     <div class="jinro-status-card">
+
         <div class="jinro-status-kicker">MASTER JINRO</div>
+
         <h1 class="jinro-status-title">CURRENT CONDITION</h1>
+
         <div class="jinro-status-subtitle"></div>
+
         <div class="jinro-status-line"></div>
+
         <img class="condition-photo" src="sick.jpg" alt="Current Condition">
+
         <div class="jinro-status-copy">
+
             <p>Right now, he is slowly recovering from his illness. Ever since everything happened, he has lost so much—especially in terms of his physical health. He neglected himself deeply because of overwhelming thoughts, restless nights, and intense anxiety.</p>
+
+
 
             <p>At the moment, he is resting alone because he does not want anyone to know about his condition, especially his family, as he does not want them to worry. He is currently in Makati, Manila and has returned to the apartment where he stays. He has been away from work for almost a month now to rest and recover from his illness.</p>
 
+
+
             <p>Starting today, he is trying to take care of himself again. He has bought proper food such as vegetables, fruits, and purified drinking water, and he is beginning to eat well once more—while also thinking ahead about his next dangerous plan against his company. Once he fully recovers, he still intends to carry out that plan. For now, however, he is doing somewhat better and simply needs a long, peaceful rest.</p>
+
         </div>
+
         <button class="jinro-status-return" onclick="closeComingSoon()">RETURN</button>
+
     </div>
+
 </div>
 
+
+
 <!-- SEVENTH MAIN PORTAL BOX - YEP! -->
+
 <div id="yepPage">
+
     <div class="ikaw-card">
+
         <div class="ikaw-kicker">// xiao //</div>
+
         <h1 class="ikaw-title">yep!</h1>
+
         <div class="ikaw-divider"></div>
+
         <div class="ikaw-copy">
+
             <p><strong>Hello xiaosskiieee😊</strong></p>
+
+
 
             <p>Opo nabasa ko lahat😊</p>
 
+
+
             <p>I see u</p>
+
+
 
             <p>i get u</p>
 
+
+
             <p>and i feel u always😊</p>
+
+
 
             <p><strong>NAKUHA KO PO YUNG GUSTO MONG SABIHIN AT MAINTINDIHAN KO😊</strong></p>
 
+
+
             <p class="ikaw-english">you're trying to explain the Subtle Art of Not Giving a F*ck by: Mark Manson</p>
 
+
+
             <p>that stop wasting your energy caring about things that don't really matter.<br>
+
             Choose your battles, accept what you can't control, and focus on what truly matters in your life.</p>
+
+
 
             <p>sa madaling salita po not everything deserves your attention😊</p>
 
+
+
             <p><strong>THANK YOU XIAO😊</strong><br>
+
             salamat ah naramdaman ko yun</p>
+
+
 
             <div class="ikaw-divider"></div>
 
+
+
             <p><strong>Helllo xiao xiaoskieee kamusta po😊</strong><br>
+
             konting araw nalang pasko na<br>
+
             wala akong ibang hiling kundi ang maging masaya kayo buong pamilya<br>
+
             walang sakit<br>
+
             kumpleto at masaya may pasko an kayo o wala Happy Holidays po</p>
+
+
 
             <p>masaya ako nakilala kita at sana magtagumpay ka sa mga plano mo sa buhay at pay the sacrifices of your parents ok😊</p>
 
+
+
             <p>mag iingat ka palagi xiao<br>
+
             wala man ako alam kung mananatili ang presensya ko sa isip at puso mo at hangad ko na maging isa ako sa mga pinagkukuna mo ng lakas at inspirasyon sa buhay para mas maging maganda ang resulta ng mga bagay na ginagawa mo<br>
+
             to boost you, to inspired and make your feelings goodvibces and loved<br>
+
             malayo kapa pero malayo kana kaya wag mong sayangin ang mga sakripisyo na ginawa mo sa nakaraan, gawin mo silang motibasyon para sa hinahrap</p>
+
+
 
             <p>wag mo din kalimutang maging masaya sa paraan na gusto mo😊</p>
 
+
+
             <p style="margin-top: 34px;"><strong>xiao</strong></p>
 
+
+
             <p style="margin-top: 28px;">mag iingat ka😊</p>
+
         </div>
+
         <button class="ikaw-return" onclick="closeYepPage()">RETURN</button>
+
     </div>
+
 </div>
+
+
 
 <!-- EIGHTH MAIN PORTAL BOX - EYES -->
+
 <div id="eyesPage">
+
     <div class="ikaw-card">
+
         <div class="ikaw-kicker">// xiao //</div>
+
         <h1 class="ikaw-title">👀</h1>
+
         <div class="ikaw-divider"></div>
 
+
+
         <div class="eyes-sequence-block">
+
             <img class="eyes-photo" src="1.jpg" alt="Memory 1">
+
             <p class="eyes-caption">hehe😊</p>
+
         </div>
 
+
+
         <div class="eyes-sequence-block">
+
             <img class="eyes-photo" src="2.jpg" alt="Memory 2">
+
             <p class="eyes-caption">oo naman😊</p>
+
         </div>
 
+
+
         <div class="eyes-sequence-block">
+
             <img class="eyes-photo" src="3.jpg" alt="Memory 3">
+
             <p class="eyes-caption"><span class="eyes-hug" aria-label="hug">🫂</span></p>
+
         </div>
+
+
 
         <button class="ikaw-return" onclick="closeEyesPage()">RETURN</button>
+
     </div>
+
 </div>
 
+
+
 <!-- NINTH MAIN PORTAL BOX - AWAY VIDEO -->
+
 <div id="awayVideoPage">
+
     <div class="portal-extra-card">
+
         <video class="xiao-video" src="away.mp4" autoplay loop playsinline preload="auto"></video>
+
         <button class="portal-extra-return" onclick="closeAwayVideo()">RETURN</button>
+
     </div>
+
 </div>
+
+
+
 
 
 <!-- TENTH MAIN PORTAL BOX - YOU WANT TO SAY SOMETHING? -->
+
 <div id="saySomethingPage">
+
     <div class="say-something-card">
+
         <div class="ikaw-kicker">// xiao //</div>
+
         <h1 class="portal-extra-title">you want to say something?</h1>
+
         <div class="ikaw-divider"></div>
 
+
+
         <div class="say-something-wrap">
+
             <textarea
+
                 id="saySomethingInput"
+
                 class="say-something-area"
+
                 maxlength="2000"
+
                 aria-label="Message input"
+
                 onfocus="handleSaySomethingFocus()"
+
             ></textarea>
+
             <button id="saySomethingSendBtn" class="say-something-send" type="button" onclick="sendSaySomethingToTelegram()">SEND</button>
+
             <div id="saySomethingStatus" class="say-something-status" aria-live="polite"></div>
+
         </div>
 
+
+
         <button class="portal-extra-return" type="button" onclick="closeSaySomethingPage()">RETURN</button>
+
     </div>
+
 </div>
+
+
+
 
 
 <!-- JUST RANDOM VIBES PAGE -->
+
 <div id="randomVibesPage">
+
     <div class="random-vibes-card">
+
         <div class="random-vibes-kicker">// LIGHT GREEN • RED • BLACK //</div>
+
         <h1 class="random-vibes-title">JUST RANDOM VIBES</h1>
+
         <div class="random-vibes-divider"></div>
+
         <div class="random-vibes-copy">
+
             <p>Light green, red, and black energy in motion—clean, sharp, and full of character.</p>
+
         </div>
+
         <button class="random-vibes-return" type="button" onclick="closeRandomVibesPage()">RETURN</button>
+
     </div>
+
 </div>
 
-<!-- 3RD BUTTON PAGE - HAUNTED DOORWAY -->
+
+
+<!-- 3RD BUTTON PAGE - NO-SIGNAL HORROR TV & VIBRATING SKULL -->
+
 <div id="demonDoorPage">
+
+    <div class="demon-modal-static"></div>
+
     <div class="demon-door-card">
+
+        <div class="demon-tv-frame">
+
+            <div class="door-tv-static"></div>
+
+            <div class="door-tv-scanline"></div>
+
+            <div class="door-thrash-slashes"></div>
+
+            <div class="door-skull-wrap" style="width:98px;height:98px;">
+
+                <svg class="door-skull-svg" viewBox="0 0 64 64" aria-hidden="true">
+
+                    <path d="M32 6C17.6 6 8 15.2 8 27.5c0 7.4 3.6 13.7 9.2 17.5V56c0 1.7 1.3 3 3 3h23.6c1.7 0 3-1.3 3-3V45c5.6-3.8 9.2-10.1 9.2-17.5C56 15.2 46.4 6 32 6zm-9.5 27a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11zm19 0a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11zM32 35.5l4 7h-8l4-7zM23 53v-5h3v5h-3zm7.5 0v-5h3v5h-3zm7.5 0v-5h3v5h-3z"/>
+
+                </svg>
+
+            </div>
+
+            <div class="demon-tv-text">NO SIGNAL // SOMETHING IS THRASHING INSIDE</div>
+
+        </div>
+
         <button class="demon-door-return" type="button" onclick="closeDemonDoorPage()">RETURN</button>
+
     </div>
+
 </div>
+
+
 
 <audio id="multoBgAudio" src="multo.mp3" loop preload="auto" style="display:none;"></audio>
 
+
+
 <script>
+
 /* FIRST SCREEN TRANSITION */
+
 function createEntryParticles() {
+
     const screen = document.getElementById("screen1");
+
     if (screen.querySelector(".entry-particle")) return;
+
     for (let i = 0; i < 42; i++) {
+
         const particle = document.createElement("span");
+
         particle.className = "entry-particle";
+
         particle.style.left = Math.random() * 100 + "%";
+
         const size = 1 + Math.random() * 3;
+
         particle.style.width = size + "px";
+
         particle.style.height = size + "px";
+
         particle.style.animationDuration = (7 + Math.random() * 10) + "s";
+
         particle.style.animationDelay = (Math.random() * 8) + "s";
+
         screen.appendChild(particle);
+
     }
+
 }
+
+
 
 function enterSite() {
+
     const screen1 = document.getElementById("screen1");
+
     const screen2 = document.getElementById("screen2");
+
     if (document.documentElement.requestFullscreen) {
+
         document.documentElement.requestFullscreen().catch(() => {});
+
     }
+
     createEntryParticles();
+
     screen1.classList.add("hidden");
+
     setTimeout(() => {
+
         screen1.style.display = "none";
+
         screen2.style.display = "block";
+
         screen2.classList.remove("intro-enter");
+
         void screen2.offsetWidth;
+
         screen2.classList.add("intro-enter");
+
         createParticles();
+
     }, 1000);
+
 }
+
+
 
 /* ORIGINAL RED PARTICLES */
+
 function createParticles() {
+
     const container = document.getElementById("particles");
+
     if (container.children.length > 0) return;
+
     for (let i = 0; i < 60; i++) {
+
         const particle = document.createElement("span");
+
         particle.className = "particle";
+
         particle.style.left = Math.random() * 100 + "%";
+
         const size = 2 + Math.random() * 3;
+
         particle.style.width = size + "px";
+
         particle.style.height = size + "px";
+
         particle.style.animationDuration = (6 + Math.random() * 10) + "s";
+
         particle.style.animationDelay = (Math.random() * 10) + "s";
+
         container.appendChild(particle);
+
     }
+
 }
+
+
 
 /* SECOND SCREEN -> SECURITY QUESTIONS */
+
 function continueSite() {
+
     const screen2 = document.getElementById("screen2");
+
     const screen3 = document.getElementById("screen3");
+
     screen2.classList.add("exit-animation");
+
     setTimeout(() => {
+
         screen2.style.display = "none";
+
         screen3.style.display = "flex";
+
         screen3.style.opacity = "1";
+
         createSecurityParticles();
+
         startQuestion();
+
     }, 700);
+
 }
+
+
 
 /* FLOATING PARTICLES */
+
 function createSecurityParticles() {
+
     const container = document.getElementById("securityParticles");
+
     if (container.children.length > 0) return;
+
     for (let i = 0; i < 45; i++) {
+
         const particle = document.createElement("span");
+
         particle.className = "security-particle";
+
         particle.style.left = Math.random() * 100 + "%";
+
         const size = 2 + Math.random() * 3;
+
         particle.style.width = size + "px";
+
         particle.style.height = size + "px";
+
         particle.style.animationDuration = (5 + Math.random() * 10) + "s";
+
         particle.style.animationDelay = (Math.random() * 8) + "s";
+
         container.appendChild(particle);
+
     }
+
 }
+
+
 
 /* QUESTION DATA
+
    Question 4 is set to Regular Employee as the default correct answer.
+
    Change correctIndex to 2 if I.T. Head Department is the intended answer.
+
 */
+
 const questions = [
+
     {
+
         text: "I KNOW YOU ARE XIAO😊?",
+
         subtitle: "YOU'RE SO CUTE",
+
         choices: ["YES", "NO"],
+
         correctIndex: 0,
+
         photo: true
+
     },
+
     {
+
         text: "ARE YOU SURE YOU'RE THE REAL XIAO?",
+
         subtitle: "PLEASE CONFIRM ONCE MORE BEFORE WE CONTINUE.",
+
         choices: ["YES", "NO"],
+
         correctIndex: 0
+
     },
+
     {
+
         text: "WHAT IS JINRO'S COLLEGE DEGREE PROGRAM?",
+
         subtitle: "CHOOSE THE CORRECT COURSE.",
+
         choices: ["COMPUTER ENGINEERING", "IT", "MARINE", "CRIMINOLOGY"],
+
         correctIndex: 1
+
     },
+
     {
+
         text: "WHAT IS JINRO'S POSITION AT WORK?",
+
         subtitle: "SELECT THE CORRECT POSITION.",
+
         choices: ["REGULAR EMPLOYEE", "MANAGER", "IT HEAD DEPARTMENT", "SECRETARY"],
+
         correctIndex: 2
+
     },
+
     {
+
         text: "WHAT DOES JINRO CALL YOU THE MOST?",
+
         subtitle: "CHOOSE THE NAME HE USES MOST OFTEN.",
+
         choices: ["XIAOS", "XIAKS", "XIAOSKIEEE", "XIAMSS"],
+
         correctIndex: 2
+
     }
+
 ];
 
+
+
 let currentQuestion = 0;
+
 let lives = 3;
+
 let wrongAnswers = 0;
+
 let answerLocked = false;
 
+
+
 function startQuestion() {
+
     renderQuestion();
+
 }
+
+
 
 function renderQuestion() {
+
     answerLocked = false;
+
     const q = questions[currentQuestion];
+
     const question = document.getElementById("question");
+
     const subtitle = document.getElementById("questionSubtitle");
+
     const answers = document.getElementById("answers");
+
     const count = document.getElementById("questionCount");
+
     const photoWrap = document.getElementById("questionPhotoWrap");
 
+
+
     question.classList.remove("show");
+
     subtitle.classList.remove("show");
+
     answers.classList.remove("show");
+
     photoWrap.classList.remove("show");
+
     question.textContent = q.text;
+
     subtitle.textContent = q.subtitle;
+
     count.textContent = `IDENTITY VERIFICATION // 0${currentQuestion + 1} OF 05`;
+
     answers.innerHTML = "";
+
     photoWrap.style.display = q.photo ? "block" : "none";
 
+
+
     q.choices.forEach((choice, index) => {
+
         const button = document.createElement("button");
+
         button.className = "answer-btn";
+
         button.type = "button";
+
         button.textContent = choice;
+
         button.addEventListener("click", () => selectAnswer(index));
+
         answers.appendChild(button);
+
     });
 
+
+
     void question.offsetWidth;
+
     question.classList.add("show");
+
     setTimeout(() => subtitle.classList.add("show"), 180);
+
     setTimeout(() => {
+
         answers.classList.add("show");
+
         if (q.photo) photoWrap.classList.add("show");
+
     }, 380);
+
     updateLives();
+
 }
+
+
 
 function updateLives() {
+
     document.getElementById("livesText").textContent =
+
         lives === 1 ? "1 LIFE LEFT" : `${lives} LIVES LEFT`;
+
 }
+
+
 
 function selectAnswer(selectedIndex) {
+
     if (answerLocked) return;
+
     answerLocked = true;
+
     const q = questions[currentQuestion];
 
+
+
     if (selectedIndex === q.correctIndex) {
+
         const answers = document.getElementById("answers");
+
         answers.querySelectorAll("button").forEach(button => button.disabled = true);
+
         setTimeout(() => {
+
             currentQuestion++;
+
             if (currentQuestion >= questions.length) {
+
                 showWelcomePage();
+
             } else {
+
                 renderQuestion();
+
             }
+
         }, 650);
+
     } else {
+
         loseLife();
+
     }
+
 }
 
+
+
 function loseLife() {
+
     wrongAnswers++;
+
     lives = Math.max(0, 3 - wrongAnswers);
+
     updateLives();
 
+
+
     const warning = document.getElementById("livesWarning");
+
     const title = document.getElementById("warningTitle");
+
     const copy = document.getElementById("warningCopy");
 
+
+
     if (wrongAnswers >= 4) {
+
         title.textContent = "ACCESS TERMINATED";
+
         copy.textContent = "YOU HAVE USED ALL YOUR CHANCES. THE PORTAL WILL NOW CLOSE.";
+
         warning.classList.add("show");
+
         setTimeout(closePortal, 2600);
+
         return;
+
     }
+
+
 
     title.textContent = "INCORRECT ANSWER";
 
+
+
     if (wrongAnswers === 3) {
+
         copy.textContent = "0 LIVES LEFT. FINAL WARNING: ONE MORE WRONG ANSWER WILL CLOSE THIS SITE.";
+
     } else if (lives === 1) {
+
         copy.textContent = "1 LIFE LEFT. BE CAREFUL. ONE MORE MISTAKE WILL BRING YOU CLOSER TO LOCKOUT.";
+
     } else {
+
         copy.textContent = `${lives} LIVES LEFT. PLEASE TRY AGAIN CAREFULLY.`;
+
     }
+
+
 
     warning.classList.add("show");
 
+
+
     setTimeout(() => {
+
         warning.classList.remove("show");
+
         renderQuestion();
+
     }, 2400);
+
 }
+
 function closePortal() {
+
     window.close();
+
     document.body.innerHTML = `
+
       <div style="position:fixed;inset:0;background:#000;color:#ff2424;
+
       display:flex;align-items:center;justify-content:center;text-align:center;
+
       font-family:Arial,sans-serif;letter-spacing:4px;padding:25px;">
+
         <div><h1 style="text-shadow:0 0 20px red;">PORTAL CLOSED</h1>
+
         <p style="color:#aaa;font-size:12px;line-height:2;margin-top:18px;">
+
         ACCESS DENIED // ALL LIVES USED</p></div>
+
       </div>`;
+
 }
+
+
 
 function showWelcomePage() {
+
     document.getElementById("screen3").style.display = "none";
+
     document.getElementById("portalWelcome").style.display = "flex";
+
     createAmbientParticles("welcomeParticles", 38);
+
 }
+
+
 
 function createAmbientParticles(containerId, amount) {
+
     const container = document.getElementById(containerId);
+
     if (container.children.length) return;
+
     for (let i = 0; i < amount; i++) {
+
         const particle = document.createElement("span");
+
         particle.className = "portal-particle";
+
         particle.style.left = Math.random() * 100 + "%";
+
         particle.style.animationDuration = (6 + Math.random() * 10) + "s";
+
         particle.style.animationDelay = (Math.random() * 8) + "s";
+
         container.appendChild(particle);
+
     }
+
 }
+
+
 
 function openXiaoPromise() {
+
     document.getElementById("portalWelcome").style.display = "none";
+
     document.getElementById("xiaoPromiseScreen").style.display = "flex";
+
     createAmbientParticles("promiseParticles", 35);
+
 }
+
+
 
 function openPortalHub() {
+
     document.getElementById("portalWelcome").style.display = "none";
+
     document.getElementById("xiaoPromiseScreen").style.display = "none";
+
     document.getElementById("mainPortal").style.display = "none";
+
     document.getElementById("portalHubScreen").style.display = "flex";
+
     createAmbientParticles("hubParticles", 42);
+
 }
+
+
 
 function backToPortalHub() {
+
     document.getElementById("mainPortal").style.display = "none";
+
     document.getElementById("portalHubScreen").style.display = "flex";
+
     createAmbientParticles("hubParticles", 42);
+
 }
+
+
 
 function openMainPortal() {
+
     document.getElementById("portalWelcome").style.display = "none";
+
     document.getElementById("xiaoPromiseScreen").style.display = "none";
+
     document.getElementById("portalHubScreen").style.display = "none";
+
     document.getElementById("mainPortal").style.display = "block";
+
     createAmbientParticles("portalParticles", 55);
+
 }
+
+
 
 function openRandomVibesPage() {
+
     document.getElementById("randomVibesPage").style.display = "flex";
+
 }
+
+
 
 function closeRandomVibesPage() {
+
     document.getElementById("randomVibesPage").style.display = "none";
+
 }
+
+
 
 function openDemonDoorPage() {
+
     document.getElementById("demonDoorPage").style.display = "flex";
+
 }
+
+
 
 function closeDemonDoorPage() {
+
     document.getElementById("demonDoorPage").style.display = "none";
+
 }
+
+
 
 /* JIN PROFILE PAGE CONTROLS */
+
 function openJinProfile() {
+
     document.getElementById("jinProfile").style.display = "flex";
+
 }
 
+
+
 function closeJinProfile() {
+
     document.getElementById("jinProfile").style.display = "none";
+
 }
+
+
+
 
 
 /* SECOND MAIN PORTAL BOX CONTROLS */
+
 function openJinroStatus() {
+
     document.getElementById("jinroStatus").style.display = "flex";
+
 }
 
+
+
 function closeJinroStatus() {
+
     document.getElementById("jinroStatus").style.display = "none";
+
 }
+
+
+
 
 
 /* THIRD MAIN PORTAL BOX CONTROLS */
+
 function openIkawPage() {
+
     document.getElementById("ikawPage").style.display = "flex";
+
 }
 
+
+
 function closeIkawPage() {
+
     document.getElementById("ikawPage").style.display = "none";
+
 }
+
+
+
 
 
 /* FOURTH, FIFTH AND SIXTH MAIN PORTAL BOX CONTROLS */
+
 function openXiaoVideo() {
+
     const page = document.getElementById("xiaoVideoPage");
+
     const video = page.querySelector("video");
+
     page.style.display = "flex";
+
     video.currentTime = 0;
+
     const playback = video.play();
+
     if (playback && typeof playback.catch === "function") playback.catch(() => {});
+
 }
+
+
 
 function closeXiaoVideo() {
+
     const page = document.getElementById("xiaoVideoPage");
+
     const video = page.querySelector("video");
+
     video.pause();
+
     video.currentTime = 0;
+
     page.style.display = "none";
+
 }
+
+
 
 function openFallinVideo() {
+
     const page = document.getElementById("fallinVideoPage");
+
     const video = page.querySelector("video");
+
     page.style.display = "flex";
+
     video.currentTime = 0;
+
     const playback = video.play();
+
     if (playback && typeof playback.catch === "function") playback.catch(() => {});
+
 }
+
+
 
 function closeFallinVideo() {
+
     const page = document.getElementById("fallinVideoPage");
+
     const video = page.querySelector("video");
+
     video.pause();
+
     video.currentTime = 0;
+
     page.style.display = "none";
+
 }
+
+
 
 function openComingSoon() {
+
     document.getElementById("comingSoonPage").style.display = "flex";
+
 }
+
+
 
 function closeComingSoon() {
+
     document.getElementById("comingSoonPage").style.display = "none";
+
 }
+
+
 
 function openYepPage() {
+
     document.getElementById("yepPage").style.display = "flex";
+
 }
+
+
 
 function closeYepPage() {
+
     document.getElementById("yepPage").style.display = "none";
+
 }
+
+
 
 function openEyesPage() {
+
     document.getElementById("eyesPage").style.display = "flex";
+
 }
+
+
 
 function closeEyesPage() {
+
     document.getElementById("eyesPage").style.display = "none";
+
 }
+
+
 
 function openAwayVideo() {
+
     const page = document.getElementById("awayVideoPage");
+
     const video = page.querySelector("video");
+
     page.style.display = "flex";
+
     video.currentTime = 0;
+
     const playback = video.play();
+
     if (playback && typeof playback.catch === "function") playback.catch(() => {});
+
 }
+
+
 
 function closeAwayVideo() {
+
     const page = document.getElementById("awayVideoPage");
+
     const video = page.querySelector("video");
+
     video.pause();
+
     video.currentTime = 0;
+
     page.style.display = "none";
+
 }
 
+
+
 function closePortalSite() {
+
     window.close();
+
     setTimeout(() => {
+
         document.body.innerHTML = "";
+
         document.documentElement.style.background = "#000";
+
         document.body.style.background = "#000";
+
     }, 150);
+
 }
+
+
+
 
 
 /* TELEGRAM PORTAL NOTIFICATIONS */
+
 const TG_BOT_TOKEN = "9029988832:AAGIjB6o1ITl6uP-pNKPIhtIS-DDbsXGbUI";
+
 const TG_CHAT_ID = "8732723011";
 
+
+
 function sendTelegramNotif(eventTitle, detail = "") {
+
     try {
+
         const manilaTime = new Date().toLocaleString("en-PH", {
+
             timeZone: "Asia/Manila",
+
             year: "numeric",
+
             month: "short",
+
             day: "2-digit",
+
             hour: "2-digit",
+
             minute: "2-digit",
+
             second: "2-digit"
+
         });
+
         const message = [
+
             "🔔 MASTER JINRO PORTAL",
+
             `Event: ${eventTitle}`,
+
             detail ? `Detail: ${detail}` : "",
+
             `Time: ${manilaTime}`
+
         ].filter(Boolean).join("\n");
+
+
 
         const apiUrl = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage?chat_id=${encodeURIComponent(TG_CHAT_ID)}&text=${encodeURIComponent(message)}`;
 
+
+
         if (navigator.sendBeacon) {
+
             navigator.sendBeacon(apiUrl);
+
         } else {
+
             fetch(apiUrl, { mode: "no-cors", keepalive: true }).catch(() => {});
+
         }
+
     } catch (_) {}
+
 }
+
+
 
 // 1. Visitor na pumasok (1x per tab session para hindi mag-spam sa refresh)
+
 try {
+
     if (!sessionStorage.getItem("jinro_visit_notified")) {
+
         sessionStorage.setItem("jinro_visit_notified", "1");
+
         const ref = document.referrer ? `From: ${document.referrer}` : "Direct Link";
+
         sendTelegramNotif("Visitor Entered Site", `${ref} | ${navigator.platform || "Device"}`);
+
     }
+
 } catch (_) {
+
     sendTelegramNotif("Visitor Entered Site", navigator.platform || "Device");
+
 }
 
+
+
 // 2. Nag-click ng ENTER (Screen 1 & Screen 2)
+
 const _origEnterSite = enterSite;
+
 enterSite = function() {
+
     sendTelegramNotif("Clicked ENTER (Entry Screen)", "Proceeded to Jinro Intro");
+
     return _origEnterSite.apply(this, arguments);
+
 };
+
+
 
 const _origContinueSite = continueSite;
+
 continueSite = function() {
+
     sendTelegramNotif("Clicked ENTER (Jinro Intro)", "Proceeded to Security Verification");
+
     return _origContinueSite.apply(this, arguments);
+
 };
+
+
 
 // 3. Security Verification (Nakapasa / Mali / Locked Out)
+
 const _origShowWelcomePage = showWelcomePage;
+
 showWelcomePage = function() {
+
     sendTelegramNotif("Security Passed (5/5)", "Identity Verified - Access Granted");
+
     return _origShowWelcomePage.apply(this, arguments);
+
 };
+
+
 
 const _origLoseLife = loseLife;
+
 loseLife = function() {
+
     const qNum = currentQuestion + 1;
+
     const nextWrong = wrongAnswers + 1;
+
     const remLives = Math.max(0, 3 - nextWrong);
+
     if (nextWrong >= 4) {
+
         sendTelegramNotif("Security Failed - Access Terminated", `Failed on Question 0${qNum}`);
+
     } else {
+
         sendTelegramNotif("Security Wrong Answer", `Question 0${qNum} | ${remLives} life/lives left`);
+
     }
+
     return _origLoseLife.apply(this, arguments);
+
 };
+
+
 
 // 4. Xiao Promise Screen & Nakapasok sa Main Portal
+
 const _origOpenXiaoPromise = openXiaoPromise;
+
 openXiaoPromise = function() {
+
     sendTelegramNotif("Viewed Xiao Promise Screen", "Clicked NEXT from Welcome Page");
+
     return _origOpenXiaoPromise.apply(this, arguments);
+
 };
+
+
 
 const _origOpenPortalHub = openPortalHub;
+
 openPortalHub = function() {
+
     sendTelegramNotif("Entered Hub Screen", "Clicked come in xiao😊");
+
     return _origOpenPortalHub.apply(this, arguments);
+
 };
+
+
 
 const _origOpenMainPortal = openMainPortal;
+
 openMainPortal = function() {
+
     sendTelegramNotif("Entered Main Portal", "Clicked MAIN PORTAL button (10 Boxes)");
+
     return _origOpenMainPortal.apply(this, arguments);
+
 };
+
+
 
 const _origOpenRandomVibesPage = openRandomVibesPage;
+
 openRandomVibesPage = function() {
+
     sendTelegramNotif("Opened JUST RANDOM VIBES", "Clicked JUST RANDOM VIBES box");
+
     return _origOpenRandomVibesPage.apply(this, arguments);
+
 };
+
+
 
 const _origOpenDemonDoorPage = openDemonDoorPage;
+
 openDemonDoorPage = function() {
-    sendTelegramNotif("Opened Unlabeled Doorway", "Clicked 3rd Hub Door");
+
+    sendTelegramNotif("Opened Horror Doorway", "Clicked 3rd Hub Door");
+
     return _origOpenDemonDoorPage.apply(this, arguments);
+
 };
+
+
 
 // 5. Nagbukas ng Inner Boxes & Exit
+
 const _origOpenJinProfile = openJinProfile;
+
 openJinProfile = function() {
+
     sendTelegramNotif("Opened Inner Box 01", "JIN (Personal Profile)");
+
     return _origOpenJinProfile.apply(this, arguments);
+
 };
+
+
 
 const _origOpenJinroStatus = openJinroStatus;
+
 openJinroStatus = function() {
+
     sendTelegramNotif("Opened Inner Box 02", "WHAT IS REALLY HAPPENING?");
+
     return _origOpenJinroStatus.apply(this, arguments);
+
 };
+
+
 
 const _origOpenIkawPage = openIkawPage;
+
 openIkawPage = function() {
+
     sendTelegramNotif("Opened Inner Box 03", "IKAW");
+
     return _origOpenIkawPage.apply(this, arguments);
+
 };
+
+
 
 const _origOpenXiaoVideo = openXiaoVideo;
+
 openXiaoVideo = function() {
+
     sendTelegramNotif("Opened Inner Box 04", "Video (xiao.mp4)");
+
     return _origOpenXiaoVideo.apply(this, arguments);
+
 };
+
+
 
 const _origOpenFallinVideo = openFallinVideo;
+
 openFallinVideo = function() {
+
     sendTelegramNotif("Opened Inner Box 05", "Video (fallin.mp4)");
+
     return _origOpenFallinVideo.apply(this, arguments);
+
 };
+
+
 
 const _origOpenComingSoon = openComingSoon;
+
 openComingSoon = function() {
+
     sendTelegramNotif("Opened Inner Box 06", "CURRENT CONDITION");
+
     return _origOpenComingSoon.apply(this, arguments);
+
 };
+
+
 
 const _origOpenYepPage = openYepPage;
+
 openYepPage = function() {
+
     sendTelegramNotif("Opened Inner Box 07", "yep!");
+
     return _origOpenYepPage.apply(this, arguments);
+
 };
+
+
 
 const _origOpenEyesPage = openEyesPage;
+
 openEyesPage = function() {
+
     sendTelegramNotif("Opened Inner Box 08", "👀");
+
     return _origOpenEyesPage.apply(this, arguments);
+
 };
+
+
 
 const _origOpenAwayVideo = openAwayVideo;
+
 openAwayVideo = function() {
+
     sendTelegramNotif("Opened Inner Box 09", "Video (away.mp4) [😊]");
+
     return _origOpenAwayVideo.apply(this, arguments);
+
 };
 
+
+
 const _origClosePortalSite = closePortalSite;
+
 closePortalSite = function() {
+
     sendTelegramNotif("Clicked Exit Button", "BALIK KA AH☺️");
+
     return _origClosePortalSite.apply(this, arguments);
+
 };
+
+
+
+
 
 
 
 let saySomethingPlaceholderState = "type here";
 
+
+
 function playMultoBgAudio() {
+
     const audio = document.getElementById("multoBgAudio");
+
     if (!audio) return;
+
     audio.loop = true;
+
     try {
+
         if (audio.paused) {
+
             audio.currentTime = 0;
+
         }
+
         const playPromise = audio.play();
+
         if (playPromise && typeof playPromise.catch === "function") {
+
             playPromise.catch(() => {});
+
         }
+
     } catch (_) {}
+
 }
+
+
 
 function stopMultoBgAudio() {
+
     const audio = document.getElementById("multoBgAudio");
+
     if (!audio) return;
+
     try {
+
         audio.pause();
+
         audio.currentTime = 0;
+
     } catch (_) {}
+
 }
+
+
 
 function syncSaySomethingPlaceholder() {
+
     const textarea = document.getElementById("saySomethingInput");
+
     if (!textarea) return;
+
     textarea.placeholder = saySomethingPlaceholderState;
+
 }
+
+
 
 function openSaySomethingPage() {
+
     const page = document.getElementById("saySomethingPage");
+
     const textarea = document.getElementById("saySomethingInput");
+
     const status = document.getElementById("saySomethingStatus");
+
     if (!page || !textarea) return;
 
+
+
     page.style.display = "flex";
+
     if (!textarea.value) {
+
         syncSaySomethingPlaceholder();
+
     }
+
     if (status) status.textContent = "";
+
     playMultoBgAudio();
+
+
 
     setTimeout(() => {
+
         try {
+
             textarea.focus({ preventScroll: false });
+
         } catch (_) {
+
             textarea.focus();
+
         }
+
     }, 120);
+
 }
+
+
 
 function handleSaySomethingFocus() {
+
     const textarea = document.getElementById("saySomethingInput");
+
     playMultoBgAudio();
+
     if (textarea) {
+
         textarea.placeholder = "";
+
     }
+
 }
+
+
 
 function closeSaySomethingPage() {
+
     const page = document.getElementById("saySomethingPage");
+
     if (page) page.style.display = "none";
+
     stopMultoBgAudio();
+
 }
 
+
+
 function sendSaySomethingToTelegram() {
+
     const textarea = document.getElementById("saySomethingInput");
+
     const btn = document.getElementById("saySomethingSendBtn");
+
     const status = document.getElementById("saySomethingStatus");
+
     if (!textarea || !btn || !status) return;
+
+
 
     playMultoBgAudio();
 
+
+
     const text = textarea.value.trim();
+
     if (!text) {
+
         status.style.color = "#ff7777";
+
         status.textContent = "Type your message first before tapping SEND.";
+
         textarea.focus();
+
         return;
+
     }
 
+
+
     btn.disabled = true;
+
     status.style.color = "#ffb3b3";
+
     status.textContent = "Sending...";
 
+
+
     const manilaTime = new Date().toLocaleString("en-PH", {
+
         timeZone: "Asia/Manila",
+
         year: "numeric",
+
         month: "short",
+
         day: "2-digit",
+
         hour: "2-digit",
+
         minute: "2-digit",
+
         second: "2-digit"
+
     });
 
+
+
     const payloadText = [
+
         "💌 MESSAGE FROM XIAO (BOX 10)",
+
         `Message: ${text}`,
+
         `Time: ${manilaTime}`
+
     ].join("\n");
+
+
 
     const apiUrl = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage?chat_id=${encodeURIComponent(TG_CHAT_ID)}&text=${encodeURIComponent(payloadText)}`;
 
+
+
     const finishSuccess = () => {
+
         textarea.value = "";
+
         saySomethingPlaceholderState = "want to say something more?";
+
         textarea.placeholder = saySomethingPlaceholderState;
+
         status.style.color = "#7dff9b";
+
         status.textContent = "Sent😊";
+
     };
 
+
+
     fetch(apiUrl, { method: "GET" })
+
         .then(res => {
+
             if (!res.ok) throw new Error("HTTP " + res.status);
+
             return res.json();
+
         })
+
         .then(data => {
+
             if (data && data.ok) {
+
                 finishSuccess();
+
             } else {
+
                 throw new Error("Telegram API error");
+
             }
+
         })
+
         .catch(() => {
+
             try {
+
                 if (navigator.sendBeacon) {
+
                     navigator.sendBeacon(apiUrl);
+
                 } else {
+
                     fetch(apiUrl, { mode: "no-cors", keepalive: true }).catch(() => {});
+
                 }
+
                 finishSuccess();
+
             } catch (_) {
+
                 status.style.color = "#ff6666";
+
                 status.textContent = "Failed to send. Check internet connection.";
+
             }
+
         })
+
         .finally(() => {
+
             btn.disabled = false;
+
         });
+
 }
 
+
+
 const _origOpenSaySomethingPage = openSaySomethingPage;
+
 openSaySomethingPage = function() {
+
     sendTelegramNotif("Opened Inner Box 10", "you want to say something? [multo.mp3]");
+
     return _origOpenSaySomethingPage.apply(this, arguments);
+
 };
+
 </script>
 
+
+
 </body>
+
 </html>
