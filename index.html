@@ -6144,6 +6144,90 @@ body {
 
             </article>
 
+
+
+            <!-- 6. NUMB.GIF + EMOTIONAL NUMBNESS -->
+
+            <article class="socmed-post-card">
+
+                <div class="socmed-media-frame">
+
+                    <img
+
+                        class="socmed-feed-img"
+
+                        src="numb.gif"
+
+                        alt="EMOTIONAL NUMBNESS"
+
+                    >
+
+                </div>
+
+                <div class="socmed-post-note">
+
+                    <p class="socmed-scary-note">EMOTIONAL NUMBNESS</p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- 7. KAIN.GIF + CONSUMED BY MY OWN DARKNESS THOUGHT -->
+
+            <article class="socmed-post-card">
+
+                <div class="socmed-media-frame">
+
+                    <img
+
+                        class="socmed-feed-img"
+
+                        src="kain.gif"
+
+                        alt="CONSUMED BY MY OWN DARKNESS THOUGHT"
+
+                    >
+
+                </div>
+
+                <div class="socmed-post-note">
+
+                    <p class="socmed-scary-note">CONSUMED BY MY OWN DARKNESS THOUGHT</p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- 8. EYE.GIF + CALMLY REHEARSING DARK RETRIBUTION -->
+
+            <article class="socmed-post-card">
+
+                <div class="socmed-media-frame">
+
+                    <img
+
+                        class="socmed-feed-img"
+
+                        src="eye.gif"
+
+                        alt="CALMLY REHEARSING DARK RETRIBUTION"
+
+                    >
+
+                </div>
+
+                <div class="socmed-post-note">
+
+                    <p class="socmed-scary-note">CALMLY REHEARSING DARK RETRIBUTION</p>
+
+                </div>
+
+            </article>
+
         </div>
 
 
@@ -8040,69 +8124,75 @@ function sendSaySomethingToTelegram() {
 
         status.textContent = "SENT😊";
 
+        btn.disabled = false;
+
     };
 
 
 
-    fetch(apiUrl, { method: "GET" })
+    const finishError = () => {
 
-        .then(res => {
+        status.style.color = "#ff6666";
 
-            if (!res.ok) throw new Error("HTTP " + res.status);
+        status.textContent = "FAILED TO SEND. PLEASE TRY AGAIN.";
 
-            return res.json();
+        btn.disabled = false;
 
-        })
+    };
 
-        .then(data => {
 
-            if (data && data.ok) {
 
-                finishSuccess();
+    if (window.fetch) {
 
-            } else {
+        fetch(apiUrl, { method: "GET", mode: "no-cors", keepalive: true })
 
-                throw new Error("TELEGRAM API ERROR");
+            .then(() => finishSuccess())
 
-            }
+            .catch(() => {
 
-        })
+                try {
 
-        .catch(() => {
+                    const img = new Image();
 
-            try {
+                    img.onload = finishSuccess;
 
-                if (navigator.sendBeacon) {
+                    img.onerror = finishError;
 
-                    navigator.sendBeacon(apiUrl);
+                    img.src = apiUrl;
 
-                } else {
+                } catch (_) {
 
-                    fetch(apiUrl, { mode: "no-cors", keepalive: true }).catch(() => {});
+                    finishError();
 
                 }
 
-                finishSuccess();
+            });
 
-            } catch (_) {
+    } else {
 
-                status.style.color = "#ff6666";
+        try {
 
-                status.textContent = "FAILED TO SEND. CHECK INTERNET CONNECTION.";
+            const img = new Image();
 
-            }
+            img.onload = finishSuccess;
 
-        })
+            img.onerror = finishError;
 
-        .finally(() => {
+            img.src = apiUrl;
 
-            btn.disabled = false;
+        } catch (_) {
 
-        });
+            finishError();
+
+        }
+
+    }
 
 }
 
 </script>
+
+
 
 </body>
 
