@@ -2836,43 +2836,407 @@ body {
 
 
 
-/* TENTH BOX - YOU WANT TO SAY SOMETHING? */
+/* TENTH BOX - YOU WANT TO SAY SOMETHING? (RED GALAXY + SATURN + 5S & 4S FADE DELAYS) */
 
 #saySomethingPage {
 
-    position: fixed; inset: 0; z-index: 57; display: none;
+    position: fixed;
 
-    align-items: center; justify-content: center; overflow-y: auto;
+    inset: 0;
 
-    padding: 24px 14px; color: #fff;
+    z-index: 57;
 
-    background: radial-gradient(ellipse at 50% 12%, rgba(150,0,0,.24), transparent 56%), linear-gradient(145deg,#080000,#000 58%,#100000);
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow-y: auto;
+
+    padding: 24px 14px;
+
+    color: #fff;
+
+    background:
+
+        radial-gradient(ellipse at 50% 18%, rgba(165, 0, 0, .28), transparent 58%),
+
+        linear-gradient(145deg, #090000, #000 58%, #120000);
 
 }
 
-#saySomethingPage::before {
 
-    content: ""; position: fixed; inset: 0; pointer-events: none;
 
-    background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
+.say-galaxy-layer {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    opacity: 0;
+
+    transition: opacity 1.8s ease-in-out, filter 1.8s ease-in-out, transform 1.8s ease-in-out;
 
 }
+
+
+
+#saySomethingPage.galaxy-active .say-galaxy-layer {
+
+    opacity: 1;
+
+}
+
+
+
+.say-nebula-field {
+
+    position: absolute;
+
+    inset: -20%;
+
+    background:
+
+        radial-gradient(circle at 22% 28%, rgba(255, 22, 22, .22), transparent 44%),
+
+        radial-gradient(circle at 78% 68%, rgba(175, 0, 0, .26), transparent 48%),
+
+        radial-gradient(circle at 52% 45%, rgba(255, 65, 45, .14), transparent 55%),
+
+        conic-gradient(from 120deg at 50% 50%, rgba(120, 0, 0, .14), rgba(0, 0, 0, .2), rgba(220, 15, 15, .18), rgba(0, 0, 0, .2), rgba(120, 0, 0, .14));
+
+    filter: blur(18px);
+
+    animation: galaxySwirl 26s linear infinite;
+
+    transition: filter 1.6s ease, transform 1.6s ease, opacity 1.6s ease;
+
+}
+
+
+
+#saySomethingPage.galaxy-universe-shifted .say-nebula-field {
+
+    transform: scale(1.14) rotate(14deg);
+
+    filter: blur(22px) hue-rotate(-14deg) saturate(1.35);
+
+}
+
+
+
+@keyframes galaxySwirl {
+
+    0% { transform: rotate(0deg) scale(1); }
+
+    50% { transform: rotate(180deg) scale(1.08); }
+
+    100% { transform: rotate(360deg) scale(1); }
+
+}
+
+
+
+.say-star {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    background: #ffd6d6;
+
+    box-shadow: 0 0 8px rgba(255, 65, 65, .9), 0 0 18px rgba(255, 0, 0, .65);
+
+    animation: sayStarTwinkle var(--twinkle-dur, 3.2s) ease-in-out infinite alternate;
+
+}
+
+
+
+@keyframes sayStarTwinkle {
+
+    0% { opacity: .22; transform: scale(.75); }
+
+    100% { opacity: 1; transform: scale(1.25); }
+
+}
+
+
+
+.say-falling-star {
+
+    position: absolute;
+
+    top: -12%;
+
+    left: var(--start-x, 50%);
+
+    width: var(--streak-len, 110px);
+
+    height: 2px;
+
+    border-radius: 999px;
+
+    background: linear-gradient(90deg, rgba(255, 90, 90, 0), rgba(255, 140, 140, .85), #ffffff);
+
+    box-shadow: 0 0 12px rgba(255, 35, 35, .95), 0 0 24px rgba(255, 0, 0, .65);
+
+    transform: rotate(34deg);
+
+    opacity: 0;
+
+    animation: fallingStarStreak var(--fall-dur, 2.8s) linear infinite;
+
+    animation-delay: var(--fall-delay, 0s);
+
+}
+
+
+
+@keyframes fallingStarStreak {
+
+    0% {
+
+        opacity: 0;
+
+        transform: translate3d(0, 0, 0) rotate(34deg) scale(.85);
+
+    }
+
+    12% {
+
+        opacity: 1;
+
+    }
+
+    82% {
+
+        opacity: .9;
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform: translate3d(calc(var(--drift-x, 220px) * -1), 115vh, 0) rotate(34deg) scale(1.1);
+
+    }
+
+}
+
+
+
+/* RED GALAXY SATURN */
+
+.say-saturn-system {
+
+    position: fixed;
+
+    top: clamp(18px, 6vh, 64px);
+
+    right: clamp(14px, 6vw, 84px);
+
+    width: clamp(92px, 18vw, 152px);
+
+    height: clamp(92px, 18vw, 152px);
+
+    z-index: 1;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    transform: translateY(14px) scale(.88) rotate(-14deg);
+
+    transition: opacity 1.8s ease-in-out, transform 1.8s ease-in-out, filter 1.6s ease-in-out;
+
+}
+
+
+
+#saySomethingPage.galaxy-active .say-saturn-system {
+
+    opacity: .92;
+
+    transform: translateY(0) scale(1) rotate(-14deg);
+
+}
+
+
+
+#saySomethingPage.galaxy-universe-shifted .say-saturn-system {
+
+    opacity: 1;
+
+    transform: translate3d(-12px, 8px, 0) scale(1.1) rotate(-21deg);
+
+    filter: drop-shadow(0 0 28px rgba(255, 30, 30, .75));
+
+}
+
+
+
+.saturn-globe {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 50%;
+
+    width: 56%;
+
+    height: 56%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(circle at 32% 28%, #ff8a8a 0%, #d41111 46%, #450000 88%, #120000 100%);
+
+    box-shadow:
+
+        0 0 24px rgba(255, 25, 25, .65),
+
+        inset -10px -10px 18px rgba(0, 0, 0, .85),
+
+        inset 6px 6px 12px rgba(255, 160, 160, .28);
+
+    overflow: hidden;
+
+}
+
+
+
+.saturn-globe::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 22% -10% 24% -10%;
+
+    background: repeating-linear-gradient(
+
+        -12deg,
+
+        rgba(255, 90, 90, .14) 0 5px,
+
+        rgba(35, 0, 0, .38) 5px 10px
+
+    );
+
+}
+
+
+
+.saturn-ring {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 50%;
+
+    width: 118%;
+
+    height: 36%;
+
+    transform: translate(-50%, -50%) rotate(-12deg);
+
+    border-radius: 50%;
+
+    border: 5px solid rgba(255, 95, 95, .62);
+
+    box-shadow:
+
+        0 0 16px rgba(255, 35, 35, .55),
+
+        inset 0 0 12px rgba(255, 130, 130, .35);
+
+    animation: saturnRingPulse 4.5s ease-in-out infinite alternate;
+
+}
+
+
+
+.saturn-ring::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 5px 8px;
+
+    border-radius: 50%;
+
+    border: 2px dashed rgba(255, 180, 180, .38);
+
+}
+
+
+
+@keyframes saturnRingPulse {
+
+    from { opacity: .72; }
+
+    to { opacity: 1; }
+
+}
+
+
 
 .say-something-card {
 
-    position: relative; z-index: 1; width: min(680px, 96vw);
+    position: relative;
 
-    max-height: 92vh; overflow-y: auto; padding: clamp(22px, 4vw, 38px);
+    z-index: 2;
+
+    width: min(680px, 96vw);
+
+    max-height: 92vh;
+
+    overflow-y: auto;
+
+    padding: clamp(22px, 4vw, 38px);
 
     border: 1px solid rgba(255,35,35,.78);
 
-    background: linear-gradient(145deg,rgba(20,0,0,.97),rgba(2,0,0,.98) 55%,rgba(18,0,0,.96));
+    background: linear-gradient(145deg,rgba(20,0,0,.92),rgba(2,0,0,.95) 55%,rgba(18,0,0,.92));
 
     box-shadow: 0 0 25px rgba(255,0,0,.28),0 0 70px rgba(150,0,0,.15),inset 0 0 35px rgba(255,0,0,.06);
 
-    backdrop-filter: blur(8px); text-align: center;
+    backdrop-filter: blur(8px);
+
+    text-align: center;
+
+    transition: border-color 1.4s ease, box-shadow 1.4s ease, background 1.4s ease;
 
 }
+
+
+
+#saySomethingPage.galaxy-universe-shifted .say-something-card {
+
+    border-color: rgba(255, 75, 75, .95);
+
+    background: linear-gradient(145deg, rgba(36, 0, 0, .86), rgba(4, 0, 0, .92) 55%, rgba(30, 0, 0, .86));
+
+    box-shadow: 0 0 38px rgba(255, 25, 25, .45), 0 0 85px rgba(180, 0, 0, .28), inset 0 0 38px rgba(255, 30, 30, .12);
+
+}
+
+
 
 .say-something-wrap {
 
@@ -4148,9 +4512,13 @@ body {
 
     display: flex;
 
+    flex-direction: column;
+
     align-items: center;
 
     justify-content: center;
+
+    gap: 20px;
 
     width: 100%;
 
@@ -5818,9 +6186,29 @@ body {
 
 
 
-<!-- TENTH MAIN PORTAL BOX - YOU WANT TO SAY SOMETHING? -->
+<!-- TENTH MAIN PORTAL BOX - YOU WANT TO SAY SOMETHING? (RED GALAXY + SATURN + 5S & 4S FADE DELAYS) -->
 
 <div id="saySomethingPage">
+
+    <div class="say-galaxy-layer" id="sayGalaxyLayer" aria-hidden="true">
+
+        <div class="say-nebula-field"></div>
+
+        <div id="sayGalaxyStars"></div>
+
+    </div>
+
+
+
+    <div class="say-saturn-system" aria-hidden="true">
+
+        <div class="saturn-ring"></div>
+
+        <div class="saturn-globe"></div>
+
+    </div>
+
+
 
     <div class="say-something-card">
 
@@ -5890,7 +6278,7 @@ body {
 
 
 
-<!-- SCARY STAGE 1: GETOUT.GIF AUTO LOOP BG + GET OUT! + VIOLENT VIBRATING SKULL BUTTON + BACK -->
+<!-- SCARY STAGE 1: GETOUT.GIF AUTO LOOP BG + GET OUT! + BACK UNDER GET OUT + VIOLENT VIBRATING SKULL ENTER BUTTON -->
 
 <div id="demonDoorPage">
 
@@ -5903,6 +6291,8 @@ body {
         <div class="horror-center-spacer">
 
             <h1 class="scary-display-text getout-title">GET OUT!</h1>
+
+            <button class="demon-door-return" type="button" onclick="closeDemonDoorPage()">BACK</button>
 
         </div>
 
@@ -5919,8 +6309,6 @@ body {
                 <span class="scary-skull-label">ENTER</span>
 
             </button>
-
-            <button class="demon-door-return" type="button" onclick="closeDemonDoorPage()">BACK</button>
 
         </div>
 
@@ -7902,6 +8290,154 @@ closePortalSite = function() {
 
 let saySomethingPlaceholderState = "TYPE HERE";
 
+let sayGalaxyStartTimer = null;
+
+let sayGalaxyUniverseShiftTimer = null;
+
+
+
+function buildSaySomethingGalaxyField() {
+
+    const container = document.getElementById("sayGalaxyStars");
+
+    if (!container || container.children.length > 0) return;
+
+
+
+    for (let i = 0; i < 68; i++) {
+
+        const star = document.createElement("span");
+
+        star.className = "say-star";
+
+        const size = 1.5 + Math.random() * 2.8;
+
+        star.style.width = size + "px";
+
+        star.style.height = size + "px";
+
+        star.style.left = (Math.random() * 100) + "%";
+
+        star.style.top = (Math.random() * 100) + "%";
+
+        star.style.setProperty("--twinkle-dur", (2.2 + Math.random() * 3.8) + "s");
+
+        star.style.animationDelay = (Math.random() * 3.5) + "s";
+
+        container.appendChild(star);
+
+    }
+
+
+
+    for (let j = 0; j < 11; j++) {
+
+        const streak = document.createElement("span");
+
+        streak.className = "say-falling-star";
+
+        streak.style.setProperty("--start-x", (12 + Math.random() * 84) + "%");
+
+        streak.style.setProperty("--streak-len", (85 + Math.random() * 95) + "px");
+
+        streak.style.setProperty("--fall-dur", (2.2 + Math.random() * 2.2) + "s");
+
+        streak.style.setProperty("--fall-delay", (Math.random() * 4.5) + "s");
+
+        streak.style.setProperty("--drift-x", (150 + Math.random() * 160) + "px");
+
+        container.appendChild(streak);
+
+    }
+
+}
+
+
+
+function clearSaySomethingGalaxyTimers() {
+
+    if (sayGalaxyStartTimer) {
+
+        clearTimeout(sayGalaxyStartTimer);
+
+        sayGalaxyStartTimer = null;
+
+    }
+
+    if (sayGalaxyUniverseShiftTimer) {
+
+        clearTimeout(sayGalaxyUniverseShiftTimer);
+
+        sayGalaxyUniverseShiftTimer = null;
+
+    }
+
+}
+
+
+
+function resetSaySomethingGalaxyState() {
+
+    clearSaySomethingGalaxyTimers();
+
+    const page = document.getElementById("saySomethingPage");
+
+    if (page) {
+
+        page.classList.remove("galaxy-active");
+
+        page.classList.remove("galaxy-universe-shifted");
+
+    }
+
+}
+
+
+
+function scheduleSaySomethingGalaxySequence() {
+
+    resetSaySomethingGalaxyState();
+
+    buildSaySomethingGalaxyField();
+
+    const page = document.getElementById("saySomethingPage");
+
+    if (!page) return;
+
+
+
+    // 5 seconds delay before red galaxy bg + stars + falling stars + saturn start & fade in
+
+    sayGalaxyStartTimer = setTimeout(() => {
+
+        if (page.style.display !== "flex") return;
+
+        requestAnimationFrame(() => {
+
+            page.classList.add("galaxy-active");
+
+        });
+
+
+
+        // Additional 4 seconds delay before shifting/fading into deeper galaxy universe state
+
+        sayGalaxyUniverseShiftTimer = setTimeout(() => {
+
+            if (page.style.display !== "flex") return;
+
+            requestAnimationFrame(() => {
+
+                page.classList.add("galaxy-universe-shifted");
+
+            });
+
+        }, 4000);
+
+    }, 5000);
+
+}
+
 
 
 function playMultoBgAudio() {
@@ -7988,6 +8524,8 @@ function openSaySomethingPage() {
 
     playMultoBgAudio();
 
+    scheduleSaySomethingGalaxySequence();
+
 
 
     setTimeout(() => {
@@ -8025,6 +8563,8 @@ function handleSaySomethingFocus() {
 
 
 function closeSaySomethingPage() {
+
+    resetSaySomethingGalaxyState();
 
     const page = document.getElementById("saySomethingPage");
 
