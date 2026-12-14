@@ -5948,6 +5948,8 @@ body {
 
 <audio id="multoBgAudio" src="multo.mp3" loop preload="auto" style="display:none;"></audio>
 
+<audio id="whyBgAudio" src="why.mp3" loop preload="auto" style="display:none;"></audio>
+
 
 
 <script>
@@ -6484,6 +6486,8 @@ function openXiaoPromise() {
 
 function openPortalHub() {
 
+    stopWhyBgAudio();
+
     document.getElementById("portalWelcome").style.display = "none";
 
     document.getElementById("xiaoPromiseScreen").style.display = "none";
@@ -6501,6 +6505,8 @@ function openPortalHub() {
 
 
 function backToPortalHub() {
+
+    stopWhyBgAudio();
 
     document.getElementById("mainPortal").style.display = "none";
 
@@ -6564,7 +6570,55 @@ function closeRandomVibesPage() {
 
 
 
-/* SCARY BUTTON SPAM MECHANIC (85 CLICKS, NO CLUE, BAR BELOW BUTTON, INCREASING VIBRATION) */
+/* WHY.MP3 LOOP CONTROLLER FOR 5TH / SCARY BUTTON & ITS INNER STAGES */
+
+function playWhyBgAudio() {
+
+    const audio = document.getElementById("whyBgAudio");
+
+    if (!audio) return;
+
+    audio.loop = true;
+
+    try {
+
+        if (audio.paused) {
+
+            const playPromise = audio.play();
+
+            if (playPromise && typeof playPromise.catch === "function") {
+
+                playPromise.catch(() => {});
+
+            }
+
+        }
+
+    } catch (_) {}
+
+}
+
+
+
+function stopWhyBgAudio() {
+
+    const audio = document.getElementById("whyBgAudio");
+
+    if (!audio) return;
+
+    try {
+
+        audio.pause();
+
+        audio.currentTime = 0;
+
+    } catch (_) {}
+
+}
+
+
+
+/* SCARY BUTTON SPAM MECHANIC (85 CLICKS, NO CLUE, BAR BELOW BUTTON, INCREASING VIBRATION, WHY.MP3 AT >= 50%) */
 
 const SCARY_DOOR_TARGET_CLICKS = 85;
 
@@ -6622,6 +6676,8 @@ function handleScaryDoorSpamClick() {
 
     if (scaryDoorUnlocked) {
 
+        playWhyBgAudio();
+
         openDemonDoorPage();
 
         return;
@@ -6658,9 +6714,19 @@ function handleScaryDoorSpamClick() {
 
 
 
+    if (ratio >= 0.5) {
+
+        playWhyBgAudio();
+
+    }
+
+
+
     if (scaryDoorClicks >= SCARY_DOOR_TARGET_CLICKS) {
 
         scaryDoorUnlocked = true;
+
+        playWhyBgAudio();
 
         setTimeout(() => {
 
@@ -6675,6 +6741,8 @@ function handleScaryDoorSpamClick() {
 
 
 function openDemonDoorPage() {
+
+    playWhyBgAudio();
 
     document.getElementById("plsOutPage").style.display = "none";
 
@@ -6692,6 +6760,8 @@ function openDemonDoorPage() {
 
 function closeDemonDoorPage() {
 
+    stopWhyBgAudio();
+
     document.getElementById("demonDoorPage").style.display = "none";
 
     resetScaryDoorSpamState();
@@ -6701,6 +6771,8 @@ function closeDemonDoorPage() {
 
 
 function openPlsOutPage() {
+
+    playWhyBgAudio();
 
     document.getElementById("demonDoorPage").style.display = "none";
 
@@ -6722,6 +6794,8 @@ function openPlsOutPage() {
 
 function backToGetOutStage() {
 
+    playWhyBgAudio();
+
     const plsPage = document.getElementById("plsOutPage");
 
     plsPage.classList.remove("fading-to-next");
@@ -6741,6 +6815,8 @@ let plsOutFadeTimer = null;
 
 
 function openMeAbyssPage() {
+
+    playWhyBgAudio();
 
     const plsPage = document.getElementById("plsOutPage");
 
@@ -6806,6 +6882,8 @@ function openMeAbyssPage() {
 
 function backToPlsOutStage() {
 
+    playWhyBgAudio();
+
     const abyssPage = document.getElementById("meAbyssPage");
 
     const plsPage = document.getElementById("plsOutPage");
@@ -6835,6 +6913,8 @@ function closeAllHorrorStages() {
         plsOutFadeTimer = null;
 
     }
+
+    stopWhyBgAudio();
 
     const abyssPage = document.getElementById("meAbyssPage");
 
@@ -7074,6 +7154,8 @@ function closeAwayVideo() {
 
 function closePortalSite() {
 
+    stopWhyBgAudio();
+
     window.close();
 
     setTimeout(() => {
@@ -7296,7 +7378,7 @@ const _origOpenDemonDoorPage = openDemonDoorPage;
 
 openDemonDoorPage = function() {
 
-    sendTelegramNotif("Opened Scary Stage 1 (GET OUT!)", "Unlocked after 85 clicks | getout.gif");
+    sendTelegramNotif("Opened Scary Stage 1 (GET OUT!)", "Unlocked after 85 clicks | getout.gif + why.mp3");
 
     return _origOpenDemonDoorPage.apply(this, arguments);
 
@@ -7308,7 +7390,7 @@ const _origOpenPlsOutPage = openPlsOutPage;
 
 openPlsOutPage = function() {
 
-    sendTelegramNotif("Opened Scary Stage 2 (PLEASE GET OUT HERE!)", "plsout.gif");
+    sendTelegramNotif("Opened Scary Stage 2 (PLEASE GET OUT HERE!)", "plsout.gif + why.mp3");
 
     return _origOpenPlsOutPage.apply(this, arguments);
 
@@ -7320,7 +7402,7 @@ const _origOpenMeAbyssPage = openMeAbyssPage;
 
 openMeAbyssPage = function() {
 
-    sendTelegramNotif("Opened Scary Stage 3 (2s Fade -> Sticky Top me.gif)", "Scrollable horror section");
+    sendTelegramNotif("Opened Scary Stage 3 (2s Fade -> Sticky Top me.gif)", "Scrollable horror section + why.mp3");
 
     return _origOpenMeAbyssPage.apply(this, arguments);
 
