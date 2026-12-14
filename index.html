@@ -1640,7 +1640,7 @@ body {
 .hub-inner {
     position: relative;
     z-index: 2;
-    width: min(860px, 95vw);
+    width: min(980px, 95vw);
     margin: auto;
     text-align: center;
 }
@@ -1660,11 +1660,11 @@ body {
 }
 .hub-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
     align-items: stretch;
 }
-@media (max-width: 680px) {
+@media (max-width: 820px) {
     .hub-grid {
         grid-template-columns: 1fr;
         gap: 20px;
@@ -1713,9 +1713,9 @@ body {
     color: #ff7777;
 }
 .hub-main-label {
-    font-size: clamp(22px, 3.8vw, 30px);
+    font-size: clamp(20px, 3vw, 28px);
     font-weight: 900;
-    letter-spacing: 5px;
+    letter-spacing: 4px;
     text-shadow: 0 0 14px red;
 }
 .hub-box-sub {
@@ -1724,7 +1724,7 @@ body {
     color: #c9bcbc;
 }
 
-/* BOX 2 IN HUB: JUST RANDOM VIBES (COLORFUL, COOL, MAANGAS EFFECTS) */
+/* BOX 2 IN HUB: JUST RANDOM VIBES (LIGHT GREEN, RED & BLACK THEME + SPECIAL EFFECTS) */
 @property --vibe-angle {
     syntax: "<angle>";
     initial-value: 0deg;
@@ -1740,20 +1740,19 @@ body {
     cursor: pointer;
     background: conic-gradient(
         from var(--vibe-angle),
-        #ff0055,
-        #ff7b00,
-        #ffe600,
-        #00ff88,
-        #00e1ff,
-        #7a00ff,
-        #ff00c8,
-        #ff0055
+        #7dff9b,
+        #ff1f1f,
+        #050505,
+        #a8ffbe,
+        #ff3b3b,
+        #070707,
+        #7dff9b
     );
     box-shadow:
-        0 0 24px rgba(255, 0, 128, .48),
-        0 0 48px rgba(0, 225, 255, .36),
-        0 0 70px rgba(122, 0, 255, .28);
-    animation: vibeBorderSpin 3.5s linear infinite, vibeFloat 3.2s ease-in-out infinite alternate;
+        0 0 22px rgba(125, 255, 155, .36),
+        0 0 42px rgba(255, 31, 31, .34),
+        inset 0 0 16px rgba(125, 255, 155, .14);
+    animation: vibeBorderSpin 3.8s linear infinite, vibeFloat 3.2s ease-in-out infinite alternate;
     transition: transform .3s ease, box-shadow .3s ease;
 }
 .hub-vibes-box::before {
@@ -1763,26 +1762,21 @@ body {
     border-radius: 22px;
     background: conic-gradient(
         from var(--vibe-angle),
-        #ff0055,
-        #ff7b00,
-        #ffe600,
-        #00ff88,
-        #00e1ff,
-        #7a00ff,
-        #ff00c8,
-        #ff0055
+        rgba(125, 255, 155, .65),
+        rgba(255, 31, 31, .6),
+        rgba(0, 0, 0, .9),
+        rgba(125, 255, 155, .65)
     );
-    filter: blur(16px);
-    opacity: .65;
+    filter: blur(15px);
+    opacity: .68;
     z-index: -1;
-    animation: vibeBorderSpin 3.5s linear infinite;
+    animation: vibeBorderSpin 3.8s linear infinite;
 }
 .hub-vibes-box:hover {
     transform: translateY(-6px) scale(1.04);
     box-shadow:
-        0 0 34px rgba(255, 0, 128, .78),
-        0 0 65px rgba(0, 225, 255, .62),
-        0 0 95px rgba(122, 0, 255, .5);
+        0 0 32px rgba(125, 255, 155, .65),
+        0 0 60px rgba(255, 31, 31, .58);
 }
 .hub-vibes-inner {
     position: relative;
@@ -1798,25 +1792,31 @@ body {
     justify-content: center;
     gap: 10px;
     background:
-        radial-gradient(circle at 20% 20%, rgba(255, 0, 128, .35), transparent 45%),
-        radial-gradient(circle at 80% 30%, rgba(0, 225, 255, .32), transparent 48%),
-        radial-gradient(circle at 50% 85%, rgba(140, 0, 255, .38), transparent 52%),
-        linear-gradient(135deg, #0b0218, #060b1c 50%, #160319);
+        radial-gradient(circle at 22% 22%, rgba(125, 255, 155, .20), transparent 46%),
+        radial-gradient(circle at 80% 78%, rgba(255, 24, 24, .26), transparent 50%),
+        repeating-linear-gradient(
+            135deg,
+            rgba(125, 255, 155, .04) 0px,
+            rgba(125, 255, 155, .04) 2px,
+            transparent 2px,
+            transparent 12px
+        ),
+        linear-gradient(145deg, #040905, #000000 52%, #130202);
     background-size: 180% 180%;
-    animation: vibeBgShift 6s ease infinite alternate;
+    animation: vibeBgShift 5.5s ease infinite alternate;
 }
 .hub-vibes-inner::before {
     content: "";
     position: absolute;
     inset: 0;
     background-image:
-        radial-gradient(2px 2px at 18% 28%, #00f7ff, transparent),
-        radial-gradient(2px 2px at 78% 22%, #ff3df0, transparent),
-        radial-gradient(2.5px 2.5px at 32% 76%, #ffe600, transparent),
-        radial-gradient(2px 2px at 84% 74%, #00ff9d, transparent),
-        radial-gradient(1.5px 1.5px at 54% 18%, #ffffff, transparent);
-    opacity: .85;
-    animation: vibeSparkle 2.4s ease-in-out infinite alternate;
+        radial-gradient(2.5px 2.5px at 18% 28%, #8aff9e, transparent),
+        radial-gradient(2.5px 2.5px at 82% 24%, #ff3333, transparent),
+        radial-gradient(2px 2px at 28% 78%, #ff4d4d, transparent),
+        radial-gradient(2.5px 2.5px at 78% 74%, #a6ffbe, transparent),
+        radial-gradient(1.5px 1.5px at 52% 16%, #c8ffd4, transparent);
+    opacity: .9;
+    animation: vibeSparkle 2.2s ease-in-out infinite alternate;
     pointer-events: none;
 }
 .hub-vibes-inner::after {
@@ -1826,9 +1826,9 @@ body {
     left: -130%;
     width: 75%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .32), transparent);
+    background: linear-gradient(90deg, transparent, rgba(166, 255, 190, .24), rgba(255, 50, 50, .18), transparent);
     transform: skewX(-24deg);
-    animation: portalShine 2.8s ease-in-out infinite;
+    animation: portalShine 2.9s ease-in-out infinite;
     pointer-events: none;
 }
 .hub-vibes-tag {
@@ -1837,30 +1837,146 @@ body {
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 4px;
-    color: #7df9ff;
-    text-shadow: 0 0 10px rgba(0, 247, 255, .85);
+    color: #9effb3;
+    text-shadow: 0 0 10px rgba(125, 255, 155, .8), 0 0 18px rgba(255, 30, 30, .45);
 }
 .hub-vibes-label {
     position: relative;
     z-index: 1;
-    font-size: clamp(21px, 3.8vw, 29px);
+    font-size: clamp(19px, 3vw, 27px);
     font-weight: 900;
-    letter-spacing: 3.5px;
-    background: linear-gradient(90deg, #ff4ecd, #ffe600, #00ff9d, #00e1ff, #c56bff, #ff4ecd);
+    letter-spacing: 2.5px;
+    background: linear-gradient(90deg, #9effb3, #ff3838, #ffffff, #7dff9b, #ff2424, #9effb3);
     background-size: 250% auto;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 0 12px rgba(0, 225, 255, .45));
-    animation: vibeTextFlow 3s linear infinite;
+    filter: drop-shadow(0 0 10px rgba(125, 255, 155, .38)) drop-shadow(0 0 14px rgba(255, 30, 30, .42));
+    animation: vibeTextFlow 3.2s linear infinite;
 }
 .hub-vibes-sub {
     position: relative;
     z-index: 1;
     font-size: 11px;
-    letter-spacing: 2px;
-    color: #e4dcff;
-    text-shadow: 0 0 8px rgba(180, 120, 255, .6);
+    letter-spacing: 1.5px;
+    color: #d8f8df;
+    text-shadow: 0 0 8px rgba(125, 255, 155, .45);
+}
+
+/* BOX 3 IN HUB: NO NAME / NO LABEL — HAUNTED HOUSE DEMON DOORWAY */
+.hub-demon-door {
+    position: relative;
+    min-height: 175px;
+    padding: 0;
+    border-radius: 18px;
+    border: 1px solid rgba(185, 0, 0, .75);
+    cursor: pointer;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 58%, rgba(255, 0, 0, .22), rgba(25, 0, 0, .85) 48%, #000000 85%);
+    box-shadow:
+        0 0 26px rgba(170, 0, 0, .45),
+        0 0 65px rgba(90, 0, 0, .35),
+        inset 0 0 42px rgba(0, 0, 0, .96);
+    animation: demonDoorBreath 3.6s ease-in-out infinite, demonJitter 8s infinite;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+/* Creeping blood-red vignette & abyssal doorway frame */
+.hub-demon-door::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 0, 0, .22);
+    background:
+        radial-gradient(ellipse at 50% 52%, rgba(255, 0, 0, .34) 0%, rgba(95, 0, 0, .28) 34%, rgba(0, 0, 0, .96) 72%),
+        repeating-linear-gradient(
+            90deg,
+            rgba(255, 0, 0, .06) 0px,
+            rgba(255, 0, 0, .06) 2px,
+            transparent 2px,
+            transparent 18px
+        );
+    box-shadow:
+        inset 0 0 45px #000000,
+        inset 0 0 18px rgba(255, 0, 0, .32);
+    animation: demonVoidPulse 2.7s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+/* Demonic slit eyes & jagged shadow crack lurking inside the door */
+.hub-demon-door::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(ellipse 9px 3px at calc(50% - 15px) 46%, rgba(255, 32, 32, .95) 0%, rgba(255, 0, 0, .4) 65%, transparent 100%),
+        radial-gradient(ellipse 9px 3px at calc(50% + 15px) 46%, rgba(255, 32, 32, .95) 0%, rgba(255, 0, 0, .4) 65%, transparent 100%),
+        linear-gradient(180deg, transparent 52%, rgba(255, 0, 0, .18) 54%, transparent 56%),
+        linear-gradient(168deg, transparent 48%, rgba(0, 0, 0, .92) 49.5%, rgba(255, 0, 0, .28) 50.5%, rgba(0, 0, 0, .95) 52%, transparent 54%);
+    opacity: .18;
+    filter: drop-shadow(0 0 8px rgba(255, 0, 0, .85));
+    animation: demonLurk 5.2s infinite;
+    pointer-events: none;
+}
+
+.hub-demon-door:hover {
+    transform: scale(1.03);
+    border-color: rgba(255, 24, 24, .95);
+    box-shadow:
+        0 0 36px rgba(255, 0, 0, .75),
+        0 0 85px rgba(150, 0, 0, .55),
+        inset 0 0 55px #000000;
+}
+.hub-demon-door:hover::after {
+    opacity: .92;
+}
+
+@keyframes demonDoorBreath {
+    0%, 100% {
+        box-shadow:
+            0 0 20px rgba(140, 0, 0, .38),
+            0 0 50px rgba(70, 0, 0, .28),
+            inset 0 0 42px #000000;
+    }
+    50% {
+        box-shadow:
+            0 0 34px rgba(255, 0, 0, .68),
+            0 0 80px rgba(140, 0, 0, .48),
+            inset 0 0 48px #000000;
+    }
+}
+
+@keyframes demonVoidPulse {
+    0% {
+        transform: scale(1);
+        filter: brightness(.85) contrast(1.08);
+    }
+    50% {
+        transform: scale(1.025);
+        filter: brightness(1.18) contrast(1.22);
+    }
+    100% {
+        transform: scale(.99);
+        filter: brightness(.92) contrast(1.12);
+    }
+}
+
+@keyframes demonLurk {
+    0%, 66% { opacity: .06; transform: scale(1); }
+    68% { opacity: .88; transform: scale(1.04) translateX(-1px); }
+    70% { opacity: .12; transform: scale(1); }
+    72% { opacity: .95; transform: scale(1.06) translateX(1px); }
+    76%, 100% { opacity: .15; transform: scale(1); }
+}
+
+@keyframes demonJitter {
+    0%, 91%, 100% { transform: translate(0, 0); }
+    92% { transform: translate(-2px, 1px); }
+    93% { transform: translate(2px, -1px); }
+    94% { transform: translate(-1px, -1px); }
+    95% { transform: translate(0, 0); }
 }
 
 @keyframes vibeBorderSpin {
@@ -1906,7 +2022,7 @@ body {
     transform: scale(1.04);
 }
 
-/* JUST RANDOM VIBES MODAL PAGE */
+/* JUST RANDOM VIBES MODAL PAGE (LIGHT GREEN, RED & BLACK) */
 #randomVibesPage {
     position: fixed;
     inset: 0;
@@ -1918,10 +2034,9 @@ body {
     padding: 24px 14px;
     color: #fff;
     background:
-        radial-gradient(circle at 20% 20%, rgba(255, 0, 128, .22), transparent 45%),
-        radial-gradient(circle at 80% 25%, rgba(0, 225, 255, .20), transparent 48%),
-        radial-gradient(circle at 50% 85%, rgba(122, 0, 255, .24), transparent 55%),
-        #04010a;
+        radial-gradient(circle at 20% 20%, rgba(125, 255, 155, .16), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(255, 24, 24, .22), transparent 52%),
+        #030503;
 }
 .random-vibes-card {
     position: relative;
@@ -1931,39 +2046,39 @@ body {
     overflow-y: auto;
     padding: clamp(24px, 4.5vw, 42px);
     border-radius: 18px;
-    border: 1px solid rgba(0, 225, 255, .55);
-    background: linear-gradient(145deg, rgba(16, 4, 30, .96), rgba(4, 8, 22, .98));
-    box-shadow: 0 0 32px rgba(255, 0, 128, .3), 0 0 60px rgba(0, 225, 255, .22);
+    border: 1px solid rgba(125, 255, 155, .52);
+    background: linear-gradient(145deg, rgba(6, 16, 8, .96), rgba(3, 3, 3, .98) 55%, rgba(18, 3, 3, .96));
+    box-shadow: 0 0 28px rgba(125, 255, 155, .24), 0 0 55px rgba(255, 24, 24, .24);
     text-align: center;
 }
 .random-vibes-kicker {
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 5px;
-    color: #7df9ff;
+    color: #9effb3;
     margin-bottom: 12px;
-    text-shadow: 0 0 10px rgba(0, 247, 255, .75);
+    text-shadow: 0 0 10px rgba(125, 255, 155, .7);
 }
 .random-vibes-title {
     font-size: clamp(26px, 5.5vw, 44px);
     font-weight: 900;
     letter-spacing: 4px;
     margin-bottom: 16px;
-    background: linear-gradient(90deg, #ff4ecd, #ffe600, #00ff9d, #00e1ff, #c56bff, #ff4ecd);
+    background: linear-gradient(90deg, #9effb3, #ff3838, #ffffff, #7dff9b, #ff2424, #9effb3);
     background-size: 250% auto;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: vibeTextFlow 3s linear infinite;
+    animation: vibeTextFlow 3.2s linear infinite;
 }
 .random-vibes-divider {
     height: 2px;
     width: 72%;
     margin: 0 auto 24px;
-    background: linear-gradient(90deg, transparent, #ff0080, #00e1ff, #00ff9d, transparent);
+    background: linear-gradient(90deg, transparent, #7dff9b, #ff2424, #7dff9b, transparent);
 }
 .random-vibes-copy {
-    color: #e9e4ff;
+    color: #e6f5e8;
     font-size: clamp(13px, 2vw, 15px);
     line-height: 2;
     letter-spacing: .5px;
@@ -1972,19 +2087,64 @@ body {
 .random-vibes-return {
     width: 165px;
     height: 46px;
-    border: 1px solid #00e1ff;
+    border: 1px solid #7dff9b;
     border-radius: 30px;
     color: #fff;
-    background: linear-gradient(135deg, rgba(255, 0, 128, .35), rgba(0, 225, 255, .28));
+    background: linear-gradient(135deg, rgba(125, 255, 155, .22), rgba(255, 24, 24, .32));
     font-weight: 800;
     letter-spacing: 4px;
     cursor: pointer;
-    box-shadow: 0 0 18px rgba(0, 225, 255, .35);
+    box-shadow: 0 0 18px rgba(125, 255, 155, .28), 0 0 22px rgba(255, 24, 24, .28);
     transition: .3s ease;
 }
 .random-vibes-return:hover {
     transform: scale(1.06);
-    box-shadow: 0 0 28px rgba(255, 0, 128, .6), 0 0 38px rgba(0, 225, 255, .5);
+    box-shadow: 0 0 26px rgba(125, 255, 155, .55), 0 0 36px rgba(255, 24, 24, .5);
+}
+
+/* 3RD BUTTON MODAL PAGE - HAUNTED DOORWAY */
+#demonDoorPage {
+    position: fixed;
+    inset: 0;
+    z-index: 59;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 24px 14px;
+    color: #fff;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(160, 0, 0, .26), rgba(0, 0, 0, .98) 68%),
+        #000000;
+}
+.demon-door-card {
+    position: relative;
+    z-index: 1;
+    width: min(680px, 95vw);
+    padding: clamp(26px, 5vw, 44px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 0, 0, .65);
+    background: linear-gradient(160deg, rgba(16, 0, 0, .96), rgba(0, 0, 0, .99));
+    box-shadow: 0 0 40px rgba(255, 0, 0, .35), inset 0 0 40px rgba(0, 0, 0, .95);
+    text-align: center;
+}
+.demon-door-return {
+    width: 160px;
+    height: 46px;
+    border: 1px solid rgba(255, 24, 24, .8);
+    border-radius: 30px;
+    color: #ff6666;
+    background: rgba(120, 0, 0, .18);
+    font-weight: 800;
+    letter-spacing: 4px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 0, 0, .3);
+    transition: .25s ease;
+}
+.demon-door-return:hover {
+    color: #fff;
+    background: rgba(200, 0, 0, .35);
+    transform: scale(1.05);
 }
 </style>
 </head>
@@ -2110,7 +2270,7 @@ body {
     </div>
 </div>
 
-<!-- PORTAL HUB SCREEN (MAIN PORTAL BUTTON + JUST RANDOM VIBES BOX) -->
+<!-- PORTAL HUB SCREEN (3 BUTTONS ON JINRO'S WORLD) -->
 <div id="portalHubScreen">
     <div class="security-particles" id="hubParticles"></div>
     <div class="hub-inner">
@@ -2125,16 +2285,18 @@ body {
 
             <button class="hub-vibes-box" type="button" onclick="openRandomVibesPage()">
                 <div class="hub-vibes-inner">
-                    <span class="hub-vibes-tag"> &amp; </span>
+                    <span class="hub-vibes-tag">// GREEN • RED • BLACK //</span>
                     <span class="hub-vibes-label">JUST RANDOM VIBES</span>
-                    <span class="hub-vibes-sub">Good energy, random thoughts &amp; vibes ✨</span>
+                    <span class="hub-vibes-sub">Light green &amp; red pulse in the dark</span>
                 </div>
             </button>
+
+            <button class="hub-demon-door" type="button" aria-label="Unlabeled doorway" onclick="openDemonDoorPage()"></button>
         </div>
     </div>
 </div>
 
-<!-- MAIN PORTAL - SIX BOXES RESERVED FOR FUTURE LABELS -->
+<!-- MAIN PORTAL - TEN BOXES -->
 <div id="mainPortal">
     <div class="portal-particles" id="portalParticles"></div>
     <div class="main-portal-inner">
@@ -2459,13 +2621,20 @@ body {
 <!-- JUST RANDOM VIBES PAGE -->
 <div id="randomVibesPage">
     <div class="random-vibes-card">
-        <div class="random-vibes-kicker">// JUST RANDOM VIBES //</div>
+        <div class="random-vibes-kicker">// LIGHT GREEN • RED • BLACK //</div>
         <h1 class="random-vibes-title">JUST RANDOM VIBES</h1>
         <div class="random-vibes-divider"></div>
         <div class="random-vibes-copy">
-            <p>No heavy thoughts here—just pure good vibes, calm energy, and a colorful space made to make you smile😊✨</p>
+            <p>Light green, red, and black energy in motion—clean, sharp, and full of character.</p>
         </div>
         <button class="random-vibes-return" type="button" onclick="closeRandomVibesPage()">RETURN</button>
+    </div>
+</div>
+
+<!-- 3RD BUTTON PAGE - HAUNTED DOORWAY -->
+<div id="demonDoorPage">
+    <div class="demon-door-card">
+        <button class="demon-door-return" type="button" onclick="closeDemonDoorPage()">RETURN</button>
     </div>
 </div>
 
@@ -2767,6 +2936,14 @@ function closeRandomVibesPage() {
     document.getElementById("randomVibesPage").style.display = "none";
 }
 
+function openDemonDoorPage() {
+    document.getElementById("demonDoorPage").style.display = "flex";
+}
+
+function closeDemonDoorPage() {
+    document.getElementById("demonDoorPage").style.display = "none";
+}
+
 /* JIN PROFILE PAGE CONTROLS */
 function openJinProfile() {
     document.getElementById("jinProfile").style.display = "flex";
@@ -2982,6 +3159,12 @@ const _origOpenRandomVibesPage = openRandomVibesPage;
 openRandomVibesPage = function() {
     sendTelegramNotif("Opened JUST RANDOM VIBES", "Clicked JUST RANDOM VIBES box");
     return _origOpenRandomVibesPage.apply(this, arguments);
+};
+
+const _origOpenDemonDoorPage = openDemonDoorPage;
+openDemonDoorPage = function() {
+    sendTelegramNotif("Opened Unlabeled Doorway", "Clicked 3rd Hub Door");
+    return _origOpenDemonDoorPage.apply(this, arguments);
 };
 
 // 5. Nagbukas ng Inner Boxes & Exit
