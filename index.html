@@ -3344,7 +3344,7 @@ body {
 
 
 
-/* HUB SCREEN AFTER COME IN XIAO BUTTON (5 ACTIVE BUTTONS IN JINRO'S WORLD - ALL CAPS) */
+/* HUB SCREEN AFTER COME IN XIAO BUTTON (5 ACTIVE BUTTONS IN MY DOMAIN - ALL CAPS) */
 
 #portalHubScreen {
 
@@ -3399,20 +3399,6 @@ body {
     margin: auto;
 
     text-align: center;
-
-}
-
-.hub-kicker {
-
-    color: #ff5555;
-
-    font-size: 10px;
-
-    letter-spacing: 5px;
-
-    margin-bottom: 12px;
-
-    text-shadow: 0 0 12px red;
 
 }
 
@@ -3872,24 +3858,6 @@ body {
 
 
 
-.subtle-art-kicker {
-
-    text-align: center;
-
-    color: #ff6666;
-
-    font-size: 10px;
-
-    letter-spacing: 5px;
-
-    margin-bottom: 10px;
-
-    text-shadow: 0 0 12px rgba(255, 0, 0, .75);
-
-}
-
-
-
 .subtle-art-title {
 
     font-family: "Impact", "Haettenschweiler", "Arial Narrow Bold", "Trebuchet MS", sans-serif;
@@ -4098,62 +4066,6 @@ body {
 
 
 
-.subtle-art-bullet-list {
-
-    list-style: none;
-
-    display: grid;
-
-    gap: 10px;
-
-}
-
-
-
-.subtle-art-bullet-list li {
-
-    position: relative;
-
-    padding: 12px 15px 12px 32px;
-
-    border-radius: 10px;
-
-    border: 1px solid rgba(255, 40, 40, .25);
-
-    background: rgba(35, 0, 0, .32);
-
-    color: #e6dddd;
-
-    font-size: clamp(12.5px, 2vw, 14px);
-
-    line-height: 1.75;
-
-    letter-spacing: .45px;
-
-}
-
-
-
-.subtle-art-bullet-list li::before {
-
-    content: "▸";
-
-    position: absolute;
-
-    left: 13px;
-
-    top: 11px;
-
-    color: #ff3b3b;
-
-    font-size: 14px;
-
-    text-shadow: 0 0 8px red;
-
-}
-
-
-
 .subtle-art-prose {
 
     padding: 18px 20px;
@@ -4233,6 +4145,40 @@ body {
     letter-spacing: .7px;
 
     text-shadow: 0 0 12px rgba(255, 0, 0, .45);
+
+}
+
+
+
+.subtle-art-signature-area {
+
+    margin-top: 30px;
+
+    padding-top: 18px;
+
+    text-align: right;
+
+}
+
+
+
+.subtle-art-signature-name {
+
+    display: inline-block;
+
+    font-family: "Georgia", "Times New Roman", serif;
+
+    font-style: italic;
+
+    font-size: clamp(20px, 3.6vw, 26px);
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    color: #ff8a8a;
+
+    text-shadow: 0 0 12px rgba(255, 0, 0, .55);
 
 }
 
@@ -4350,7 +4296,7 @@ body {
 
 
 
-/* BOX 5 (LAST) WRAPPER + WAG.GIF FULL-FIT BUTTON + HIDDEN SPAM BAR BELOW IT */
+/* BOX 5 (LAST) WRAPPER + SPAM BAR ABOVE IT + WAG.GIF FULL-FIT BUTTON */
 
 .hub-demon-slot {
 
@@ -4522,7 +4468,7 @@ body {
 
 
 
-/* Progress bar below scary button (hidden until first click on the scary button) */
+/* Progress bar above scary button (hidden until first click on the scary button) */
 
 .demon-spam-bar-wrap {
 
@@ -6062,7 +6008,7 @@ body {
 
 
 
-<!-- PORTAL HUB SCREEN (5 BUTTONS IN JINRO'S WORLD - ALL CAPSLOCK) -->
+<!-- PORTAL HUB SCREEN (5 BUTTONS IN MY DOMAIN - ALL CAPSLOCK) -->
 
 <div id="portalHubScreen">
 
@@ -6070,9 +6016,7 @@ body {
 
     <div class="hub-inner">
 
-        <div class="hub-kicker">// WELCOME XIAO // CHOOSE YOUR SPACE //</div>
-
-        <h2 class="hub-title">JINRO'S WORLD</h2>
+        <h2 class="hub-title">MY DOMAIN</h2>
 
         <div class="hub-grid">
 
@@ -6134,17 +6078,17 @@ body {
 
 
 
-            <!-- 5. LAST: SCARY BUTTON -->
+            <!-- 5. LAST: SPAM BAR ON TOP + SCARY BUTTON -->
 
             <div class="hub-demon-slot">
-
-                <button id="hubScarySpamBtn" class="hub-demon-door" type="button" aria-label="UNLABELED DOORWAY" onclick="handleScaryDoorSpamClick()"></button>
 
                 <div id="demonSpamBarWrap" class="demon-spam-bar-wrap" aria-hidden="true">
 
                     <div id="demonSpamBarFill" class="demon-spam-bar-fill"></div>
 
                 </div>
+
+                <button id="hubScarySpamBtn" class="hub-demon-door" type="button" aria-label="UNLABELED DOORWAY" onclick="handleScaryDoorSpamClick()"></button>
 
             </div>
 
@@ -6171,8 +6115,6 @@ body {
         </div>
 
 
-
-        <div class="subtle-art-kicker">// BOOK REFLECTION // JINRO'S NOTES //</div>
 
         <h1 class="subtle-art-title">THE SUBTLE ART OF NOT GIVING A F*CK</h1>
 
@@ -6234,30 +6176,6 @@ body {
 
         <div class="subtle-art-section">
 
-            <h2 class="subtle-art-heading">WHAT I STILL NEED TO LEARN</h2>
-
-            <ul class="subtle-art-bullet-list">
-
-                <li>HOW TO MANAGE MY EMOTIONS INSTEAD OF REACTING IMMEDIATELY.</li>
-
-                <li>HOW TO ACCEPT CRITICISM WITHOUT TAKING EVERYTHING PERSONALLY.</li>
-
-                <li>HOW TO BECOME COMFORTABLE WITH UNCERTAINTY.</li>
-
-                <li>HOW TO SET BOUNDARIES WITHOUT FEELING GUILTY.</li>
-
-                <li>HOW TO STAY CONSISTENT WITH THE VALUES I BELIEVE IN.</li>
-
-                <li>HOW TO ACCEPT FAILURE WITHOUT LOSING CONFIDENCE IN MYSELF.</li>
-
-            </ul>
-
-        </div>
-
-
-
-        <div class="subtle-art-section">
-
             <h2 class="subtle-art-heading">LOOKING FORWARD: APPLYING IT TO MYSELF</h2>
 
             <div class="subtle-art-prose">
@@ -6291,6 +6209,12 @@ body {
                 <p>I AM SIMPLY DOCUMENTING WHAT I HAVE LEARNED, WHAT I STILL NEED TO UNDERSTAND, AND THE KIND OF PERSON I WANT TO BECOME.</p>
 
                 <p class="subtle-art-highlight">GROWTH IS NOT ABOUT KNOWING EVERYTHING. IT'S ABOUT BEING HUMBLE ENOUGH TO RECOGNIZE THAT THERE IS ALWAYS SOMETHING MORE TO LEARN.</p>
+
+                <div class="subtle-art-signature-area">
+
+                    <span class="subtle-art-signature-name">JINRO :)</span>
+
+                </div>
 
             </div>
 
@@ -6468,7 +6392,7 @@ body {
 
 
 
-            <p>IN SHORT, HE IS FACING A HEAVY PERSONAL STRUGGLE THAT MAY TAKE A LONG TIME TO OVERCOME. HE EXPERIENCES CONSTANT WORRY, OVERTHINKING, ANXIETY, EMOTIONAL NUMBNESS, AND A DEEP DESIRE FOR REVENGE. FOR NOW, HE CONTINUES GOING TO WORK WHILE TRYING TO RECOVER AND MAKE SENSE OF WHAT IS HAPPENING INSIDE HIM. HE UNDERSTANDS THAT HIS CHOICES COULD CARRY SERIOUS CONSEQUENCES, HE KNOWS THAT ALL HIS PLANS HAVE A CONSEQUENCE, AND HE ALSO KNOWS WHAT HE IS DOING..</p>
+            <p>IN SHORT, HE IS FACING A HEAVY PERSONAL STRGLE THAT MAY TAKE A LONG TIME TO OVERCOME. HE EXPERIENCES CONSTANT WORRY, OVERTHINKING, ANXIETY, EMOTIONAL NUMBNESS, AND A DEEP DESIRE FOR REVENGE. FOR NOW, HE CONTINUES GOING TO WORK WHILE TRYING TO RECOVER AND MAKE SENSE OF WHAT IS HAPPENING INSIDE HIM. HE UNDERSTANDS THAT HIS CHOICES COULD CARRY SERIOUS CONSEQUENCES, HE KNOWS THAT ALL HIS PLANS HAVE A CONSEQUENCE, AND HE ALSO KNOWS WHAT HE IS DOING..</p>
 
         </div>
 
@@ -8108,7 +8032,7 @@ function pauseAbyssFeedVideos() {
 
 
 
-/* SCARY BUTTON SPAM MECHANIC (85 CLICKS, NO CLUE, BAR BELOW BUTTON, INCREASING VIBRATION, WHY.MP3 AT >= 50%) */
+/* SCARY BUTTON SPAM MECHANIC (85 CLICKS, NO CLUE, BAR ABOVE BUTTON, INCREASING VIBRATION, WHY.MP3 AT >= 50%) */
 
 const SCARY_DOOR_TARGET_CLICKS = 85;
 
