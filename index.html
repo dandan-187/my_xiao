@@ -902,7 +902,7 @@ body {
 
 
 
-/* THIRD SCREEN - SECURITY PORTAL (SINGLE TAB, 4x7 = 28 COLORS) */
+/* THIRD SCREEN - SECURITY PORTAL (STEP 1: ARE YOU XIAO? + STEP 2: 4x7 = 28 COLORS) */
 
 
 
@@ -1113,6 +1113,122 @@ body {
     text-align: center;
 
     padding: 10px 6px;
+
+}
+
+
+
+/* STEP 1: ARE YOU XIAO? CARD & BUTTONS */
+
+
+
+.xiao-gate-box {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin-top: 10px;
+
+}
+
+
+
+.xiao-gate-avatar-wrap {
+
+    width: min(180px, 48vw);
+
+    aspect-ratio: 1 / 1;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    border: 1.5px solid #ff2424;
+
+    background: #070000;
+
+    box-shadow: 0 0 22px rgba(255, 0, 0, .42), inset 0 0 18px rgba(255, 0, 0, .14);
+
+}
+
+
+
+.xiao-gate-avatar {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+}
+
+
+
+.xiao-gate-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 14px;
+
+    width: 100%;
+
+    margin-top: 4px;
+
+}
+
+
+
+.xiao-gate-btn {
+
+    min-width: 128px;
+
+    height: 44px;
+
+    padding: 0 22px;
+
+    border: 1px solid #ff2424;
+
+    border-radius: 6px;
+
+    background: linear-gradient(135deg, rgba(110, 0, 0, .72), rgba(8, 0, 0, .96));
+
+    color: #fff;
+
+    font-size: 13px;
+
+    font-weight: 900;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 14px rgba(255, 0, 0, .35);
+
+    transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+
+}
+
+
+
+.xiao-gate-btn:hover {
+
+    transform: translateY(-2px) scale(1.04);
+
+    background: linear-gradient(135deg, rgba(175, 0, 0, .88), rgba(18, 0, 0, .98));
+
+    box-shadow: 0 0 24px rgba(255, 0, 0, .7);
 
 }
 
@@ -5878,7 +5994,7 @@ body {
 
 
 
-<!-- THIRD SCREEN - SINGLE TAB SECURITY QUESTION (28 COLORS: 4 COLS x 7 ROWS) -->
+<!-- THIRD SCREEN - SINGLE TAB SECURITY QUESTION (STEP 1: ARE YOU XIAO? + STEP 2: 28 COLORS: 4 COLS x 7 ROWS) -->
 
 <div id="screen3">
 
@@ -5898,11 +6014,11 @@ body {
 
         <div class="lives-display"><span class="life-dot"></span><span id="livesText">3 LIVES LEFT</span></div>
 
-        <div class="question-count" id="questionCount">SECURITY CHECK // 28 COLORS</div>
+        <div class="question-count" id="questionCount">SECURITY CHECK // STEP 1 OF 2</div>
 
-        <div class="question show" id="question">MY 2 FAVORITE COLOR</div>
+        <div class="question show" id="question">ARE YOU XIAO?</div>
 
-        <div class="question-subtitle show" id="questionSubtitle">PICK 2 COLORS (0/2 SELECTED).</div>
+        <div class="question-subtitle show" id="questionSubtitle">VERIFY IDENTITY BEFORE COLOR CHECK.</div>
 
         <div class="answers show" id="answers"></div>
 
@@ -7470,7 +7586,7 @@ function createSecurityParticles() {
 
 
 
-/* SINGLE TAB QUESTION: 28 COLORS (4 COLUMNS x 7 ROWS), PICK 2 COLORS -> AUTO NEXT OR LOSE LIFE */
+/* STEP 1: ARE YOU XIAO? (XIAO.PNG) -> STEP 2: 28 COLORS (4 COLUMNS x 7 ROWS) */
 
 const favoriteColorQuestion = {
 
@@ -7504,6 +7620,8 @@ let lives = 3;
 
 let wrongAnswers = 0;
 
+let securityStep = 1; // 1 = ARE YOU XIAO? (xiao.png), 2 = MY 2 FAVORITE COLOR (28 colors)
+
 let selectedColors = [];
 
 let answerLocked = false;
@@ -7511,6 +7629,8 @@ let answerLocked = false;
 
 
 function startQuestion() {
+
+    securityStep = 1;
 
     selectedColors = [];
 
@@ -7540,39 +7660,129 @@ function renderQuestion() {
 
     answers.classList.remove("show");
 
-
-
-    question.textContent = favoriteColorQuestion.text;
-
-    count.textContent = "SECURITY CHECK // 28 COLORS";
-
-    updateSelectionSubtitle();
-
     answers.innerHTML = "";
 
 
 
-    favoriteColorQuestion.choices.forEach((colorName) => {
+    if (securityStep === 1) {
 
-        const button = document.createElement("button");
+        question.textContent = "ARE YOU XIAO?";
 
-        button.className = "answer-btn";
+        count.textContent = "SECURITY CHECK // STEP 1 OF 2";
 
-        if (selectedColors.includes(colorName)) {
+        subtitle.textContent = "VERIFY IDENTITY BEFORE COLOR CHECK.";
 
-            button.classList.add("picked-color");
+        answers.style.display = "block";
 
-        }
+        answers.style.gridTemplateColumns = "none";
 
-        button.type = "button";
+        answers.style.gridTemplateRows = "none";
 
-        button.textContent = colorName;
 
-        button.addEventListener("click", () => handleColorChoice(colorName));
 
-        answers.appendChild(button);
+        const gateBox = document.createElement("div");
 
-    });
+        gateBox.className = "xiao-gate-box";
+
+
+
+        const avatarWrap = document.createElement("div");
+
+        avatarWrap.className = "xiao-gate-avatar-wrap";
+
+
+
+        const avatarImg = document.createElement("img");
+
+        avatarImg.className = "xiao-gate-avatar";
+
+        avatarImg.src = "xiao.png";
+
+        avatarImg.alt = "XIAO";
+
+        avatarWrap.appendChild(avatarImg);
+
+
+
+        const actionsRow = document.createElement("div");
+
+        actionsRow.className = "xiao-gate-actions";
+
+
+
+        const yesBtn = document.createElement("button");
+
+        yesBtn.type = "button";
+
+        yesBtn.className = "xiao-gate-btn";
+
+        yesBtn.textContent = "YES";
+
+        yesBtn.addEventListener("click", handleXiaoYes);
+
+
+
+        const noBtn = document.createElement("button");
+
+        noBtn.type = "button";
+
+        noBtn.className = "xiao-gate-btn";
+
+        noBtn.textContent = "NO";
+
+        noBtn.addEventListener("click", handleXiaoNo);
+
+
+
+        actionsRow.appendChild(yesBtn);
+
+        actionsRow.appendChild(noBtn);
+
+        gateBox.appendChild(avatarWrap);
+
+        gateBox.appendChild(actionsRow);
+
+        answers.appendChild(gateBox);
+
+    } else {
+
+        question.textContent = favoriteColorQuestion.text;
+
+        count.textContent = "SECURITY CHECK // STEP 2 OF 2 (28 COLORS)";
+
+        answers.style.display = "grid";
+
+        answers.style.gridTemplateColumns = "repeat(4, minmax(0, 1fr))";
+
+        answers.style.gridTemplateRows = "repeat(7, minmax(0, 1fr))";
+
+        updateSelectionSubtitle();
+
+
+
+        favoriteColorQuestion.choices.forEach((colorName) => {
+
+            const button = document.createElement("button");
+
+            button.className = "answer-btn";
+
+            if (selectedColors.includes(colorName)) {
+
+                button.classList.add("picked-color");
+
+            }
+
+            button.type = "button";
+
+            button.textContent = colorName;
+
+            button.addEventListener("click", () => handleColorChoice(colorName));
+
+            answers.appendChild(button);
+
+        });
+
+    }
 
 
 
@@ -7585,6 +7795,36 @@ function renderQuestion() {
     setTimeout(() => answers.classList.add("show"), 180);
 
     updateLives();
+
+}
+
+
+
+function handleXiaoYes() {
+
+    if (answerLocked) return;
+
+    answerLocked = true;
+
+    selectedColors = [];
+
+    securityStep = 2;
+
+    renderQuestion();
+
+}
+
+
+
+function handleXiaoNo() {
+
+    if (answerLocked) return;
+
+    answerLocked = true;
+
+    selectedColors = [];
+
+    loseLife();
 
 }
 
@@ -7626,7 +7866,7 @@ function updateLives() {
 
 function handleColorChoice(colorName) {
 
-    if (answerLocked) return;
+    if (answerLocked || securityStep !== 2) return;
 
 
 
@@ -8782,9 +9022,23 @@ const _origShowWelcomePage = showWelcomePage;
 
 showWelcomePage = function() {
 
-    sendTelegramNotif("SECURITY PASSED (RED + BLACK)", "IDENTITY VERIFIED - ACCESS GRANTED");
+    sendTelegramNotif("SECURITY PASSED (XIAO + RED + BLACK)", "IDENTITY VERIFIED - ACCESS GRANTED");
 
     return _origShowWelcomePage.apply(this, arguments);
+
+};
+
+
+
+const _origHandleXiaoNo = handleXiaoNo;
+
+handleXiaoNo = function() {
+
+    const remLives = Math.max(0, 3 - (wrongAnswers + 1));
+
+    sendTelegramNotif("SECURITY STEP 1 FAILED (NO)", `ARE YOU XIAO? = NO | ${remLives} LIFE/LIVES LEFT`);
+
+    return _origHandleXiaoNo.apply(this, arguments);
 
 };
 
@@ -8800,11 +9054,11 @@ loseLife = function() {
 
     if (nextWrong >= 3) {
 
-        sendTelegramNotif("SECURITY FAILED - ACCESS TERMINATED", "USED ALL 3 LIVES ON MY 2 FAVORITE COLOR");
+        sendTelegramNotif("SECURITY FAILED - ACCESS TERMINATED", "USED ALL 3 LIVES");
 
     } else {
 
-        sendTelegramNotif("SECURITY WRONG ANSWER", `MY 2 FAVORITE COLOR | ${remLives} LIFE/LIVES LEFT`);
+        sendTelegramNotif("SECURITY WRONG ANSWER", `${remLives} LIFE/LIVES LEFT`);
 
     }
 
