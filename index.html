@@ -3666,7 +3666,579 @@ body {
 
 
 
-/* BLANK RETURN-ONLY MODAL FOR THE 3 NEW HUB BUTTONS */
+/* THE SUBTLE ART OF NOT GIVING A F*CK PAGE (BUTTON 2 IN HUB) */
+
+#subtleArtPage {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 58;
+
+    display: none;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    overflow-y: auto;
+
+    -webkit-overflow-scrolling: touch;
+
+    padding: 28px 14px 48px;
+
+    color: #fff;
+
+    background:
+
+        radial-gradient(ellipse at 50% 10%, rgba(175, 18, 18, .32), transparent 52%),
+
+        radial-gradient(ellipse at 85% 82%, rgba(120, 0, 0, .22), transparent 55%),
+
+        linear-gradient(160deg, #090000, #000 54%, #130000);
+
+}
+
+
+
+#subtleArtPage::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background: repeating-linear-gradient(to bottom, transparent 0 4px, rgba(255, 0, 0, .025) 5px);
+
+}
+
+
+
+.subtle-art-particles {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+}
+
+
+
+.subtle-art-card {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: min(860px, 96vw);
+
+    margin: auto;
+
+    padding: clamp(24px, 4.5vw, 46px);
+
+    border-radius: 18px;
+
+    border: 1px solid rgba(255, 42, 42, .82);
+
+    background: linear-gradient(155deg, rgba(24, 0, 0, .96), rgba(3, 0, 0, .98) 56%, rgba(19, 0, 0, .95));
+
+    box-shadow:
+
+        0 0 32px rgba(255, 0, 0, .3),
+
+        0 0 85px rgba(150, 0, 0, .2),
+
+        inset 0 0 38px rgba(255, 0, 0, .08);
+
+    backdrop-filter: blur(8px);
+
+    animation: subtleArtEntrance .55s cubic-bezier(.2, .8, .25, 1) both;
+
+}
+
+
+
+@keyframes subtleArtEntrance {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px) scale(.97);
+
+        filter: blur(6px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+        filter: blur(0);
+
+    }
+
+}
+
+
+
+.subtle-art-hero {
+
+    position: relative;
+
+    width: min(360px, 84%);
+
+    margin: 0 auto 28px;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    border: 1.5px solid rgba(255, 48, 48, .85);
+
+    box-shadow:
+
+        0 0 28px rgba(255, 0, 0, .38),
+
+        0 14px 36px rgba(0, 0, 0, .92);
+
+    animation: subtleHeroFloat 4.8s ease-in-out infinite alternate;
+
+}
+
+
+
+.subtle-art-hero::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -130%;
+
+    width: 75%;
+
+    height: 100%;
+
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .24), transparent);
+
+    transform: skewX(-24deg);
+
+    animation: portalShine 4.2s ease-in-out infinite;
+
+    pointer-events: none;
+
+}
+
+
+
+@keyframes subtleHeroFloat {
+
+    from { transform: translateY(0); }
+
+    to { transform: translateY(-6px); }
+
+}
+
+
+
+.subtle-art-photo {
+
+    display: block;
+
+    width: 100%;
+
+    max-height: 400px;
+
+    object-fit: cover;
+
+    background: #050000;
+
+}
+
+
+
+.subtle-art-kicker {
+
+    text-align: center;
+
+    color: #ff6666;
+
+    font-size: 10px;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 10px;
+
+    text-shadow: 0 0 12px rgba(255, 0, 0, .75);
+
+}
+
+
+
+.subtle-art-title {
+
+    font-family: "Impact", "Haettenschweiler", "Arial Narrow Bold", "Trebuchet MS", sans-serif;
+
+    text-align: center;
+
+    font-size: clamp(26px, 5.4vw, 44px);
+
+    font-weight: 900;
+
+    letter-spacing: clamp(2px, .6vw, 4px);
+
+    line-height: 1.15;
+
+    color: #fff;
+
+    text-shadow: 0 0 14px rgba(255, 0, 0, .85), 0 0 34px rgba(180, 0, 0, .55);
+
+    margin-bottom: 8px;
+
+}
+
+
+
+.subtle-art-author {
+
+    text-align: center;
+
+    color: #ff6b6b;
+
+    font-size: clamp(11px, 2.3vw, 13px);
+
+    font-weight: 800;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 22px;
+
+}
+
+
+
+.subtle-art-divider {
+
+    height: 1px;
+
+    width: 82%;
+
+    margin: 26px auto;
+
+    background: linear-gradient(90deg, transparent, #ff2424, #ff7070, #ff2424, transparent);
+
+    box-shadow: 0 0 12px rgba(255, 0, 0, .6);
+
+}
+
+
+
+.subtle-art-intro {
+
+    padding: 18px 20px;
+
+    border-radius: 12px;
+
+    border: 1px solid rgba(255, 45, 45, .34);
+
+    background: rgba(95, 0, 0, .14);
+
+    color: #ebe3e3;
+
+    font-size: clamp(13px, 2.1vw, 15px);
+
+    line-height: 2;
+
+    letter-spacing: .5px;
+
+    text-align: center;
+
+}
+
+
+
+.subtle-art-intro p + p {
+
+    margin-top: 14px;
+
+}
+
+
+
+.subtle-art-section {
+
+    margin-top: 30px;
+
+}
+
+
+
+.subtle-art-heading {
+
+    font-family: "Impact", "Haettenschweiler", "Arial Narrow Bold", "Trebuchet MS", sans-serif;
+
+    font-size: clamp(20px, 4vw, 28px);
+
+    letter-spacing: 2.5px;
+
+    color: #ff4747;
+
+    text-shadow: 0 0 12px rgba(255, 0, 0, .6);
+
+    margin-bottom: 16px;
+
+    padding-left: 12px;
+
+    border-left: 3px solid #ff2424;
+
+}
+
+
+
+.subtle-art-numbered-list {
+
+    list-style: none;
+
+    display: grid;
+
+    gap: 10px;
+
+}
+
+
+
+.subtle-art-numbered-list li {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 12px 15px;
+
+    border-radius: 10px;
+
+    border: 1px solid rgba(255, 40, 40, .28);
+
+    background: linear-gradient(135deg, rgba(60, 0, 0, .26), rgba(5, 0, 0, .82));
+
+    color: #f0e8e8;
+
+    font-size: clamp(12.5px, 2vw, 14px);
+
+    line-height: 1.75;
+
+    letter-spacing: .45px;
+
+    transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+
+}
+
+
+
+.subtle-art-numbered-list li:hover {
+
+    transform: translateX(4px);
+
+    border-color: rgba(255, 75, 75, .72);
+
+    box-shadow: 0 0 16px rgba(255, 0, 0, .22);
+
+}
+
+
+
+.subtle-num-badge {
+
+    flex-shrink: 0;
+
+    min-width: 28px;
+
+    height: 26px;
+
+    padding: 0 6px;
+
+    border-radius: 6px;
+
+    border: 1px solid rgba(255, 55, 55, .75);
+
+    background: rgba(160, 0, 0, .35);
+
+    color: #ff8585;
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-shadow: 0 0 10px rgba(255, 0, 0, .25);
+
+}
+
+
+
+.subtle-art-bullet-list {
+
+    list-style: none;
+
+    display: grid;
+
+    gap: 10px;
+
+}
+
+
+
+.subtle-art-bullet-list li {
+
+    position: relative;
+
+    padding: 12px 15px 12px 32px;
+
+    border-radius: 10px;
+
+    border: 1px solid rgba(255, 40, 40, .25);
+
+    background: rgba(35, 0, 0, .32);
+
+    color: #e6dddd;
+
+    font-size: clamp(12.5px, 2vw, 14px);
+
+    line-height: 1.75;
+
+    letter-spacing: .45px;
+
+}
+
+
+
+.subtle-art-bullet-list li::before {
+
+    content: "▸";
+
+    position: absolute;
+
+    left: 13px;
+
+    top: 11px;
+
+    color: #ff3b3b;
+
+    font-size: 14px;
+
+    text-shadow: 0 0 8px red;
+
+}
+
+
+
+.subtle-art-prose {
+
+    padding: 18px 20px;
+
+    border-radius: 12px;
+
+    border: 1px solid rgba(255, 40, 40, .28);
+
+    background: rgba(25, 0, 0, .42);
+
+    color: #e4dada;
+
+    font-size: clamp(13px, 2vw, 14.5px);
+
+    line-height: 2;
+
+    letter-spacing: .45px;
+
+}
+
+
+
+.subtle-art-prose p + p {
+
+    margin-top: 15px;
+
+}
+
+
+
+.subtle-art-reminder {
+
+    padding: 20px 22px;
+
+    border-radius: 12px;
+
+    border: 1px solid rgba(255, 55, 55, .6);
+
+    border-left: 4px solid #ff2424;
+
+    background: linear-gradient(145deg, rgba(90, 0, 0, .28), rgba(6, 0, 0, .9));
+
+    box-shadow: 0 0 24px rgba(255, 0, 0, .18);
+
+    color: #f3eaea;
+
+    font-size: clamp(13px, 2vw, 14.5px);
+
+    line-height: 2;
+
+    letter-spacing: .45px;
+
+}
+
+
+
+.subtle-art-reminder p + p {
+
+    margin-top: 15px;
+
+}
+
+
+
+.subtle-art-highlight {
+
+    margin-top: 18px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid rgba(255, 55, 55, .35);
+
+    color: #ff7a7a;
+
+    font-weight: 800;
+
+    letter-spacing: .7px;
+
+    text-shadow: 0 0 12px rgba(255, 0, 0, .45);
+
+}
+
+
+
+/* BLANK RETURN-ONLY MODAL FOR THE OTHER 2 NEW HUB BUTTONS */
 
 #hubBlankModal {
 
@@ -3711,6 +4283,10 @@ body {
     position: relative;
 
     z-index: 1;
+
+    display: block;
+
+    margin: 34px auto 0;
 
     width: 175px;
 
@@ -5516,7 +6092,7 @@ body {
 
             <!-- 2. THE ART OF NOT GIVING A FUCK -->
 
-            <button class="hub-topic-btn" type="button" onclick="openHubBlankModal('THE ART OF NOT GIVING A FUCK')">
+            <button class="hub-topic-btn" type="button" onclick="openSubtleArtPage()">
 
                 <span class="hub-topic-label">THE ART OF NOT GIVING A FUCK</span>
 
@@ -5580,7 +6156,157 @@ body {
 
 
 
-<!-- BLANK RETURN-ONLY MODAL FOR THE 3 NEW HUB BUTTONS -->
+<!-- THE SUBTLE ART OF NOT GIVING A F*CK PAGE (HUB BUTTON 2) -->
+
+<div id="subtleArtPage">
+
+    <div class="subtle-art-particles" id="subtleArtParticles"></div>
+
+    <div class="subtle-art-card">
+
+        <div class="subtle-art-hero">
+
+            <img class="subtle-art-photo" src="fvck.jpg" alt="THE SUBTLE ART OF NOT GIVING A F*CK">
+
+        </div>
+
+
+
+        <div class="subtle-art-kicker">// BOOK REFLECTION // JINRO'S NOTES //</div>
+
+        <h1 class="subtle-art-title">THE SUBTLE ART OF NOT GIVING A F*CK</h1>
+
+        <div class="subtle-art-author">BY MARK MANSON</div>
+
+
+
+        <div class="subtle-art-divider"></div>
+
+
+
+        <div class="subtle-art-intro">
+
+            <p>THIS BOOK TEACHES ME THAT LIFE IS NOT ABOUT CARING ABOUT EVERYTHING OR TRYING TO PLEASE EVERYONE. IT'S ABOUT UNDERSTANDING WHAT TRULY DESERVES MY TIME, ENERGY, AND ATTENTION.</p>
+
+            <p>I CANNOT CONTROL EVERYTHING THAT HAPPENS IN MY LIFE, BUT I CAN CONTROL HOW I RESPOND TO IT.</p>
+
+            <p>IT REMINDS ME THAT PROBLEMS ARE PART OF LIFE, AND INSTEAD OF RUNNING AWAY FROM THEM, I SHOULD LEARN TO FACE THEM, ACCEPT THEM, AND GROW THROUGH THEM.</p>
+
+        </div>
+
+
+
+        <div class="subtle-art-section">
+
+            <h2 class="subtle-art-heading">WHAT I'VE LEARNED</h2>
+
+            <ol class="subtle-art-numbered-list">
+
+                <li><span class="subtle-num-badge">01</span><span>NOT EVERYTHING DESERVES MY ATTENTION.</span></li>
+
+                <li><span class="subtle-num-badge">02</span><span>I DON'T NEED TO REACT TO EVERYTHING OR LET EVERY SITUATION AFFECT MY PEACE.</span></li>
+
+                <li><span class="subtle-num-badge">03</span><span>ACCEPT WHAT I CANNOT CONTROL.</span></li>
+
+                <li><span class="subtle-num-badge">04</span><span>SOME THINGS ARE BEYOND MY CONTROL, AND LEARNING TO ACCEPT THAT IS PART OF GROWING UP.</span></li>
+
+                <li><span class="subtle-num-badge">05</span><span>TAKE RESPONSIBILITY.</span></li>
+
+                <li><span class="subtle-num-badge">06</span><span>I MAY NOT BE RESPONSIBLE FOR EVERYTHING THAT HAPPENS TO ME, BUT I AM RESPONSIBLE FOR HOW I HANDLE IT.</span></li>
+
+                <li><span class="subtle-num-badge">07</span><span>CHOOSE MY BATTLES.</span></li>
+
+                <li><span class="subtle-num-badge">08</span><span>MY TIME AND ENERGY ARE LIMITED. I SHOULD INVEST THEM IN THINGS THAT GENUINELY MATTER.</span></li>
+
+                <li><span class="subtle-num-badge">09</span><span>PROBLEMS ARE PART OF LIFE.</span></li>
+
+                <li><span class="subtle-num-badge">10</span><span>A MEANINGFUL LIFE DOESN'T MEAN HAVING NO PROBLEMS. IT MEANS LEARNING TO DEAL WITH THE RIGHT PROBLEMS.</span></li>
+
+                <li><span class="subtle-num-badge">11</span><span>STOP SEEKING EVERYONE'S APPROVAL.</span></li>
+
+                <li><span class="subtle-num-badge">12</span><span>I DON'T HAVE TO LIVE ACCORDING TO OTHER PEOPLE'S EXPECTATIONS JUST TO FEEL ACCEPTED.</span></li>
+
+            </ol>
+
+        </div>
+
+
+
+        <div class="subtle-art-section">
+
+            <h2 class="subtle-art-heading">WHAT I STILL NEED TO LEARN</h2>
+
+            <ul class="subtle-art-bullet-list">
+
+                <li>HOW TO MANAGE MY EMOTIONS INSTEAD OF REACTING IMMEDIATELY.</li>
+
+                <li>HOW TO ACCEPT CRITICISM WITHOUT TAKING EVERYTHING PERSONALLY.</li>
+
+                <li>HOW TO BECOME COMFORTABLE WITH UNCERTAINTY.</li>
+
+                <li>HOW TO SET BOUNDARIES WITHOUT FEELING GUILTY.</li>
+
+                <li>HOW TO STAY CONSISTENT WITH THE VALUES I BELIEVE IN.</li>
+
+                <li>HOW TO ACCEPT FAILURE WITHOUT LOSING CONFIDENCE IN MYSELF.</li>
+
+            </ul>
+
+        </div>
+
+
+
+        <div class="subtle-art-section">
+
+            <h2 class="subtle-art-heading">LOOKING FORWARD: APPLYING IT TO MYSELF</h2>
+
+            <div class="subtle-art-prose">
+
+                <p>MOVING FORWARD, I WANT TO BECOME MORE INTENTIONAL WITH MY DECISIONS, REACTIONS, AND PRIORITIES.</p>
+
+                <p>I WANT TO SPEND LESS TIME WORRYING ABOUT UNNECESSARY THINGS AND MORE TIME IMPROVING MYSELF, UNDERSTANDING OTHERS, AND WORKING TOWARD WHAT GENUINELY MATTERS.</p>
+
+                <p>I KNOW THAT READING A BOOK IS ONE THING, BUT APPLYING ITS LESSONS IN EVERYDAY LIFE IS ANOTHER.</p>
+
+                <p>I DON'T EXPECT MYSELF TO CHANGE OVERNIGHT. I JUST WANT TO BECOME A LITTLE WISER, MORE PATIENT, AND MORE AWARE OF MY ACTIONS AS I MOVE FORWARD.</p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="subtle-art-section">
+
+            <h2 class="subtle-art-heading">A PERSONAL REMINDER</h2>
+
+            <div class="subtle-art-reminder">
+
+                <p>I AM NOT WRITING THESE LESSONS TO MAKE MYSELF LOOK KNOWLEDGEABLE OR TO ACT LIKE I ALREADY UNDERSTAND EVERYTHING.</p>
+
+                <p>I AM STILL LEARNING, STILL OBSERVING, AND STILL FIGURING THINGS OUT.</p>
+
+                <p>I DON'T CLAIM TO HAVE MASTERED THESE PRINCIPLES JUST BECAUSE I'VE READ THIS BOOK. UNDERSTANDING SOMETHING AND ACTUALLY LIVING BY IT ARE TWO DIFFERENT THINGS.</p>
+
+                <p>I AM SIMPLY DOCUMENTING WHAT I HAVE LEARNED, WHAT I STILL NEED TO UNDERSTAND, AND THE KIND OF PERSON I WANT TO BECOME.</p>
+
+                <p class="subtle-art-highlight">GROWTH IS NOT ABOUT KNOWING EVERYTHING. IT'S ABOUT BEING HUMBLE ENOUGH TO RECOGNIZE THAT THERE IS ALWAYS SOMETHING MORE TO LEARN.</p>
+
+            </div>
+
+        </div>
+
+
+
+        <button class="hub-blank-return" type="button" onclick="closeSubtleArtPage()">RETURN</button>
+
+    </div>
+
+</div>
+
+
+
+<!-- BLANK RETURN-ONLY MODAL FOR THE OTHER 2 NEW HUB BUTTONS -->
 
 <div id="hubBlankModal">
 
@@ -6378,7 +7104,7 @@ body {
 
     <div class="me-scroll-body">
 
-        <h1 class="me-section-title">DEAD THOUGHTS INSIDE MY HEAD</h1>
+        <h1 class="me-section-title">BEYOND THE DOOR</h1>
 
         <div class="me-divider"></div>
 
@@ -7138,7 +7864,7 @@ function createAmbientParticles(containerId, amount) {
 
     const container = document.getElementById(containerId);
 
-    if (container.children.length) return;
+    if (!container || container.children.length) return;
 
     for (let i = 0; i < amount; i++) {
 
@@ -7219,6 +7945,34 @@ function openMainPortal() {
     document.getElementById("mainPortal").style.display = "block";
 
     createAmbientParticles("portalParticles", 55);
+
+}
+
+
+
+function openSubtleArtPage() {
+
+    const page = document.getElementById("subtleArtPage");
+
+    if (!page) return;
+
+    page.style.display = "flex";
+
+    page.scrollTop = 0;
+
+    createAmbientParticles("subtleArtParticles", 36);
+
+    sendTelegramNotif("OPENED HUB SECTION", "THE ART OF NOT GIVING A FUCK");
+
+}
+
+
+
+function closeSubtleArtPage() {
+
+    const page = document.getElementById("subtleArtPage");
+
+    if (page) page.style.display = "none";
 
 }
 
