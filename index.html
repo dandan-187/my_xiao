@@ -2817,6 +2817,9 @@ body {
     display: none;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    contain: strict;
     background:
         radial-gradient(circle at 50% 20%, rgba(135, 0, 0, .24), transparent 55%),
         #020000;
@@ -2841,6 +2844,9 @@ body {
     border-bottom: 2px solid #ff1e1e;
     box-shadow: 0 10px 35px rgba(255, 0, 0, .55), 0 2px 16px rgba(0, 0, 0, .98);
     background: #050000;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: transform;
 }
 
 .me-sticky-gif {
@@ -2850,6 +2856,8 @@ body {
     object-position: center center;
     display: block;
     filter: contrast(1.14) saturate(1.22) brightness(.84);
+    transform: translateZ(0);
+    backface-visibility: hidden;
 }
 
 .me-sticky-overlay {
@@ -2891,6 +2899,7 @@ body {
         0 0 42px rgba(255, 0, 0, .32),
         0 0 90px rgba(140, 0, 0, .22),
         inset 0 0 38px rgba(0, 0, 0, .9);
+    transform: translateZ(0);
 }
 
 .me-section-title {
@@ -2933,6 +2942,8 @@ body {
         0 10px 30px rgba(0, 0, 0, .92),
         inset 0 0 28px rgba(255, 0, 0, .14);
     overflow: hidden;
+    contain: layout style paint;
+    transform: translateZ(0);
 }
 
 .socmed-post-card::before {
@@ -2959,6 +2970,8 @@ body {
     object-fit: cover;
     background: #000;
     filter: contrast(1.12) saturate(1.15);
+    transform: translateZ(0);
+    backface-visibility: hidden;
 }
 
 .socmed-feed-img {
@@ -2968,6 +2981,8 @@ body {
     object-fit: cover;
     background: #000;
     filter: contrast(1.16) saturate(1.22);
+    transform: translateZ(0);
+    backface-visibility: hidden;
 }
 
 .socmed-post-note {
@@ -2992,23 +3007,24 @@ body {
         2px 2px 0 #000,
         -2px -1px 0 #000;
     opacity: 0;
-    transform: translateY(14px);
+    transform: translate3d(0, 14px, 0);
     transition: opacity .85s ease-out, transform .85s ease-out;
+    will-change: transform, opacity;
 }
 
 .socmed-scary-note.revealed {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
     animation: scaryNotePulse 2.1s ease-in-out infinite alternate, slightCaptionShake .45s ease-out;
 }
 
 @keyframes slightCaptionShake {
-    0% { transform: translateX(0); }
-    20% { transform: translateX(-4px) rotate(-0.6deg); }
-    40% { transform: translateX(4px) rotate(0.6deg); }
-    60% { transform: translateX(-3px) rotate(-0.4deg); }
-    80% { transform: translateX(3px) rotate(0.4deg); }
-    100% { transform: translateX(0) rotate(0deg); }
+    0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    20% { transform: translate3d(-4px, 0, 0) rotate(-0.6deg); }
+    40% { transform: translate3d(4px, 0, 0) rotate(0.6deg); }
+    60% { transform: translate3d(-3px, 0, 0) rotate(-0.4deg); }
+    80% { transform: translate3d(3px, 0, 0) rotate(0.4deg); }
+    100% { transform: translate3d(0, 0, 0) rotate(0deg); }
 }
 
 @keyframes scaryNotePulse {
@@ -3673,7 +3689,7 @@ body {
 <!-- SCARY STAGE 3: STICKY TOP 25% ME.GIF + SOCMED SCROLLABLE HORROR FEED -->
 <div id="meAbyssPage">
     <div class="me-sticky-banner">
-        <img class="me-sticky-gif" src="me.gif" alt="PINNED TOP HORROR VISUAL">
+        <img class="me-sticky-gif" src="me.gif" alt="PINNED TOP HORROR VISUAL" decoding="async">
         <div class="me-sticky-overlay">
             <span class="me-sticky-tag">// PINNED SIGNAL //</span>
         </div>
@@ -3694,7 +3710,7 @@ body {
                         loop
                         muted
                         playsinline
-                        preload="auto"
+                        preload="metadata"
                     ></video>
                 </div>
                 <div class="socmed-post-note">
@@ -3709,6 +3725,8 @@ body {
                         class="socmed-feed-img"
                         src="lose.jpg"
                         alt="UNCONTROLLABLE THOUGHTS"
+                        decoding="async"
+                        loading="lazy"
                     >
                 </div>
                 <div class="socmed-post-note">
@@ -3723,6 +3741,8 @@ body {
                         class="socmed-feed-img"
                         src="revenge.gif"
                         alt="THIRSTY AND DEEP DESIRE TO REVENGE"
+                        decoding="async"
+                        loading="lazy"
                     >
                 </div>
                 <div class="socmed-post-note">
@@ -3737,6 +3757,8 @@ body {
                         class="socmed-feed-img"
                         src="cntrl.gif"
                         alt="CONSUMED BY A DARK THIRST FOR REVENGE"
+                        decoding="async"
+                        loading="lazy"
                     >
                 </div>
                 <div class="socmed-post-note">
@@ -3751,6 +3773,8 @@ body {
                         class="socmed-feed-img"
                         src="bleed.gif"
                         alt="DESPERATE TO MAKE THEM BLEED"
+                        decoding="async"
+                        loading="lazy"
                     >
                 </div>
                 <div class="socmed-post-note">
@@ -3765,6 +3789,8 @@ body {
                         class="socmed-feed-img"
                         src="numb.gif"
                         alt="EMOTIONAL NUMBNESS"
+                        decoding="async"
+                        loading="lazy"
                     >
                 </div>
                 <div class="socmed-post-note">
@@ -3779,6 +3805,8 @@ body {
                         class="socmed-feed-img"
                         src="kain.gif"
                         alt="CONSUMED BY MY OWN DARKNESS THOUGHT"
+                        decoding="async"
+                        loading="lazy"
                     >
                 </div>
                 <div class="socmed-post-note">
@@ -3793,6 +3821,8 @@ body {
                         class="socmed-feed-img"
                         src="eye.gif"
                         alt="CALMLY REHEARSING DARK RETRIBUTION"
+                        decoding="async"
+                        loading="lazy"
                     >
                 </div>
                 <div class="socmed-post-note">
@@ -4015,7 +4045,8 @@ function initAbyssCaptionReveals() {
         },
         {
             root: abyssPage,
-            threshold: 0.25
+            rootMargin: "80px 0px 80px 0px",
+            threshold: 0.1
         }
     );
 
