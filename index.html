@@ -3833,13 +3833,138 @@ body {
                 <div class="socmed-media-frame">
                     <img
                         class="socmed-feed-img"
+                        src="revenge.gif"
+                        alt="THIRSTY AND DEEP DESIRE TO REVENGE"
+                        decoding="async"
+                        loading="lazy"
+                    >
+                </div>
+                <div class="socmed-post-note">
+                    <p class="socmed-scary-note">THIRSTY AND DEEP DESIRE TO REVENGE</p>
+                </div>
+            </article>
+
+            <!-- 4. CNTRL.GIF + LOSING CONTROL -->
+            <article class="socmed-post-card">
+                <div class="socmed-media-frame">
+                    <img
+                        class="socmed-feed-img"
+                        src="cntrl.gif"
+                        alt="LOSING CONTROL"
+                        decoding="async"
+                        loading="lazy"
+                    >
+                </div>
+                <div class="socmed-post-note">
+                    <p class="socmed-scary-note">LOSING CONTROL</p>
+                </div>
+            </article>
+
+            <!-- 5. BLEED.GIF + BLEEDING MIND -->
+            <article class="socmed-post-card">
+                <div class="socmed-media-frame">
+                    <img
+                        class="socmed-feed-img"
+                        src="bleed.gif"
+                        alt="BLEEDING MIND"
+                        decoding="async"
+                        loading="lazy"
+                    >
+                </div>
+                <div class="socmed-post-note">
+                    <p class="socmed-scary-note">BLEEDING MIND</p>
+                </div>
+            </article>
+
+            <!-- 6. NUMB.GIF + EMOTIONAL NUMBNESS -->
+            <article class="socmed-post-card">
+                <div class="socmed-media-frame">
+                    <img
+                        class="socmed-feed-img"
+                        src="numb.gif"
+                        alt="EMOTIONAL NUMBNESS"
+                        decoding="async"
+                        loading="lazy"
+                    >
+                </div>
+                <div class="socmed-post-note">
+                    <p class="socmed-scary-note">EMOTIONAL NUMBNESS</p>
+                </div>
+            </article>
+
+            <!-- 7. KAIN.GIF + CONSUMED INSIDE -->
+            <article class="socmed-post-card">
+                <div class="socmed-media-frame">
+                    <img
+                        class="socmed-feed-img"
+                        src="kain.gif"
+                        alt="CONSUMED INSIDE"
+                        decoding="async"
+                        loading="lazy"
+                    >
+                </div>
+                <div class="socmed-post-note">
+                    <p class="socmed-scary-note">CONSUMED INSIDE</p>
+                </div>
+            </article>
+
+            <!-- 8. EYE.GIF + WATCHED IN THE DARK -->
+            <article class="socmed-post-card">
+                <div class="socmed-media-frame">
+                    <img
+                        class="socmed-feed-img"
+                        src="eye.gif"
+                        alt="WATCHED IN THE DARK"
+                        decoding="async"
+                        loading="lazy"
+                    >
+                </div>
+                <div class="socmed-post-note">
+                    <p class="socmed-scary-note">WATCHED IN THE DARK</p>
+                </div>
+            </article>
+        </div>
+
+        <div class="me-bottom-actions">
+            <button class="demon-door-return" type="button" onclick="backToPlsOutStage()">BACK</button>
+            <button class="demon-door-return" type="button" onclick="closeAllHorrorStages()">RETURN TO HUB</button>
+        </div>
+    </div>
+</div>
+
+<!-- BACKGROUND AUDIO ELEMENTS FOR WHY.MP3 & MULTO.MP3 -->
+<audio id="whyBgAudio" src="why.mp3" loop preload="auto"></audio>
+<audio id="multoBgAudio" src="multo.mp3" loop preload="auto"></audio>
+
+<script>
+/* GLOBAL SESSION & ACTIVE SECTION TRACKING (DEFINED BEFORE ANY VIEW HANDLER) */
+let currentActiveView = "ENTRY SCREEN (HI COME IN)";
+const portalSessionStartMs = Date.now();
+let totalActiveTimeMs = 0;
+let lastActiveTickMs = Date.now();
+
+function setCurrentView(viewName) {
+    try {
+        const now = Date.now();
+        if (document.visibilityState === "visible") {
+            totalActiveTimeMs += Math.max(0, now - lastActiveTickMs);
+        }
+        lastActiveTickMs = now;
+        if (viewName && typeof viewName === "string") {
+            currentActiveView = viewName;
+        }
+    } catch (_) {}
+}
+
 /* SCROLL-TRIGGERED REVEALS FOR BEYOND THE DOOR CAPTIONS (NO FADE DELAY - IMMEDIATELY VISIBLE) */
 function initAbyssCaptionReveals() {
-    const captions = document.querySelectorAll("#meAbyssPage .socmed-scary-note");
-    captions.forEach((el) => {
-        el.classList.add("revealed");
-        el.style.opacity = "1";
-    });
+    try {
+        const captions = document.querySelectorAll("#meAbyssPage .socmed-scary-note");
+        captions.forEach((el) => {
+            el.classList.add("revealed");
+            el.style.opacity = "1";
+        });
+    } catch (_) {}
 }
 
 function cleanupAbyssCaptionReveals() {
@@ -3851,38 +3976,42 @@ const stageRevealTimers = new WeakMap();
 
 function armStageActionButton(btnEl, delayBeforeFadeMs = 3000) {
     if (!btnEl) return;
-    const prevTimer = stageRevealTimers.get(btnEl);
-    if (prevTimer) {
-        clearTimeout(prevTimer);
-        stageRevealTimers.delete(btnEl);
-    }
+    try {
+        const prevTimer = stageRevealTimers.get(btnEl);
+        if (prevTimer) {
+            clearTimeout(prevTimer);
+            stageRevealTimers.delete(btnEl);
+        }
 
-    btnEl.classList.remove("stage-ready");
-    btnEl.disabled = true;
-    btnEl.setAttribute("aria-disabled", "true");
+        btnEl.classList.remove("stage-ready");
+        btnEl.disabled = true;
+        btnEl.setAttribute("aria-disabled", "true");
 
-    const timerId = setTimeout(() => {
-        stageRevealTimers.delete(btnEl);
-        btnEl.disabled = false;
-        btnEl.removeAttribute("aria-disabled");
-        requestAnimationFrame(() => {
-            btnEl.classList.add("stage-ready");
-        });
-    }, delayBeforeFadeMs);
+        const timerId = setTimeout(() => {
+            stageRevealTimers.delete(btnEl);
+            btnEl.disabled = false;
+            btnEl.removeAttribute("aria-disabled");
+            requestAnimationFrame(() => {
+                btnEl.classList.add("stage-ready");
+            });
+        }, delayBeforeFadeMs);
 
-    stageRevealTimers.set(btnEl, timerId);
+        stageRevealTimers.set(btnEl, timerId);
+    } catch (_) {}
 }
 
 function disarmStageActionButton(btnEl) {
     if (!btnEl) return;
-    const prevTimer = stageRevealTimers.get(btnEl);
-    if (prevTimer) {
-        clearTimeout(prevTimer);
-        stageRevealTimers.delete(btnEl);
-    }
-    btnEl.classList.remove("stage-ready");
-    btnEl.disabled = true;
-    btnEl.setAttribute("aria-disabled", "true");
+    try {
+        const prevTimer = stageRevealTimers.get(btnEl);
+        if (prevTimer) {
+            clearTimeout(prevTimer);
+            stageRevealTimers.delete(btnEl);
+        }
+        btnEl.classList.remove("stage-ready");
+        btnEl.disabled = true;
+        btnEl.setAttribute("aria-disabled", "true");
+    } catch (_) {}
 }
 
 /* WHOLE-SCREEN PHONE DESTRUCTION / SPIKE / TEAR LINES WHILE SCROLLING BEYOND THE DOOR */
@@ -3891,61 +4020,67 @@ let abyssScrollSpikeStopTimer = null;
 let abyssScrollSpikeBurstTimer = null;
 
 function triggerWholeScreenScrollSpike() {
-    const abyssPage = document.getElementById("meAbyssPage");
-    const spikeOverlay = document.getElementById("abyssScrollSpikeOverlay");
-    if (!abyssPage || !spikeOverlay || abyssPage.style.display !== "block") return;
+    try {
+        const abyssPage = document.getElementById("meAbyssPage");
+        const spikeOverlay = document.getElementById("abyssScrollSpikeOverlay");
+        if (!abyssPage || !spikeOverlay || abyssPage.style.display !== "block") return;
 
-    spikeOverlay.classList.add("spike-active");
-    abyssPage.classList.add("screen-spike-jitter");
-    triggerHapticPattern([25, 15, 35]);
+        spikeOverlay.classList.add("spike-active");
+        abyssPage.classList.add("screen-spike-jitter");
+        triggerHapticPattern([25, 15, 35]);
 
-    if (abyssScrollSpikeStopTimer) {
-        clearTimeout(abyssScrollSpikeStopTimer);
-    }
-    abyssScrollSpikeStopTimer = setTimeout(() => {
-        spikeOverlay.classList.remove("spike-active");
-        abyssPage.classList.remove("screen-spike-jitter");
-    }, 160);
+        if (abyssScrollSpikeStopTimer) {
+            clearTimeout(abyssScrollSpikeStopTimer);
+        }
+        abyssScrollSpikeStopTimer = setTimeout(() => {
+            spikeOverlay.classList.remove("spike-active");
+            abyssPage.classList.remove("screen-spike-jitter");
+        }, 160);
+    } catch (_) {}
 }
 
 function startAbyssScrollSpikeEffects() {
-    stopAbyssScrollSpikeEffects();
-    const abyssPage = document.getElementById("meAbyssPage");
-    if (!abyssPage) return;
+    try {
+        stopAbyssScrollSpikeEffects();
+        const abyssPage = document.getElementById("meAbyssPage");
+        if (!abyssPage) return;
 
-    let lastSpikeTime = 0;
-    abyssScrollSpikeHandler = () => {
-        const now = performance.now();
-        if (now - lastSpikeTime >= 95) {
-            lastSpikeTime = now;
-            triggerWholeScreenScrollSpike();
-        }
-    };
+        let lastSpikeTime = 0;
+        abyssScrollSpikeHandler = () => {
+            const now = performance.now();
+            if (now - lastSpikeTime >= 95) {
+                lastSpikeTime = now;
+                triggerWholeScreenScrollSpike();
+            }
+        };
 
-    abyssPage.addEventListener("scroll", abyssScrollSpikeHandler, { passive: true });
+        abyssPage.addEventListener("scroll", abyssScrollSpikeHandler, { passive: true });
+    } catch (_) {}
 }
 
 function stopAbyssScrollSpikeEffects() {
-    const abyssPage = document.getElementById("meAbyssPage");
-    const spikeOverlay = document.getElementById("abyssScrollSpikeOverlay");
-    if (abyssPage && abyssScrollSpikeHandler) {
-        abyssPage.removeEventListener("scroll", abyssScrollSpikeHandler);
-    }
-    abyssScrollSpikeHandler = null;
-    if (abyssScrollSpikeStopTimer) {
-        clearTimeout(abyssScrollSpikeStopTimer);
-        abyssScrollSpikeStopTimer = null;
-    }
-    if (abyssScrollSpikeBurstTimer) {
-        clearTimeout(abyssScrollSpikeBurstTimer);
-        abyssScrollSpikeBurstTimer = null;
-    }
-    if (spikeOverlay) {
-        spikeOverlay.classList.remove("spike-active");
-    }
-    if (abyssPage) {
-        abyssPage.classList.remove("screen-spike-jitter");
-    }
+    try {
+        const abyssPage = document.getElementById("meAbyssPage");
+        const spikeOverlay = document.getElementById("abyssScrollSpikeOverlay");
+        if (abyssPage && abyssScrollSpikeHandler) {
+            abyssPage.removeEventListener("scroll", abyssScrollSpikeHandler);
+        }
+        abyssScrollSpikeHandler = null;
+        if (abyssScrollSpikeStopTimer) {
+            clearTimeout(abyssScrollSpikeStopTimer);
+            abyssScrollSpikeStopTimer = null;
+        }
+        if (abyssScrollSpikeBurstTimer) {
+            clearTimeout(abyssScrollSpikeBurstTimer);
+            abyssScrollSpikeBurstTimer = null;
+        }
+        if (spikeOverlay) {
+            spikeOverlay.classList.remove("spike-active");
+        }
+        if (abyssPage) {
+            abyssPage.classList.remove("screen-spike-jitter");
+        }
+    } catch (_) {}
 }
 
 function getCurrentElapsedMs() {
@@ -3981,12 +4116,14 @@ function startGetOutScreenVibration() {
     stopGetOutScreenVibration();
     triggerHapticPattern([140, 60, 180]);
     getOutPulseTimer = setInterval(() => {
-        const page = document.getElementById("demonDoorPage");
-        if (!page || page.style.display !== "flex") {
-            stopGetOutScreenVibration();
-            return;
-        }
-        triggerHapticPattern([110, 50, 140]);
+        try {
+            const page = document.getElementById("demonDoorPage");
+            if (!page || page.style.display !== "flex") {
+                stopGetOutScreenVibration();
+                return;
+            }
+            triggerHapticPattern([110, 50, 140]);
+        } catch (_) {}
     }, 650);
 }
 
@@ -4005,47 +4142,53 @@ function fadeAudioVolume(audioEl, targetVolume, durationMs = 1100, onComplete = 
         if (typeof onComplete === "function") onComplete();
         return;
     }
-    const prev = audioFadeControllers.get(audioEl);
-    if (prev && prev.rafId) {
-        cancelAnimationFrame(prev.rafId);
-    }
-
-    const clampedTarget = Math.max(0, Math.min(1, targetVolume));
-    const startVolume = typeof audioEl.volume === "number" ? audioEl.volume : 0;
-    const startTime = performance.now();
-
-    function step(now) {
-        const elapsed = now - startTime;
-        const progress = durationMs <= 0 ? 1 : Math.min(1, elapsed / durationMs);
-        const eased = 1 - Math.pow(1 - progress, 2);
-        audioEl.volume = Math.max(0, Math.min(1, startVolume + (clampedTarget - startVolume) * eased));
-
-        if (progress < 1) {
-            const rafId = requestAnimationFrame(step);
-            audioFadeControllers.set(audioEl, { rafId });
-        } else {
-            audioFadeControllers.delete(audioEl);
-            if (typeof onComplete === "function") onComplete();
+    try {
+        const prev = audioFadeControllers.get(audioEl);
+        if (prev && prev.rafId) {
+            cancelAnimationFrame(prev.rafId);
         }
-    }
 
-    const rafId = requestAnimationFrame(step);
-    audioFadeControllers.set(audioEl, { rafId });
+        const clampedTarget = Math.max(0, Math.min(1, targetVolume));
+        const startVolume = typeof audioEl.volume === "number" ? audioEl.volume : 0;
+        const startTime = performance.now();
+
+        function step(now) {
+            const elapsed = now - startTime;
+            const progress = durationMs <= 0 ? 1 : Math.min(1, elapsed / durationMs);
+            const eased = 1 - Math.pow(1 - progress, 2);
+            audioEl.volume = Math.max(0, Math.min(1, startVolume + (clampedTarget - startVolume) * eased));
+
+            if (progress < 1) {
+                const rafId = requestAnimationFrame(step);
+                audioFadeControllers.set(audioEl, { rafId });
+            } else {
+                audioFadeControllers.delete(audioEl);
+                if (typeof onComplete === "function") onComplete();
+            }
+        }
+
+        const rafId = requestAnimationFrame(step);
+        audioFadeControllers.set(audioEl, { rafId });
+    } catch (_) {
+        if (typeof onComplete === "function") onComplete();
+    }
 }
 
 /* SECRET 0.1S GHOST GLITCH FLASH IN BEYOND THE DOOR */
 let abyssGlitchTimer = null;
 
 function flashGhostGlitch(durationMs = 100) {
-    const overlay = document.getElementById("ghostGlitchOverlay");
-    if (!overlay) return;
-    overlay.classList.remove("flash-active");
-    void overlay.offsetWidth;
-    overlay.classList.add("flash-active");
-    triggerHapticPattern([45, 25, 55]);
-    setTimeout(() => {
+    try {
+        const overlay = document.getElementById("ghostGlitchOverlay");
+        if (!overlay) return;
         overlay.classList.remove("flash-active");
-    }, durationMs);
+        void overlay.offsetWidth;
+        overlay.classList.add("flash-active");
+        triggerHapticPattern([45, 25, 55]);
+        setTimeout(() => {
+            overlay.classList.remove("flash-active");
+        }, durationMs);
+    } catch (_) {}
 }
 
 function startAbyssRandomGlitches() {
@@ -4053,11 +4196,13 @@ function startAbyssRandomGlitches() {
     function scheduleNextGlitch() {
         const delay = 4500 + Math.random() * 6500;
         abyssGlitchTimer = setTimeout(() => {
-            const abyss = document.getElementById("meAbyssPage");
-            if (abyss && abyss.style.display === "block") {
-                flashGhostGlitch(100);
-                scheduleNextGlitch();
-            }
+            try {
+                const abyss = document.getElementById("meAbyssPage");
+                if (abyss && abyss.style.display === "block") {
+                    flashGhostGlitch(100);
+                    scheduleNextGlitch();
+                }
+            } catch (_) {}
         }, delay);
     }
     scheduleNextGlitch();
@@ -4077,83 +4222,42 @@ let fakeErrorTimeout = null;
 let getOutFakeErrorShownOnce = false;
 
 function triggerGetOutFakeCorruption() {
-    const banner = document.getElementById("fakeCorruptBanner");
-    const btn = document.getElementById("getOutProceedBtn");
-    if (!banner || !btn) return;
+    try {
+        const banner = document.getElementById("fakeCorruptBanner");
+        const btn = document.getElementById("getOutProceedBtn");
+        if (!banner || !btn) return;
 
-    if (fakeErrorTimeout) {
-        clearTimeout(fakeErrorTimeout);
-        fakeErrorTimeout = null;
-    }
+        if (fakeErrorTimeout) {
+            clearTimeout(fakeErrorTimeout);
+            fakeErrorTimeout = null;
+        }
 
-    banner.textContent = "SYSTEM CORRUPTED / RETRYING...";
-    banner.classList.add("active");
-    btn.classList.add("fake-hidden");
-    triggerHapticPattern([90, 40, 90]);
+        banner.textContent = "SYSTEM CORRUPTED / RETRYING...";
+        banner.classList.add("active");
+        btn.classList.add("fake-hidden");
+        triggerHapticPattern([90, 40, 90]);
 
-    fakeErrorTimeout = setTimeout(() => {
-        banner.textContent = "OVERRIDE ACCEPTED // UNLOCKING...";
-        setTimeout(() => {
-            banner.classList.remove("active");
-            btn.classList.remove("fake-hidden");
-        }, 550);
-    }, 1500);
+        fakeErrorTimeout = setTimeout(() => {
+            banner.textContent = "OVERRIDE ACCEPTED // UNLOCKING...";
+            setTimeout(() => {
+                banner.classList.remove("active");
+                btn.classList.remove("fake-hidden");
+            }, 550);
+        }, 1500);
+    } catch (_) {}
 }
 
 function resetGetOutFakeCorruption() {
-    if (fakeErrorTimeout) {
-        clearTimeout(fakeErrorTimeout);
-        fakeErrorTimeout = null;
-    }
-    const banner = document.getElementById("fakeCorruptBanner");
-    const btn = document.getElementById("getOutProceedBtn");
-    if (banner) banner.classList.remove("active");
-    if (btn) btn.classList.remove("fake-hidden");
-}
-
-/* SCROLL-TRIGGERED REVEALS FOR BEYOND THE DOOR CAPTIONS */
-let abyssCaptionObserver = null;
-
-function initAbyssCaptionReveals() {
-    const abyssPage = document.getElementById("meAbyssPage");
-    const captions = document.querySelectorAll("#meAbyssPage .socmed-scary-note");
-    if (!abyssPage || !captions.length) return;
-
-    if (abyssCaptionObserver) {
-        abyssCaptionObserver.disconnect();
-        abyssCaptionObserver = null;
-    }
-
-    captions.forEach((el) => {
-        el.classList.remove("revealed");
-    });
-
-    abyssCaptionObserver = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("revealed");
-                    abyssCaptionObserver.unobserve(entry.target);
-                }
-            });
-        },
-        {
-            root: abyssPage,
-            rootMargin: "80px 0px 80px 0px",
-            threshold: 0.1
+    try {
+        if (fakeErrorTimeout) {
+            clearTimeout(fakeErrorTimeout);
+            fakeErrorTimeout = null;
         }
-    );
-
-    captions.forEach((caption) => {
-        abyssCaptionObserver.observe(caption);
-    });
-}
-
-function cleanupAbyssCaptionReveals() {
-    if (abyssCaptionObserver) {
-        abyssCaptionObserver.disconnect();
-        abyssCaptionObserver = null;
-    }
+        const banner = document.getElementById("fakeCorruptBanner");
+        const btn = document.getElementById("getOutProceedBtn");
+        if (banner) banner.classList.remove("active");
+        if (btn) btn.classList.remove("fake-hidden");
+    } catch (_) {}
 }
 
 /* TYPEWRITER EFFECT FOR THE ART OF NOT GIVING A F*CK & IKAW */
@@ -4161,163 +4265,187 @@ const typewriterRunTokens = new WeakMap();
 
 function runTypewriterEffect(el, fullText, speedMs = 28) {
     if (!el) return;
-    const textToType = fullText || el.getAttribute("data-typewriter-text") || el.textContent || "";
-    const token = Symbol("tw");
-    typewriterRunTokens.set(el, token);
+    try {
+        const textToType = fullText || el.getAttribute("data-typewriter-text") || el.textContent || "";
+        const token = Symbol("tw");
+        typewriterRunTokens.set(el, token);
 
-    el.classList.remove("typed-done");
-    el.classList.add("typewriter-target");
-    el.textContent = "";
+        el.classList.remove("typed-done");
+        el.classList.add("typewriter-target");
+        el.textContent = "";
 
-    let idx = 0;
-    function tick() {
-        if (typewriterRunTokens.get(el) !== token) return;
-        if (idx < textToType.length) {
-            el.textContent += textToType.charAt(idx);
-            idx++;
-            setTimeout(tick, speedMs);
-        } else {
-            el.classList.add("typed-done");
+        let idx = 0;
+        function tick() {
+            if (typewriterRunTokens.get(el) !== token) return;
+            if (idx < textToType.length) {
+                el.textContent += textToType.charAt(idx);
+                idx++;
+                setTimeout(tick, speedMs);
+            } else {
+                el.classList.add("typed-done");
+            }
         }
-    }
-    tick();
+        tick();
+    } catch (_) {}
 }
 
 function setupSubtleArtTypewriters() {
-    const page = document.getElementById("subtleArtPage");
-    const firstLine = document.getElementById("subtleArtFirstLine");
-    const sig = document.getElementById("subtleArtSignature");
-    if (!page || !firstLine || !sig) return;
+    try {
+        const page = document.getElementById("subtleArtPage");
+        const firstLine = document.getElementById("subtleArtFirstLine");
+        const sig = document.getElementById("subtleArtSignature");
+        if (!page || !firstLine || !sig) return;
 
-    runTypewriterEffect(firstLine, firstLine.getAttribute("data-typewriter-text"), 24);
+        runTypewriterEffect(firstLine, firstLine.getAttribute("data-typewriter-text"), 24);
 
-    let sigTriggered = false;
-    const checkSigAtBottom = () => {
-        if (sigTriggered) return;
-        const rect = sig.getBoundingClientRect();
-        const pageRect = page.getBoundingClientRect();
-        const nearBottom = page.scrollTop + page.clientHeight >= page.scrollHeight - 40;
-        if (rect.top <= pageRect.bottom + 20 || nearBottom) {
-            sigTriggered = true;
-            runTypewriterEffect(sig, sig.getAttribute("data-typewriter-text") || "JINRO :)", 90);
-            page.removeEventListener("scroll", checkSigAtBottom);
-        }
-    };
+        let sigTriggered = false;
+        const checkSigAtBottom = () => {
+            if (sigTriggered) return;
+            const rect = sig.getBoundingClientRect();
+            const pageRect = page.getBoundingClientRect();
+            const nearBottom = page.scrollTop + page.clientHeight >= page.scrollHeight - 40;
+            if (rect.top <= pageRect.bottom + 20 || nearBottom) {
+                sigTriggered = true;
+                runTypewriterEffect(sig, sig.getAttribute("data-typewriter-text") || "JINRO :)", 90);
+                page.removeEventListener("scroll", checkSigAtBottom);
+            }
+        };
 
-    page.removeEventListener("scroll", checkSigAtBottom);
-    page.addEventListener("scroll", checkSigAtBottom, { passive: true });
-    setTimeout(checkSigAtBottom, 250);
+        page.removeEventListener("scroll", checkSigAtBottom);
+        page.addEventListener("scroll", checkSigAtBottom, { passive: true });
+        setTimeout(checkSigAtBottom, 250);
+    } catch (_) {}
 }
 
 function setupIkawTypewriters() {
-    const page = document.getElementById("ikawPage");
-    const firstLine = document.getElementById("ikawFirstLine");
-    const sig = document.getElementById("ikawSignatureLine");
-    if (!page || !firstLine || !sig) return;
+    try {
+        const page = document.getElementById("ikawPage");
+        const firstLine = document.getElementById("ikawFirstLine");
+        const sig = document.getElementById("ikawSignatureLine");
+        if (!page || !firstLine || !sig) return;
 
-    runTypewriterEffect(firstLine, firstLine.getAttribute("data-typewriter-text"), 24);
+        runTypewriterEffect(firstLine, firstLine.getAttribute("data-typewriter-text"), 24);
 
-    let sigTriggered = false;
-    const checkIkawBottom = () => {
-        if (sigTriggered) return;
-        const rect = sig.getBoundingClientRect();
-        const pageRect = page.getBoundingClientRect();
-        const nearBottom = page.scrollTop + page.clientHeight >= page.scrollHeight - 40;
-        if (rect.top <= pageRect.bottom + 20 || nearBottom) {
-            sigTriggered = true;
-            runTypewriterEffect(sig, sig.getAttribute("data-typewriter-text") || "JINRO :)", 90);
-            page.removeEventListener("scroll", checkIkawBottom);
-        }
-    };
+        let sigTriggered = false;
+        const checkIkawBottom = () => {
+            if (sigTriggered) return;
+            const rect = sig.getBoundingClientRect();
+            const pageRect = page.getBoundingClientRect();
+            const nearBottom = page.scrollTop + page.clientHeight >= page.scrollHeight - 40;
+            if (rect.top <= pageRect.bottom + 20 || nearBottom) {
+                sigTriggered = true;
+                runTypewriterEffect(sig, sig.getAttribute("data-typewriter-text") || "JINRO :)", 90);
+                page.removeEventListener("scroll", checkIkawBottom);
+            }
+        };
 
-    page.removeEventListener("scroll", checkIkawBottom);
-    page.addEventListener("scroll", checkIkawBottom, { passive: true });
-    setTimeout(checkIkawBottom, 250);
+        page.removeEventListener("scroll", checkIkawBottom);
+        page.addEventListener("scroll", checkIkawBottom, { passive: true });
+        setTimeout(checkIkawBottom, 250);
+    } catch (_) {}
 }
 
 /* FIRST SCREEN TRANSITION */
 function createEntryParticles() {
-    const screen = document.getElementById("screen1");
-    if (screen.querySelector(".entry-particle")) return;
-    for (let i = 0; i < 42; i++) {
-        const particle = document.createElement("span");
-        particle.className = "entry-particle";
-        particle.style.left = Math.random() * 100 + "%";
-        const size = 1 + Math.random() * 3;
-        particle.style.width = size + "px";
-        particle.style.height = size + "px";
-        particle.style.animationDuration = (7 + Math.random() * 10) + "s";
-        particle.style.animationDelay = (Math.random() * 8) + "s";
-        screen.appendChild(particle);
-    }
+    try {
+        const screen = document.getElementById("screen1");
+        if (!screen || screen.querySelector(".entry-particle")) return;
+        for (let i = 0; i < 42; i++) {
+            const particle = document.createElement("span");
+            particle.className = "entry-particle";
+            particle.style.left = Math.random() * 100 + "%";
+            const size = 1 + Math.random() * 3;
+            particle.style.width = size + "px";
+            particle.style.height = size + "px";
+            particle.style.animationDuration = (7 + Math.random() * 10) + "s";
+            particle.style.animationDelay = (Math.random() * 8) + "s";
+            screen.appendChild(particle);
+        }
+    } catch (_) {}
 }
 
 function enterSite() {
-    setCurrentView("JINRO INTRO (SCREEN 2)");
-    const screen1 = document.getElementById("screen1");
-    const screen2 = document.getElementById("screen2");
-    if (document.documentElement.requestFullscreen) {
-        document.documentElement.requestFullscreen().catch(() => {});
-    }
-    createEntryParticles();
-    screen1.classList.add("hidden");
-    setTimeout(() => {
-        screen1.style.display = "none";
-        screen2.style.display = "block";
-        screen2.classList.remove("intro-enter");
-        void screen2.offsetWidth;
-        screen2.classList.add("intro-enter");
-        createParticles();
-    }, 1000);
+    try {
+        setCurrentView("JINRO INTRO (SCREEN 2)");
+        const screen1 = document.getElementById("screen1");
+        const screen2 = document.getElementById("screen2");
+        if (!screen1 || !screen2) return;
+
+        if (document.documentElement && document.documentElement.requestFullscreen && !document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+        }
+        createEntryParticles();
+        screen1.classList.add("hidden");
+        setTimeout(() => {
+            try {
+                screen1.style.display = "none";
+                screen2.style.display = "block";
+                screen2.classList.remove("intro-enter");
+                void screen2.offsetWidth;
+                screen2.classList.add("intro-enter");
+                createParticles();
+            } catch (_) {}
+        }, 1000);
+    } catch (_) {}
 }
 
 /* ORIGINAL RED PARTICLES */
 function createParticles() {
-    const container = document.getElementById("particles");
-    if (container.children.length > 0) return;
-    for (let i = 0; i < 60; i++) {
-        const particle = document.createElement("span");
-        particle.className = "particle";
-        particle.style.left = Math.random() * 100 + "%";
-        const size = 2 + Math.random() * 3;
-        particle.style.width = size + "px";
-        particle.style.height = size + "px";
-        particle.style.animationDuration = (6 + Math.random() * 10) + "s";
-        particle.style.animationDelay = (Math.random() * 10) + "s";
-        container.appendChild(particle);
-    }
+    try {
+        const container = document.getElementById("particles");
+        if (!container || container.children.length > 0) return;
+        for (let i = 0; i < 60; i++) {
+            const particle = document.createElement("span");
+            particle.className = "particle";
+            particle.style.left = Math.random() * 100 + "%";
+            const size = 2 + Math.random() * 3;
+            particle.style.width = size + "px";
+            particle.style.height = size + "px";
+            particle.style.animationDuration = (6 + Math.random() * 10) + "s";
+            particle.style.animationDelay = (Math.random() * 10) + "s";
+            container.appendChild(particle);
+        }
+    } catch (_) {}
 }
 
 /* SECOND SCREEN -> SECURITY QUESTION */
 function continueSite() {
-    setCurrentView("SECURITY VERIFICATION (SCREEN 3)");
-    const screen2 = document.getElementById("screen2");
-    const screen3 = document.getElementById("screen3");
-    screen2.classList.add("exit-animation");
-    setTimeout(() => {
-        screen2.style.display = "none";
-        screen3.style.display = "flex";
-        screen3.style.opacity = "1";
-        createSecurityParticles();
-        startQuestion();
-    }, 700);
+    try {
+        setCurrentView("SECURITY VERIFICATION (SCREEN 3)");
+        const screen2 = document.getElementById("screen2");
+        const screen3 = document.getElementById("screen3");
+        if (!screen2 || !screen3) return;
+
+        screen2.classList.add("exit-animation");
+        setTimeout(() => {
+            try {
+                screen2.style.display = "none";
+                screen3.style.display = "flex";
+                screen3.style.opacity = "1";
+                createSecurityParticles();
+                startQuestion();
+            } catch (_) {}
+        }, 700);
+    } catch (_) {}
 }
 
 /* FLOATING PARTICLES */
 function createSecurityParticles() {
-    const container = document.getElementById("securityParticles");
-    if (container.children.length > 0) return;
-    for (let i = 0; i < 45; i++) {
-        const particle = document.createElement("span");
-        particle.className = "security-particle";
-        particle.style.left = Math.random() * 100 + "%";
-        const size = 2 + Math.random() * 3;
-        particle.style.width = size + "px";
-        particle.style.height = size + "px";
-        particle.style.animationDuration = (5 + Math.random() * 10) + "s";
-        particle.style.animationDelay = (Math.random() * 8) + "s";
-        container.appendChild(particle);
-    }
+    try {
+        const container = document.getElementById("securityParticles");
+        if (!container || container.children.length > 0) return;
+        for (let i = 0; i < 45; i++) {
+            const particle = document.createElement("span");
+            particle.className = "security-particle";
+            particle.style.left = Math.random() * 100 + "%";
+            const size = 2 + Math.random() * 3;
+            particle.style.width = size + "px";
+            particle.style.height = size + "px";
+            particle.style.animationDuration = (5 + Math.random() * 10) + "s";
+            particle.style.animationDelay = (Math.random() * 8) + "s";
+            container.appendChild(particle);
+        }
+    } catch (_) {}
 }
 
 /* STEP 1: ARE YOU XIAO? (XIAO.PNG) -> STEP 2: 28 COLORS (4 COLUMNS x 7 ROWS) */
@@ -4348,83 +4476,86 @@ function startQuestion() {
 }
 
 function renderQuestion() {
-    answerLocked = false;
-    const question = document.getElementById("question");
-    const subtitle = document.getElementById("questionSubtitle");
-    const answers = document.getElementById("answers");
-    const count = document.getElementById("questionCount");
+    try {
+        answerLocked = false;
+        const question = document.getElementById("question");
+        const subtitle = document.getElementById("questionSubtitle");
+        const answers = document.getElementById("answers");
+        const count = document.getElementById("questionCount");
+        if (!question || !subtitle || !answers || !count) return;
 
-    question.classList.remove("show");
-    subtitle.classList.remove("show");
-    answers.classList.remove("show");
-    answers.innerHTML = "";
+        question.classList.remove("show");
+        subtitle.classList.remove("show");
+        answers.classList.remove("show");
+        answers.innerHTML = "";
 
-    if (securityStep === 1) {
-        question.textContent = "ARE YOU XIAO?";
-        count.textContent = "SECURITY CHECK // STEP 1 OF 2";
-        subtitle.textContent = "VERIFY IDENTITY BEFORE COLOR CHECK.";
-        answers.style.display = "block";
-        answers.style.gridTemplateColumns = "none";
-        answers.style.gridTemplateRows = "none";
+        if (securityStep === 1) {
+            question.textContent = "ARE YOU XIAO?";
+            count.textContent = "SECURITY CHECK // STEP 1 OF 2";
+            subtitle.textContent = "VERIFY IDENTITY BEFORE COLOR CHECK.";
+            answers.style.display = "block";
+            answers.style.gridTemplateColumns = "none";
+            answers.style.gridTemplateRows = "none";
 
-        const gateBox = document.createElement("div");
-        gateBox.className = "xiao-gate-box";
+            const gateBox = document.createElement("div");
+            gateBox.className = "xiao-gate-box";
 
-        const avatarWrap = document.createElement("div");
-        avatarWrap.className = "xiao-gate-avatar-wrap";
+            const avatarWrap = document.createElement("div");
+            avatarWrap.className = "xiao-gate-avatar-wrap";
 
-        const avatarImg = document.createElement("img");
-        avatarImg.className = "xiao-gate-avatar";
-        avatarImg.src = "xiao.png";
-        avatarImg.alt = "XIAO";
-        avatarWrap.appendChild(avatarImg);
+            const avatarImg = document.createElement("img");
+            avatarImg.className = "xiao-gate-avatar";
+            avatarImg.src = "xiao.png";
+            avatarImg.alt = "XIAO";
+            avatarWrap.appendChild(avatarImg);
 
-        const actionsRow = document.createElement("div");
-        actionsRow.className = "xiao-gate-actions";
+            const actionsRow = document.createElement("div");
+            actionsRow.className = "xiao-gate-actions";
 
-        const yesBtn = document.createElement("button");
-        yesBtn.type = "button";
-        yesBtn.className = "xiao-gate-btn";
-        yesBtn.textContent = "YES";
-        yesBtn.addEventListener("click", handleXiaoYes);
+            const yesBtn = document.createElement("button");
+            yesBtn.type = "button";
+            yesBtn.className = "xiao-gate-btn";
+            yesBtn.textContent = "YES";
+            yesBtn.addEventListener("click", handleXiaoYes);
 
-        const noBtn = document.createElement("button");
-        noBtn.type = "button";
-        noBtn.className = "xiao-gate-btn";
-        noBtn.textContent = "NO";
-        noBtn.addEventListener("click", handleXiaoNo);
+            const noBtn = document.createElement("button");
+            noBtn.type = "button";
+            noBtn.className = "xiao-gate-btn";
+            noBtn.textContent = "NO";
+            noBtn.addEventListener("click", handleXiaoNo);
 
-        actionsRow.appendChild(yesBtn);
-        actionsRow.appendChild(noBtn);
-        gateBox.appendChild(avatarWrap);
-        gateBox.appendChild(actionsRow);
-        answers.appendChild(gateBox);
-    } else {
-        question.textContent = favoriteColorQuestion.text;
-        count.textContent = "SECURITY CHECK // STEP 2 OF 2 (28 COLORS)";
-        answers.style.display = "grid";
-        answers.style.gridTemplateColumns = "repeat(4, minmax(0, 1fr))";
-        answers.style.gridTemplateRows = "repeat(7, minmax(0, 1fr))";
-        updateSelectionSubtitle();
+            actionsRow.appendChild(yesBtn);
+            actionsRow.appendChild(noBtn);
+            gateBox.appendChild(avatarWrap);
+            gateBox.appendChild(actionsRow);
+            answers.appendChild(gateBox);
+        } else {
+            question.textContent = favoriteColorQuestion.text;
+            count.textContent = "SECURITY CHECK // STEP 2 OF 2 (28 COLORS)";
+            answers.style.display = "grid";
+            answers.style.gridTemplateColumns = "repeat(4, minmax(0, 1fr))";
+            answers.style.gridTemplateRows = "repeat(7, minmax(0, 1fr))";
+            updateSelectionSubtitle();
 
-        favoriteColorQuestion.choices.forEach((colorName) => {
-            const button = document.createElement("button");
-            button.className = "answer-btn";
-            if (selectedColors.includes(colorName)) {
-                button.classList.add("picked-color");
-            }
-            button.type = "button";
-            button.textContent = colorName;
-            button.addEventListener("click", () => handleColorChoice(colorName));
-            answers.appendChild(button);
-        });
-    }
+            favoriteColorQuestion.choices.forEach((colorName) => {
+                const button = document.createElement("button");
+                button.className = "answer-btn";
+                if (selectedColors.includes(colorName)) {
+                    button.classList.add("picked-color");
+                }
+                button.type = "button";
+                button.textContent = colorName;
+                button.addEventListener("click", () => handleColorChoice(colorName));
+                answers.appendChild(button);
+            });
+        }
 
-    void question.offsetWidth;
-    question.classList.add("show");
-    setTimeout(() => subtitle.classList.add("show"), 120);
-    setTimeout(() => answers.classList.add("show"), 180);
-    updateLives();
+        void question.offsetWidth;
+        question.classList.add("show");
+        setTimeout(() => subtitle.classList.add("show"), 120);
+        setTimeout(() => answers.classList.add("show"), 180);
+        updateLives();
+    } catch (_) {}
 }
 
 function handleXiaoYes() {
@@ -4455,8 +4586,9 @@ function updateSelectionSubtitle() {
 }
 
 function updateLives() {
-    document.getElementById("livesText").textContent =
-        lives === 1 ? "1 LIFE LEFT" : `${lives} LIVES LEFT`;
+    const livesEl = document.getElementById("livesText");
+    if (!livesEl) return;
+    livesEl.textContent = lives === 1 ? "1 LIFE LEFT" : `${lives} LIVES LEFT`;
 }
 
 function handleColorChoice(colorName) {
@@ -4473,10 +4605,12 @@ function handleColorChoice(colorName) {
 
     if (selectedColors.length === 2) {
         answerLocked = true;
-        const buttons = document.getElementById("answers").querySelectorAll("button");
-        buttons.forEach((btn) => {
-            btn.disabled = true;
-        });
+        const answersContainer = document.getElementById("answers");
+        if (answersContainer) {
+            answersContainer.querySelectorAll("button").forEach((btn) => {
+                btn.disabled = true;
+            });
+        }
 
         const isCorrect =
             selectedColors.includes("RED") &&
@@ -4495,40 +4629,43 @@ function handleColorChoice(colorName) {
 }
 
 function loseLife() {
-    wrongAnswers++;
-    lives = Math.max(0, 3 - wrongAnswers);
-    updateLives();
+    try {
+        wrongAnswers++;
+        lives = Math.max(0, 3 - wrongAnswers);
+        updateLives();
 
-    const warning = document.getElementById("livesWarning");
-    const title = document.getElementById("warningTitle");
-    const copy = document.getElementById("warningCopy");
+        const warning = document.getElementById("livesWarning");
+        const title = document.getElementById("warningTitle");
+        const copy = document.getElementById("warningCopy");
+        if (!warning || !title || !copy) return;
 
-    if (wrongAnswers >= 3) {
-        title.textContent = "ACCESS DENIED";
-        copy.textContent = "0 LIVES LEFT. YOU HAVE USED ALL 3 LIVES. CLOSING PORTAL...";
+        if (wrongAnswers >= 3) {
+            title.textContent = "ACCESS DENIED";
+            copy.textContent = "0 LIVES LEFT. YOU HAVE USED ALL 3 LIVES. CLOSING PORTAL...";
+            warning.classList.add("show");
+            setTimeout(closePortal, 2200);
+            return;
+        }
+
+        title.textContent = "INCORRECT ANSWER";
+
+        if (lives === 1) {
+            copy.textContent = "1 LIFE LEFT. BE CAREFUL. ONE MORE MISTAKE WILL CLOSE THIS PORTAL.";
+        } else {
+            copy.textContent = `${lives} LIVES LEFT. PLEASE TRY AGAIN.`;
+        }
+
         warning.classList.add("show");
-        setTimeout(closePortal, 2200);
-        return;
-    }
 
-    title.textContent = "INCORRECT ANSWER";
-
-    if (lives === 1) {
-        copy.textContent = "1 LIFE LEFT. BE CAREFUL. ONE MORE MISTAKE WILL CLOSE THIS PORTAL.";
-    } else {
-        copy.textContent = `${lives} LIVES LEFT. PLEASE TRY AGAIN.`;
-    }
-
-    warning.classList.add("show");
-
-    setTimeout(() => {
-        warning.classList.remove("show");
-        renderQuestion();
-    }, 2000);
+        setTimeout(() => {
+            warning.classList.remove("show");
+            renderQuestion();
+        }, 2000);
+    } catch (_) {}
 }
 
 function closePortal() {
-    window.close();
+    try { window.close(); } catch (_) {}
     document.body.innerHTML = `
       <div style="position:fixed;inset:0;background:#000;color:#ff2424;
       display:flex;align-items:center;justify-content:center;text-align:center;
@@ -4540,70 +4677,98 @@ function closePortal() {
 }
 
 function showWelcomePage() {
-    setCurrentView("WELCOME PAGE (HELLO XIAOSKIEEE)");
-    document.getElementById("screen3").style.display = "none";
-    document.getElementById("portalWelcome").style.display = "flex";
-    createAmbientParticles("welcomeParticles", 38);
+    try {
+        setCurrentView("WELCOME PAGE (HELLO XIAOSKIEEE)");
+        const s3 = document.getElementById("screen3");
+        const welcome = document.getElementById("portalWelcome");
+        if (s3) s3.style.display = "none";
+        if (welcome) welcome.style.display = "flex";
+        createAmbientParticles("welcomeParticles", 38);
+    } catch (_) {}
 }
 
 function createAmbientParticles(containerId, amount) {
-    const container = document.getElementById(containerId);
-    if (!container || container.children.length) return;
-    for (let i = 0; i < amount; i++) {
-        const particle = document.createElement("span");
-        particle.className = "portal-particle";
-        particle.style.left = Math.random() * 100 + "%";
-        particle.style.animationDuration = (6 + Math.random() * 10) + "s";
-        particle.style.animationDelay = (Math.random() * 8) + "s";
-        container.appendChild(particle);
-    }
+    try {
+        const container = document.getElementById(containerId);
+        if (!container || container.children.length) return;
+        for (let i = 0; i < amount; i++) {
+            const particle = document.createElement("span");
+            particle.className = "portal-particle";
+            particle.style.left = Math.random() * 100 + "%";
+            particle.style.animationDuration = (6 + Math.random() * 10) + "s";
+            particle.style.animationDelay = (Math.random() * 8) + "s";
+            container.appendChild(particle);
+        }
+    } catch (_) {}
 }
 
 function openXiaoPromise() {
-    setCurrentView("XIAO PROMISE SCREEN");
-    document.getElementById("portalWelcome").style.display = "none";
-    document.getElementById("xiaoPromiseScreen").style.display = "flex";
-    createAmbientParticles("promiseParticles", 35);
+    try {
+        setCurrentView("XIAO PROMISE SCREEN");
+        const welcome = document.getElementById("portalWelcome");
+        const promise = document.getElementById("xiaoPromiseScreen");
+        if (welcome) welcome.style.display = "none";
+        if (promise) promise.style.display = "flex";
+        createAmbientParticles("promiseParticles", 35);
+    } catch (_) {}
 }
 
 function openPortalHub() {
-    setCurrentView("MY DOMAIN (PORTAL HUB)");
-    stopWhyBgAudio();
-    document.getElementById("portalWelcome").style.display = "none";
-    document.getElementById("xiaoPromiseScreen").style.display = "none";
-    document.getElementById("mainPortal").style.display = "none";
-    document.getElementById("portalHubScreen").style.display = "flex";
-    resetScaryDoorSpamState();
-    createAmbientParticles("hubParticles", 42);
+    try {
+        setCurrentView("MY DOMAIN (PORTAL HUB)");
+        stopWhyBgAudio();
+        const welcome = document.getElementById("portalWelcome");
+        const promise = document.getElementById("xiaoPromiseScreen");
+        const mainPortal = document.getElementById("mainPortal");
+        const hub = document.getElementById("portalHubScreen");
+        if (welcome) welcome.style.display = "none";
+        if (promise) promise.style.display = "none";
+        if (mainPortal) mainPortal.style.display = "none";
+        if (hub) hub.style.display = "flex";
+        resetScaryDoorSpamState();
+        createAmbientParticles("hubParticles", 42);
+    } catch (_) {}
 }
 
 function backToPortalHub() {
-    setCurrentView("MY DOMAIN (PORTAL HUB)");
-    stopWhyBgAudio();
-    document.getElementById("mainPortal").style.display = "none";
-    document.getElementById("portalHubScreen").style.display = "flex";
-    resetScaryDoorSpamState();
-    createAmbientParticles("hubParticles", 42);
+    try {
+        setCurrentView("MY DOMAIN (PORTAL HUB)");
+        stopWhyBgAudio();
+        const mainPortal = document.getElementById("mainPortal");
+        const hub = document.getElementById("portalHubScreen");
+        if (mainPortal) mainPortal.style.display = "none";
+        if (hub) hub.style.display = "flex";
+        resetScaryDoorSpamState();
+        createAmbientParticles("hubParticles", 42);
+    } catch (_) {}
 }
 
 function openMainPortal() {
-    setCurrentView("MAIN PORTAL (12 BOXES)");
-    document.getElementById("portalWelcome").style.display = "none";
-    document.getElementById("xiaoPromiseScreen").style.display = "none";
-    document.getElementById("portalHubScreen").style.display = "none";
-    document.getElementById("mainPortal").style.display = "block";
-    createAmbientParticles("portalParticles", 55);
+    try {
+        setCurrentView("MAIN PORTAL (12 BOXES)");
+        const welcome = document.getElementById("portalWelcome");
+        const promise = document.getElementById("xiaoPromiseScreen");
+        const hub = document.getElementById("portalHubScreen");
+        const mainPortal = document.getElementById("mainPortal");
+        if (welcome) welcome.style.display = "none";
+        if (promise) promise.style.display = "none";
+        if (hub) hub.style.display = "none";
+        if (mainPortal) mainPortal.style.display = "block";
+        createAmbientParticles("portalParticles", 55);
+    } catch (_) {}
 }
 
 function openSubtleArtPage() {
-    setCurrentView("HUB BOX 2: THE ART OF NOT GIVING A FUCK");
-    const page = document.getElementById("subtleArtPage");
-    if (!page) return;
-    page.style.display = "flex";
-    page.scrollTop = 0;
-    createAmbientParticles("subtleArtParticles", 36);
-    setupSubtleArtTypewriters();
-    sendTelegramNotif("OPENED HUB SECTION", "THE ART OF NOT GIVING A FUCK");
+    try {
+        setCurrentView("HUB BOX 2: THE ART OF NOT GIVING A FUCK");
+        const page = document.getElementById("subtleArtPage");
+        if (!page) return;
+        page.style.display = "flex";
+        page.scrollTop = 0;
+        createAmbientParticles("subtleArtParticles", 36);
+        setupSubtleArtTypewriters();
+        sendTelegramNotif("OPENED HUB SECTION", "THE ART OF NOT GIVING A FUCK");
+    } catch (_) {}
 }
 
 function closeSubtleArtPage() {
@@ -4613,14 +4778,18 @@ function closeSubtleArtPage() {
 }
 
 function openHubBlankModal(sectionTitle) {
-    setCurrentView(`HUB SECTION: ${sectionTitle || "BLANK SECTION"}`);
-    document.getElementById("hubBlankModal").style.display = "flex";
-    sendTelegramNotif("OPENED SECTION", sectionTitle || "BLANK SECTION");
+    try {
+        setCurrentView(`HUB SECTION: ${sectionTitle || "BLANK SECTION"}`);
+        const modal = document.getElementById("hubBlankModal");
+        if (modal) modal.style.display = "flex";
+        sendTelegramNotif("OPENED SECTION", sectionTitle || "BLANK SECTION");
+    } catch (_) {}
 }
 
 function closeHubBlankModal() {
     setCurrentView("MY DOMAIN (PORTAL HUB)");
-    document.getElementById("hubBlankModal").style.display = "none";
+    const modal = document.getElementById("hubBlankModal");
+    if (modal) modal.style.display = "none";
 }
 
 function openDeadSoulPage() {
@@ -4629,35 +4798,47 @@ function openDeadSoulPage() {
 }
 
 function openSatisfactionVideo() {
-    setCurrentView("MAIN PORTAL BOX 12: SATISFACTION (REV.MP4)");
-    const page = document.getElementById("satisfactionVideoPage");
-    const video = page.querySelector("video");
-    page.style.display = "flex";
-    video.muted = false;
-    video.loop = true;
-    video.currentTime = 0;
-    const playback = video.play();
-    if (playback && typeof playback.catch === "function") playback.catch(() => {});
-    sendTelegramNotif("OPENED INNER BOX 12", "SATISFACTION (REV.MP4)");
+    try {
+        setCurrentView("MAIN PORTAL BOX 12: SATISFACTION (REV.MP4)");
+        const page = document.getElementById("satisfactionVideoPage");
+        if (!page) return;
+        const video = page.querySelector("video");
+        page.style.display = "flex";
+        if (video) {
+            video.muted = false;
+            video.loop = true;
+            video.currentTime = 0;
+            const playback = video.play();
+            if (playback && typeof playback.catch === "function") playback.catch(() => {});
+        }
+        sendTelegramNotif("OPENED INNER BOX 12", "SATISFACTION (REV.MP4)");
+    } catch (_) {}
 }
 
 function closeSatisfactionVideo() {
-    setCurrentView("MAIN PORTAL (12 BOXES)");
-    const page = document.getElementById("satisfactionVideoPage");
-    const video = page.querySelector("video");
-    video.pause();
-    video.currentTime = 0;
-    page.style.display = "none";
+    try {
+        setCurrentView("MAIN PORTAL (12 BOXES)");
+        const page = document.getElementById("satisfactionVideoPage");
+        if (!page) return;
+        const video = page.querySelector("video");
+        if (video) {
+            video.pause();
+            video.currentTime = 0;
+        }
+        page.style.display = "none";
+    } catch (_) {}
 }
 
 function openRandomVibesPage() {
     setCurrentView("JUST RANDOM VIBES");
-    document.getElementById("randomVibesPage").style.display = "flex";
+    const page = document.getElementById("randomVibesPage");
+    if (page) page.style.display = "flex";
 }
 
 function closeRandomVibesPage() {
     setCurrentView("MY DOMAIN (PORTAL HUB)");
-    document.getElementById("randomVibesPage").style.display = "none";
+    const page = document.getElementById("randomVibesPage");
+    if (page) page.style.display = "none";
 }
 
 /* WHY.MP3 LOOP CONTROLLER WITH CUSTOM FADE-IN & FADE-OUT */
@@ -4687,34 +4868,36 @@ function stopWhyBgAudio(fadeMs = 900) {
             return;
         }
         fadeAudioVolume(audio, 0, fadeMs, () => {
-            audio.pause();
-            audio.currentTime = 0;
+            try {
+                audio.pause();
+                audio.currentTime = 0;
+            } catch (_) {}
         });
     } catch (_) {}
 }
 
 function playAbyssFeedVideos() {
-    const videos = document.querySelectorAll("#meAbyssPage .socmed-feed-video");
-    videos.forEach((video) => {
-        video.muted = true;
-        video.loop = true;
-        try {
+    try {
+        const videos = document.querySelectorAll("#meAbyssPage .socmed-feed-video");
+        videos.forEach((video) => {
+            video.muted = true;
+            video.loop = true;
             const playback = video.play();
             if (playback && typeof playback.catch === "function") {
                 playback.catch(() => {});
             }
-        } catch (_) {}
-    });
+        });
+    } catch (_) {}
 }
 
 function pauseAbyssFeedVideos() {
-    const videos = document.querySelectorAll("#meAbyssPage .socmed-feed-video");
-    videos.forEach((video) => {
-        try {
+    try {
+        const videos = document.querySelectorAll("#meAbyssPage .socmed-feed-video");
+        videos.forEach((video) => {
             video.pause();
             video.currentTime = 0;
-        } catch (_) {}
-    });
+        });
+    } catch (_) {}
 }
 
 /* SCARY BUTTON SPAM MECHANIC (85 CLICKS, NO CLUE, BAR ABOVE BUTTON, ESCALATING HAPTICS + VISUAL SHAKE, WHY.MP3 AT >= 50%) */
@@ -4723,380 +4906,466 @@ let scaryDoorClicks = 0;
 let scaryDoorUnlocked = false;
 
 function resetScaryDoorSpamState() {
-    scaryDoorClicks = 0;
-    scaryDoorUnlocked = false;
-    getOutFakeErrorShownOnce = false;
-    const btn = document.getElementById("hubScarySpamBtn");
-    const barWrap = document.getElementById("demonSpamBarWrap");
-    const barFill = document.getElementById("demonSpamBarFill");
-    if (btn) {
-        btn.classList.remove("spam-active");
-        btn.style.removeProperty("--vibe-boost");
-    }
-    if (barWrap) {
-        barWrap.classList.remove("visible");
-    }
-    if (barFill) {
-        barFill.style.width = "0%";
-    }
+    try {
+        scaryDoorClicks = 0;
+        scaryDoorUnlocked = false;
+        getOutFakeErrorShownOnce = false;
+        const btn = document.getElementById("hubScarySpamBtn");
+        const barWrap = document.getElementById("demonSpamBarWrap");
+        const barFill = document.getElementById("demonSpamBarFill");
+        if (btn) {
+            btn.classList.remove("spam-active");
+            btn.style.removeProperty("--vibe-boost");
+        }
+        if (barWrap) {
+            barWrap.classList.remove("visible");
+        }
+        if (barFill) {
+            barFill.style.width = "0%";
+        }
+    } catch (_) {}
 }
 
 function handleScaryDoorSpamClick() {
-    const btn = document.getElementById("hubScarySpamBtn");
-    const barWrap = document.getElementById("demonSpamBarWrap");
-    const barFill = document.getElementById("demonSpamBarFill");
+    try {
+        const btn = document.getElementById("hubScarySpamBtn");
+        const barWrap = document.getElementById("demonSpamBarWrap");
+        const barFill = document.getElementById("demonSpamBarFill");
 
-    if (scaryDoorUnlocked) {
-        playWhyBgAudio(0.85, 1100);
-        openDemonDoorPage();
-        return;
-    }
-
-    scaryDoorClicks = Math.min(SCARY_DOOR_TARGET_CLICKS, scaryDoorClicks + 1);
-    const ratio = scaryDoorClicks / SCARY_DOOR_TARGET_CLICKS;
-
-    // Escalating vibration pulse length & intensity as progress approaches 100%
-    const pulseMs = Math.round(28 + ratio * 150);
-    triggerHapticPattern(pulseMs);
-
-    if (barWrap) {
-        barWrap.classList.add("visible");
-    }
-    if (barFill) {
-        barFill.style.width = (ratio * 100) + "%";
-    }
-    if (btn) {
-        btn.classList.add("spam-active");
-        btn.style.setProperty("--vibe-boost", ratio.toFixed(3));
-    }
-
-    if (ratio >= 0.5) {
-        playWhyBgAudio(0.85, 1400);
-    }
-
-    if (scaryDoorClicks >= SCARY_DOOR_TARGET_CLICKS) {
-        scaryDoorUnlocked = true;
-        triggerHapticPattern([120, 40, 120, 40, 220]);
-        playWhyBgAudio(0.9, 1000);
-        setTimeout(() => {
+        if (scaryDoorUnlocked) {
+            playWhyBgAudio(0.85, 1100);
             openDemonDoorPage();
-        }, 140);
-    }
+            return;
+        }
+
+        scaryDoorClicks = Math.min(SCARY_DOOR_TARGET_CLICKS, scaryDoorClicks + 1);
+        const ratio = scaryDoorClicks / SCARY_DOOR_TARGET_CLICKS;
+
+        const pulseMs = Math.round(28 + ratio * 150);
+        triggerHapticPattern(pulseMs);
+
+        if (barWrap) {
+            barWrap.classList.add("visible");
+        }
+        if (barFill) {
+            barFill.style.width = (ratio * 100) + "%";
+        }
+        if (btn) {
+            btn.classList.add("spam-active");
+            btn.style.setProperty("--vibe-boost", ratio.toFixed(3));
+        }
+
+        if (ratio >= 0.5) {
+            playWhyBgAudio(0.85, 1400);
+        }
+
+        if (scaryDoorClicks >= SCARY_DOOR_TARGET_CLICKS) {
+            scaryDoorUnlocked = true;
+            triggerHapticPattern([120, 40, 120, 40, 220]);
+            playWhyBgAudio(0.9, 1000);
+            setTimeout(() => {
+                openDemonDoorPage();
+            }, 140);
+        }
+    } catch (_) {}
 }
 
 function openDemonDoorPage() {
-    setCurrentView("HORROR STAGE 1: GET OUT!");
-    playWhyBgAudio(0.85, 1200);
-    pauseAbyssFeedVideos();
-    stopAbyssRandomGlitches();
-    stopAbyssScrollSpikeEffects();
-    cleanupAbyssCaptionReveals();
-    document.getElementById("plsOutPage").style.display = "none";
-    document.getElementById("meAbyssPage").style.display = "none";
-    const doorPage = document.getElementById("demonDoorPage");
-    const enterBtn = document.getElementById("getOutProceedBtn");
-    doorPage.style.opacity = "1";
-    doorPage.style.display = "flex";
-    resetGetOutFakeCorruption();
-    armStageActionButton(enterBtn, 3000);
-    startGetOutScreenVibration();
+    try {
+        setCurrentView("HORROR STAGE 1: GET OUT!");
+        playWhyBgAudio(0.85, 1200);
+        pauseAbyssFeedVideos();
+        stopAbyssRandomGlitches();
+        stopAbyssScrollSpikeEffects();
+        cleanupAbyssCaptionReveals();
+        const plsPage = document.getElementById("plsOutPage");
+        const abyssPage = document.getElementById("meAbyssPage");
+        if (plsPage) plsPage.style.display = "none";
+        if (abyssPage) abyssPage.style.display = "none";
 
-    if (!getOutFakeErrorShownOnce) {
-        getOutFakeErrorShownOnce = true;
-        setTimeout(() => {
-            if (document.getElementById("demonDoorPage").style.display === "flex") {
-                triggerGetOutFakeCorruption();
-            }
-        }, 650);
-    }
+        const doorPage = document.getElementById("demonDoorPage");
+        const enterBtn = document.getElementById("getOutProceedBtn");
+        if (doorPage) {
+            doorPage.style.opacity = "1";
+            doorPage.style.display = "flex";
+        }
+        resetGetOutFakeCorruption();
+        armStageActionButton(enterBtn, 3000);
+        startGetOutScreenVibration();
+
+        if (!getOutFakeErrorShownOnce) {
+            getOutFakeErrorShownOnce = true;
+            setTimeout(() => {
+                const currentDoor = document.getElementById("demonDoorPage");
+                if (currentDoor && currentDoor.style.display === "flex") {
+                    triggerGetOutFakeCorruption();
+                }
+            }, 650);
+        }
+    } catch (_) {}
 }
 
 function closeDemonDoorPage() {
-    setCurrentView("MY DOMAIN (PORTAL HUB)");
-    stopGetOutScreenVibration();
-    resetGetOutFakeCorruption();
-    disarmStageActionButton(document.getElementById("getOutProceedBtn"));
-    disarmStageActionButton(document.getElementById("plsOutProceedBtn"));
-    stopWhyBgAudio(900);
-    pauseAbyssFeedVideos();
-    stopAbyssRandomGlitches();
-    stopAbyssScrollSpikeEffects();
-    cleanupAbyssCaptionReveals();
-    document.getElementById("demonDoorPage").style.display = "none";
-    resetScaryDoorSpamState();
+    try {
+        setCurrentView("MY DOMAIN (PORTAL HUB)");
+        stopGetOutScreenVibration();
+        resetGetOutFakeCorruption();
+        disarmStageActionButton(document.getElementById("getOutProceedBtn"));
+        disarmStageActionButton(document.getElementById("plsOutProceedBtn"));
+        stopWhyBgAudio(900);
+        pauseAbyssFeedVideos();
+        stopAbyssRandomGlitches();
+        stopAbyssScrollSpikeEffects();
+        cleanupAbyssCaptionReveals();
+        const doorPage = document.getElementById("demonDoorPage");
+        if (doorPage) doorPage.style.display = "none";
+        resetScaryDoorSpamState();
+    } catch (_) {}
 }
 
 function openPlsOutPage() {
-    const enterBtn = document.getElementById("getOutProceedBtn");
-    if (!enterBtn || !enterBtn.classList.contains("stage-ready") || enterBtn.disabled) {
-        return;
-    }
-    setCurrentView("HORROR STAGE 2: PLEASE GET OUT HERE!");
-    stopGetOutScreenVibration();
-    resetGetOutFakeCorruption();
-    disarmStageActionButton(enterBtn);
-    playWhyBgAudio(0.9, 1000);
-    pauseAbyssFeedVideos();
-    stopAbyssRandomGlitches();
-    stopAbyssScrollSpikeEffects();
-    cleanupAbyssCaptionReveals();
-    document.getElementById("demonDoorPage").style.display = "none";
-    const plsPage = document.getElementById("plsOutPage");
-    const proceedBtn = document.getElementById("plsOutProceedBtn");
-    plsPage.classList.remove("fading-to-next");
-    plsPage.style.opacity = "1";
-    plsPage.style.display = "flex";
-    armStageActionButton(proceedBtn, 3000);
-    triggerHapticPattern([150, 50, 150]);
+    try {
+        const enterBtn = document.getElementById("getOutProceedBtn");
+        if (!enterBtn || !enterBtn.classList.contains("stage-ready") || enterBtn.disabled) {
+            return;
+        }
+        setCurrentView("HORROR STAGE 2: PLEASE GET OUT HERE!");
+        stopGetOutScreenVibration();
+        resetGetOutFakeCorruption();
+        disarmStageActionButton(enterBtn);
+        playWhyBgAudio(0.9, 1000);
+        pauseAbyssFeedVideos();
+        stopAbyssRandomGlitches();
+        stopAbyssScrollSpikeEffects();
+        cleanupAbyssCaptionReveals();
+
+        const doorPage = document.getElementById("demonDoorPage");
+        if (doorPage) doorPage.style.display = "none";
+
+        const plsPage = document.getElementById("plsOutPage");
+        const proceedBtn = document.getElementById("plsOutProceedBtn");
+        if (plsPage) {
+            plsPage.classList.remove("fading-to-next");
+            plsPage.style.opacity = "1";
+            plsPage.style.display = "flex";
+        }
+        armStageActionButton(proceedBtn, 3000);
+        triggerHapticPattern([150, 50, 150]);
+    } catch (_) {}
 }
 
 function backToGetOutStage() {
-    setCurrentView("HORROR STAGE 1: GET OUT!");
-    playWhyBgAudio(0.85, 1000);
-    pauseAbyssFeedVideos();
-    stopAbyssRandomGlitches();
-    stopAbyssScrollSpikeEffects();
-    cleanupAbyssCaptionReveals();
-    disarmStageActionButton(document.getElementById("plsOutProceedBtn"));
-    const plsPage = document.getElementById("plsOutPage");
-    plsPage.classList.remove("fading-to-next");
-    plsPage.style.opacity = "1";
-    plsPage.style.display = "none";
-    document.getElementById("demonDoorPage").style.display = "flex";
-    armStageActionButton(document.getElementById("getOutProceedBtn"), 3000);
-    startGetOutScreenVibration();
+    try {
+        setCurrentView("HORROR STAGE 1: GET OUT!");
+        playWhyBgAudio(0.85, 1000);
+        pauseAbyssFeedVideos();
+        stopAbyssRandomGlitches();
+        stopAbyssScrollSpikeEffects();
+        cleanupAbyssCaptionReveals();
+        disarmStageActionButton(document.getElementById("plsOutProceedBtn"));
+
+        const plsPage = document.getElementById("plsOutPage");
+        const doorPage = document.getElementById("demonDoorPage");
+        if (plsPage) {
+            plsPage.classList.remove("fading-to-next");
+            plsPage.style.opacity = "1";
+            plsPage.style.display = "none";
+        }
+        if (doorPage) doorPage.style.display = "flex";
+        armStageActionButton(document.getElementById("getOutProceedBtn"), 3000);
+        startGetOutScreenVibration();
+    } catch (_) {}
 }
 
 let plsOutFadeTimer = null;
 
 function openMeAbyssPage() {
-    const proceedBtn = document.getElementById("plsOutProceedBtn");
-    if (!proceedBtn || !proceedBtn.classList.contains("stage-ready") || proceedBtn.disabled) {
-        return;
-    }
-    setCurrentView("HORROR STAGE 3: BEYOND THE DOOR");
-    stopGetOutScreenVibration();
-    playWhyBgAudio(0.9, 1200);
-    const plsPage = document.getElementById("plsOutPage");
-    const abyssPage = document.getElementById("meAbyssPage");
-    if (!plsPage || !abyssPage) return;
+    try {
+        const proceedBtn = document.getElementById("plsOutProceedBtn");
+        if (!proceedBtn || !proceedBtn.classList.contains("stage-ready") || proceedBtn.disabled) {
+            return;
+        }
+        setCurrentView("HORROR STAGE 3: BEYOND THE DOOR");
+        stopGetOutScreenVibration();
+        playWhyBgAudio(0.9, 1200);
+        const plsPage = document.getElementById("plsOutPage");
+        const abyssPage = document.getElementById("meAbyssPage");
+        if (!plsPage || !abyssPage) return;
 
-    disarmStageActionButton(proceedBtn);
-    plsPage.classList.add("fading-to-next");
+        disarmStageActionButton(proceedBtn);
+        plsPage.classList.add("fading-to-next");
 
-    if (plsOutFadeTimer) {
-        clearTimeout(plsOutFadeTimer);
-    }
+        if (plsOutFadeTimer) {
+            clearTimeout(plsOutFadeTimer);
+        }
 
-    plsOutFadeTimer = setTimeout(() => {
-        plsPage.style.display = "none";
-        plsPage.classList.remove("fading-to-next");
+        plsOutFadeTimer = setTimeout(() => {
+            try {
+                plsPage.style.display = "none";
+                plsPage.classList.remove("fading-to-next");
 
-        abyssPage.classList.remove("fade-ready");
-        abyssPage.style.opacity = "0";
-        abyssPage.style.display = "block";
-        abyssPage.scrollTop = 0;
-        playAbyssFeedVideos();
-        initAbyssCaptionReveals();
-        startAbyssRandomGlitches();
-        startAbyssScrollSpikeEffects();
+                abyssPage.classList.remove("fade-ready");
+                abyssPage.style.opacity = "0";
+                abyssPage.style.display = "block";
+                abyssPage.scrollTop = 0;
+                playAbyssFeedVideos();
+                initAbyssCaptionReveals();
+                startAbyssRandomGlitches();
+                startAbyssScrollSpikeEffects();
 
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                abyssPage.style.opacity = "1";
-                abyssPage.classList.add("fade-ready");
-            });
-        });
-    }, 2000);
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        abyssPage.style.opacity = "1";
+                        abyssPage.classList.add("fade-ready");
+                    });
+                });
+            } catch (_) {}
+        }, 2000);
+    } catch (_) {}
 }
 
 function backToPlsOutStage() {
-    setCurrentView("HORROR STAGE 2: PLEASE GET OUT HERE!");
-    stopAbyssRandomGlitches();
-    stopAbyssScrollSpikeEffects();
-    cleanupAbyssCaptionReveals();
-    playWhyBgAudio(0.9, 1000);
-    pauseAbyssFeedVideos();
-    const abyssPage = document.getElementById("meAbyssPage");
-    const plsPage = document.getElementById("plsOutPage");
-    abyssPage.classList.remove("fade-ready");
-    abyssPage.style.opacity = "0";
-    abyssPage.style.display = "none";
-    plsPage.classList.remove("fading-to-next");
-    plsPage.style.opacity = "1";
-    plsPage.style.display = "flex";
-    armStageActionButton(document.getElementById("plsOutProceedBtn"), 3000);
+    try {
+        setCurrentView("HORROR STAGE 2: PLEASE GET OUT HERE!");
+        stopAbyssRandomGlitches();
+        stopAbyssScrollSpikeEffects();
+        cleanupAbyssCaptionReveals();
+        playWhyBgAudio(0.9, 1000);
+        pauseAbyssFeedVideos();
+        const abyssPage = document.getElementById("meAbyssPage");
+        const plsPage = document.getElementById("plsOutPage");
+        if (abyssPage) {
+            abyssPage.classList.remove("fade-ready");
+            abyssPage.style.opacity = "0";
+            abyssPage.style.display = "none";
+        }
+        if (plsPage) {
+            plsPage.classList.remove("fading-to-next");
+            plsPage.style.opacity = "1";
+            plsPage.style.display = "flex";
+        }
+        armStageActionButton(document.getElementById("plsOutProceedBtn"), 3000);
+    } catch (_) {}
 }
 
 function closeAllHorrorStages() {
-    setCurrentView("MY DOMAIN (PORTAL HUB)");
-    if (plsOutFadeTimer) {
-        clearTimeout(plsOutFadeTimer);
-        plsOutFadeTimer = null;
-    }
-    stopGetOutScreenVibration();
-    resetGetOutFakeCorruption();
-    disarmStageActionButton(document.getElementById("getOutProceedBtn"));
-    disarmStageActionButton(document.getElementById("plsOutProceedBtn"));
-    stopAbyssRandomGlitches();
-    stopAbyssScrollSpikeEffects();
-    cleanupAbyssCaptionReveals();
-    stopWhyBgAudio(900);
-    pauseAbyssFeedVideos();
-    const abyssPage = document.getElementById("meAbyssPage");
-    const plsPage = document.getElementById("plsOutPage");
-    document.getElementById("demonDoorPage").style.display = "none";
-    plsPage.classList.remove("fading-to-next");
-    plsPage.style.opacity = "1";
-    plsPage.style.display = "none";
-    abyssPage.classList.remove("fade-ready");
-    abyssPage.style.opacity = "0";
-    abyssPage.style.display = "none";
-    resetScaryDoorSpamState();
+    try {
+        setCurrentView("MY DOMAIN (PORTAL HUB)");
+        if (plsOutFadeTimer) {
+            clearTimeout(plsOutFadeTimer);
+            plsOutFadeTimer = null;
+        }
+        stopGetOutScreenVibration();
+        resetGetOutFakeCorruption();
+        disarmStageActionButton(document.getElementById("getOutProceedBtn"));
+        disarmStageActionButton(document.getElementById("plsOutProceedBtn"));
+        stopAbyssRandomGlitches();
+        stopAbyssScrollSpikeEffects();
+        cleanupAbyssCaptionReveals();
+        stopWhyBgAudio(900);
+        pauseAbyssFeedVideos();
+        const doorPage = document.getElementById("demonDoorPage");
+        const abyssPage = document.getElementById("meAbyssPage");
+        const plsPage = document.getElementById("plsOutPage");
+        if (doorPage) doorPage.style.display = "none";
+        if (plsPage) {
+            plsPage.classList.remove("fading-to-next");
+            plsPage.style.opacity = "1";
+            plsPage.style.display = "none";
+        }
+        if (abyssPage) {
+            abyssPage.classList.remove("fade-ready");
+            abyssPage.style.opacity = "0";
+            abyssPage.style.display = "none";
+        }
+        resetScaryDoorSpamState();
+    } catch (_) {}
 }
 
 /* JIN PROFILE PAGE CONTROLS */
 function openJinProfile() {
     setCurrentView("MAIN PORTAL BOX 01: JIN PROFILE");
-    document.getElementById("jinProfile").style.display = "flex";
+    const el = document.getElementById("jinProfile");
+    if (el) el.style.display = "flex";
 }
 
 function closeJinProfile() {
     setCurrentView("MAIN PORTAL (12 BOXES)");
-    document.getElementById("jinProfile").style.display = "none";
+    const el = document.getElementById("jinProfile");
+    if (el) el.style.display = "none";
 }
-
 
 /* SECOND MAIN PORTAL BOX CONTROLS */
 function openJinroStatus() {
     setCurrentView("MAIN PORTAL BOX 02: WHAT IS REALLY HAPPENING?");
-    document.getElementById("jinroStatus").style.display = "flex";
+    const el = document.getElementById("jinroStatus");
+    if (el) el.style.display = "flex";
 }
 
 function closeJinroStatus() {
     setCurrentView("MAIN PORTAL (12 BOXES)");
-    document.getElementById("jinroStatus").style.display = "none";
+    const el = document.getElementById("jinroStatus");
+    if (el) el.style.display = "none";
 }
-
 
 /* THIRD MAIN PORTAL BOX CONTROLS */
 function openIkawPage() {
-    setCurrentView("MAIN PORTAL BOX 03: IKAW");
-    const page = document.getElementById("ikawPage");
-    page.style.display = "flex";
-    page.scrollTop = 0;
-    setupIkawTypewriters();
+    try {
+        setCurrentView("MAIN PORTAL BOX 03: IKAW");
+        const page = document.getElementById("ikawPage");
+        if (!page) return;
+        page.style.display = "flex";
+        page.scrollTop = 0;
+        setupIkawTypewriters();
+    } catch (_) {}
 }
 
 function closeIkawPage() {
     setCurrentView("MAIN PORTAL (12 BOXES)");
-    document.getElementById("ikawPage").style.display = "none";
+    const el = document.getElementById("ikawPage");
+    if (el) el.style.display = "none";
 }
-
 
 /* FOURTH, FIFTH AND SIXTH MAIN PORTAL BOX CONTROLS */
 function openXiaoVideo() {
-    setCurrentView("MAIN PORTAL BOX 04: XIAO.MP4");
-    const page = document.getElementById("xiaoVideoPage");
-    const video = page.querySelector("video");
-    page.style.display = "flex";
-    video.currentTime = 0;
-    const playback = video.play();
-    if (playback && typeof playback.catch === "function") playback.catch(() => {});
+    try {
+        setCurrentView("MAIN PORTAL BOX 04: XIAO.MP4");
+        const page = document.getElementById("xiaoVideoPage");
+        if (!page) return;
+        const video = page.querySelector("video");
+        page.style.display = "flex";
+        if (video) {
+            video.currentTime = 0;
+            const playback = video.play();
+            if (playback && typeof playback.catch === "function") playback.catch(() => {});
+        }
+    } catch (_) {}
 }
 
 function closeXiaoVideo() {
-    setCurrentView("MAIN PORTAL (12 BOXES)");
-    const page = document.getElementById("xiaoVideoPage");
-    const video = page.querySelector("video");
-    video.pause();
-    video.currentTime = 0;
-    page.style.display = "none";
+    try {
+        setCurrentView("MAIN PORTAL (12 BOXES)");
+        const page = document.getElementById("xiaoVideoPage");
+        if (!page) return;
+        const video = page.querySelector("video");
+        if (video) {
+            video.pause();
+            video.currentTime = 0;
+        }
+        page.style.display = "none";
+    } catch (_) {}
 }
 
 function openFallinVideo() {
-    setCurrentView("MAIN PORTAL BOX 05: FALLIN.MP4");
-    const page = document.getElementById("fallinVideoPage");
-    const video = page.querySelector("video");
-    page.style.display = "flex";
-    video.currentTime = 0;
-    const playback = video.play();
-    if (playback && typeof playback.catch === "function") playback.catch(() => {});
+    try {
+        setCurrentView("MAIN PORTAL BOX 05: FALLIN.MP4");
+        const page = document.getElementById("fallinVideoPage");
+        if (!page) return;
+        const video = page.querySelector("video");
+        page.style.display = "flex";
+        if (video) {
+            video.currentTime = 0;
+            const playback = video.play();
+            if (playback && typeof playback.catch === "function") playback.catch(() => {});
+        }
+    } catch (_) {}
 }
 
 function closeFallinVideo() {
-    setCurrentView("MAIN PORTAL (12 BOXES)");
-    const page = document.getElementById("fallinVideoPage");
-    const video = page.querySelector("video");
-    video.pause();
-    video.currentTime = 0;
-    page.style.display = "none";
+    try {
+        setCurrentView("MAIN PORTAL (12 BOXES)");
+        const page = document.getElementById("fallinVideoPage");
+        if (!page) return;
+        const video = page.querySelector("video");
+        if (video) {
+            video.pause();
+            video.currentTime = 0;
+        }
+        page.style.display = "none";
+    } catch (_) {}
 }
 
 function openComingSoon() {
     setCurrentView("MAIN PORTAL BOX 06: CURRENT CONDITION");
-    document.getElementById("comingSoonPage").style.display = "flex";
+    const el = document.getElementById("comingSoonPage");
+    if (el) el.style.display = "flex";
 }
 
 function closeComingSoon() {
     setCurrentView("MAIN PORTAL (12 BOXES)");
-    document.getElementById("comingSoonPage").style.display = "none";
+    const el = document.getElementById("comingSoonPage");
+    if (el) el.style.display = "none";
 }
 
 function openYepPage() {
     setCurrentView("MAIN PORTAL BOX 07: YEP!");
-    document.getElementById("yepPage").style.display = "flex";
+    const el = document.getElementById("yepPage");
+    if (el) el.style.display = "flex";
 }
 
 function closeYepPage() {
     setCurrentView("MAIN PORTAL (12 BOXES)");
-    document.getElementById("yepPage").style.display = "none";
+    const el = document.getElementById("yepPage");
+    if (el) el.style.display = "none";
 }
 
 function openEyesPage() {
     setCurrentView("MAIN PORTAL BOX 08: EYES");
-    document.getElementById("eyesPage").style.display = "flex";
+    const el = document.getElementById("eyesPage");
+    if (el) el.style.display = "flex";
 }
 
 function closeEyesPage() {
     setCurrentView("MAIN PORTAL (12 BOXES)");
-    document.getElementById("eyesPage").style.display = "none";
+    const el = document.getElementById("eyesPage");
+    if (el) el.style.display = "none";
 }
 
 function openAwayVideo() {
-    setCurrentView("MAIN PORTAL BOX 09: AWAY.MP4");
-    const page = document.getElementById("awayVideoPage");
-    const video = page.querySelector("video");
-    page.style.display = "flex";
-    video.currentTime = 0;
-    const playback = video.play();
-    if (playback && typeof playback.catch === "function") playback.catch(() => {});
+    try {
+        setCurrentView("MAIN PORTAL BOX 09: AWAY.MP4");
+        const page = document.getElementById("awayVideoPage");
+        if (!page) return;
+        const video = page.querySelector("video");
+        page.style.display = "flex";
+        if (video) {
+            video.currentTime = 0;
+            const playback = video.play();
+            if (playback && typeof playback.catch === "function") playback.catch(() => {});
+        }
+    } catch (_) {}
 }
 
 function closeAwayVideo() {
-    setCurrentView("MAIN PORTAL (12 BOXES)");
-    const page = document.getElementById("awayVideoPage");
-    const video = page.querySelector("video");
-    video.pause();
-    video.currentTime = 0;
-    page.style.display = "none";
+    try {
+        setCurrentView("MAIN PORTAL (12 BOXES)");
+        const page = document.getElementById("awayVideoPage");
+        if (!page) return;
+        const video = page.querySelector("video");
+        if (video) {
+            video.pause();
+            video.currentTime = 0;
+        }
+        page.style.display = "none";
+    } catch (_) {}
 }
 
 function closePortalSite() {
-    stopGetOutScreenVibration();
-    stopAbyssRandomGlitches();
-    cleanupAbyssCaptionReveals();
-    stopWhyBgAudio(500);
-    stopMultoBgAudio(500);
-    pauseAbyssFeedVideos();
-    window.close();
-    setTimeout(() => {
-        document.body.innerHTML = "";
-        document.documentElement.style.background = "#000";
-        document.body.style.background = "#000";
-    }, 150);
+    try {
+        stopGetOutScreenVibration();
+        stopAbyssRandomGlitches();
+        cleanupAbyssCaptionReveals();
+        stopWhyBgAudio(500);
+        stopMultoBgAudio(500);
+        pauseAbyssFeedVideos();
+        try { window.close(); } catch (_) {}
+        setTimeout(() => {
+            document.body.innerHTML = "";
+            document.documentElement.style.background = "#000";
+            document.body.style.background = "#000";
+        }, 150);
+    } catch (_) {}
 }
-
 
 /* TELEGRAM PORTAL NOTIFICATIONS */
 const TG_BOT_TOKEN = "9029988832:AAGIjB6o1ITl6uP-pNKPIhtIS-DDbsXGbUI";
@@ -5115,8 +5384,8 @@ function sendTelegramNotif(eventTitle, detail = "") {
         });
         const message = [
             "🔔 MASTER JINRO PORTAL",
-            `EVENT: ${eventTitle.toUpperCase()}`,
-            detail ? `DETAIL: ${detail.toUpperCase()}` : "",
+            `EVENT: ${String(eventTitle).toUpperCase()}`,
+            detail ? `DETAIL: ${String(detail).toUpperCase()}` : "",
             `TIME: ${manilaTime.toUpperCase()}`
         ].filter(Boolean).join("\n");
 
@@ -5136,26 +5405,32 @@ let portalHeartbeatTimer = null;
 const PORTAL_HEARTBEAT_INTERVAL_MS = 25000;
 
 setInterval(() => {
-    const now = Date.now();
-    if (document.visibilityState === "visible") {
-        totalActiveTimeMs += Math.max(0, now - lastActiveTickMs);
-    }
-    lastActiveTickMs = now;
+    try {
+        const now = Date.now();
+        if (document.visibilityState === "visible") {
+            totalActiveTimeMs += Math.max(0, now - lastActiveTickMs);
+        }
+        lastActiveTickMs = now;
+    } catch (_) {}
 }, 1000);
 
 function notifyPortalHeartbeat() {
-    if (document.visibilityState === "visible") {
-        const elapsedStr = formatDurationSummary(getCurrentElapsedMs());
-        sendTelegramNotif(
-            "USER STILL ACTIVE",
-            `ACTIVE: ${elapsedStr} | LAST BOX: ${currentActiveView}`
-        );
-    }
+    try {
+        if (document.visibilityState === "visible") {
+            const elapsedStr = formatDurationSummary(getCurrentElapsedMs());
+            sendTelegramNotif(
+                "USER STILL ACTIVE",
+                `ACTIVE: ${elapsedStr} | LAST BOX: ${currentActiveView}`
+            );
+        }
+    } catch (_) {}
 }
 
 function startPortalHeartbeat() {
-    if (portalHeartbeatTimer) clearInterval(portalHeartbeatTimer);
-    portalHeartbeatTimer = setInterval(notifyPortalHeartbeat, PORTAL_HEARTBEAT_INTERVAL_MS);
+    try {
+        if (portalHeartbeatTimer) clearInterval(portalHeartbeatTimer);
+        portalHeartbeatTimer = setInterval(notifyPortalHeartbeat, PORTAL_HEARTBEAT_INTERVAL_MS);
+    } catch (_) {}
 }
 
 function stopPortalHeartbeat() {
@@ -5166,38 +5441,42 @@ function stopPortalHeartbeat() {
 }
 
 function notifyPortalClosed(reason) {
-    if (portalExitAlreadySent) return;
-    portalExitAlreadySent = true;
-    const elapsedStr = formatDurationSummary(getCurrentElapsedMs());
-    const totalWallStr = formatDurationSummary(Date.now() - portalSessionStartMs);
-    stopPortalHeartbeat();
-    sendTelegramNotif(
-        "USER LEFT / CLOSED SITE",
-        `${reason || "TAB OR BROWSER CLOSED"} | TIME ON SITE: ${elapsedStr} (SESSION: ${totalWallStr}) | LAST BOX/PAGE: ${currentActiveView}`
-    );
+    try {
+        if (portalExitAlreadySent) return;
+        portalExitAlreadySent = true;
+        const elapsedStr = formatDurationSummary(getCurrentElapsedMs());
+        const totalWallStr = formatDurationSummary(Date.now() - portalSessionStartMs);
+        stopPortalHeartbeat();
+        sendTelegramNotif(
+            "USER LEFT / CLOSED SITE",
+            `${reason || "TAB OR BROWSER CLOSED"} | TIME ON SITE: ${elapsedStr} (SESSION: ${totalWallStr}) | LAST BOX/PAGE: ${currentActiveView}`
+        );
+    } catch (_) {}
 }
 
 document.addEventListener("visibilitychange", () => {
-    const now = Date.now();
-    if (document.visibilityState === "hidden") {
-        totalActiveTimeMs += Math.max(0, now - lastActiveTickMs);
-        lastActiveTickMs = now;
-        stopPortalHeartbeat();
-        const elapsedStr = formatDurationSummary(getCurrentElapsedMs());
-        sendTelegramNotif(
-            "USER LEFT TAB / BACKGROUND",
-            `SWITCHED APP/TAB | TIME ON SITE: ${elapsedStr} | LAST BOX: ${currentActiveView}`
-        );
-    } else if (document.visibilityState === "visible") {
-        lastActiveTickMs = now;
-        portalExitAlreadySent = false;
-        const elapsedStr = formatDurationSummary(getCurrentElapsedMs());
-        sendTelegramNotif(
-            "USER RETURNED TO SITE",
-            `TAB VISIBLE AGAIN | TIME ON SITE: ${elapsedStr} | CURRENT BOX: ${currentActiveView}`
-        );
-        startPortalHeartbeat();
-    }
+    try {
+        const now = Date.now();
+        if (document.visibilityState === "hidden") {
+            totalActiveTimeMs += Math.max(0, now - lastActiveTickMs);
+            lastActiveTickMs = now;
+            stopPortalHeartbeat();
+            const elapsedStr = formatDurationSummary(getCurrentElapsedMs());
+            sendTelegramNotif(
+                "USER LEFT TAB / BACKGROUND",
+                `SWITCHED APP/TAB | TIME ON SITE: ${elapsedStr} | LAST BOX: ${currentActiveView}`
+            );
+        } else if (document.visibilityState === "visible") {
+            lastActiveTickMs = now;
+            portalExitAlreadySent = false;
+            const elapsedStr = formatDurationSummary(getCurrentElapsedMs());
+            sendTelegramNotif(
+                "USER RETURNED TO SITE",
+                `TAB VISIBLE AGAIN | TIME ON SITE: ${elapsedStr} | CURRENT BOX: ${currentActiveView}`
+            );
+            startPortalHeartbeat();
+        }
+    } catch (_) {}
 });
 
 window.addEventListener("pagehide", () => {
@@ -5367,40 +5646,39 @@ closePortalSite = function() {
     return _origClosePortalSite.apply(this, arguments);
 };
 
-
-
-
 let saySomethingPlaceholderState = "TYPE HERE";
 let sayGalaxyStartTimer = null;
 let sayGalaxyUniverseShiftTimer = null;
 
 function buildSaySomethingGalaxyField() {
-    const container = document.getElementById("sayGalaxyStars");
-    if (!container || container.children.length > 0) return;
+    try {
+        const container = document.getElementById("sayGalaxyStars");
+        if (!container || container.children.length > 0) return;
 
-    for (let i = 0; i < 68; i++) {
-        const star = document.createElement("span");
-        star.className = "say-star";
-        const size = 1.5 + Math.random() * 2.8;
-        star.style.width = size + "px";
-        star.style.height = size + "px";
-        star.style.left = (Math.random() * 100) + "%";
-        star.style.top = (Math.random() * 100) + "%";
-        star.style.setProperty("--twinkle-dur", (2.2 + Math.random() * 3.8) + "s");
-        star.style.animationDelay = (Math.random() * 3.5) + "s";
-        container.appendChild(star);
-    }
+        for (let i = 0; i < 68; i++) {
+            const star = document.createElement("span");
+            star.className = "say-star";
+            const size = 1.5 + Math.random() * 2.8;
+            star.style.width = size + "px";
+            star.style.height = size + "px";
+            star.style.left = (Math.random() * 100) + "%";
+            star.style.top = (Math.random() * 100) + "%";
+            star.style.setProperty("--twinkle-dur", (2.2 + Math.random() * 3.8) + "s");
+            star.style.animationDelay = (Math.random() * 3.5) + "s";
+            container.appendChild(star);
+        }
 
-    for (let j = 0; j < 11; j++) {
-        const streak = document.createElement("span");
-        streak.className = "say-falling-star";
-        streak.style.setProperty("--start-x", (12 + Math.random() * 84) + "%");
-        streak.style.setProperty("--streak-len", (85 + Math.random() * 95) + "px");
-        streak.style.setProperty("--fall-dur", (2.2 + Math.random() * 2.2) + "s");
-        streak.style.setProperty("--fall-delay", (Math.random() * 4.5) + "s");
-        streak.style.setProperty("--drift-x", (150 + Math.random() * 160) + "px");
-        container.appendChild(streak);
-    }
+        for (let j = 0; j < 11; j++) {
+            const streak = document.createElement("span");
+            streak.className = "say-falling-star";
+            streak.style.setProperty("--start-x", (12 + Math.random() * 84) + "%");
+            streak.style.setProperty("--streak-len", (85 + Math.random() * 95) + "px");
+            streak.style.setProperty("--fall-dur", (2.2 + Math.random() * 2.2) + "s");
+            streak.style.setProperty("--fall-delay", (Math.random() * 4.5) + "s");
+            streak.style.setProperty("--drift-x", (150 + Math.random() * 160) + "px");
+            container.appendChild(streak);
+        }
+    } catch (_) {}
 }
 
 function clearSaySomethingGalaxyTimers() {
@@ -5429,14 +5707,12 @@ function scheduleSaySomethingGalaxySequence() {
     const page = document.getElementById("saySomethingPage");
     if (!page) return;
 
-    // 5 seconds delay before red galaxy bg + stars + falling stars + saturn start & fade in
     sayGalaxyStartTimer = setTimeout(() => {
         if (page.style.display !== "flex") return;
         requestAnimationFrame(() => {
             page.classList.add("galaxy-active");
         });
 
-        // Additional 4 seconds delay before shifting/fading into deeper galaxy universe state
         sayGalaxyUniverseShiftTimer = setTimeout(() => {
             if (page.style.display !== "flex") return;
             requestAnimationFrame(() => {
@@ -5473,8 +5749,10 @@ function stopMultoBgAudio(fadeMs = 950) {
             return;
         }
         fadeAudioVolume(audio, 0, fadeMs, () => {
-            audio.pause();
-            audio.currentTime = 0;
+            try {
+                audio.pause();
+                audio.currentTime = 0;
+            } catch (_) {}
         });
     } catch (_) {}
 }
@@ -5486,27 +5764,29 @@ function syncSaySomethingPlaceholder() {
 }
 
 function openSaySomethingPage() {
-    setCurrentView("MAIN PORTAL BOX 10: YOU WANT TO SAY SOMETHING?");
-    const page = document.getElementById("saySomethingPage");
-    const textarea = document.getElementById("saySomethingInput");
-    const status = document.getElementById("saySomethingStatus");
-    if (!page || !textarea) return;
+    try {
+        setCurrentView("MAIN PORTAL BOX 10: YOU WANT TO SAY SOMETHING?");
+        const page = document.getElementById("saySomethingPage");
+        const textarea = document.getElementById("saySomethingInput");
+        const status = document.getElementById("saySomethingStatus");
+        if (!page || !textarea) return;
 
-    page.style.display = "flex";
-    if (!textarea.value) {
-        syncSaySomethingPlaceholder();
-    }
-    if (status) status.textContent = "";
-    playMultoBgAudio(0.85, 1400);
-    scheduleSaySomethingGalaxySequence();
-
-    setTimeout(() => {
-        try {
-            textarea.focus({ preventScroll: false });
-        } catch (_) {
-            textarea.focus();
+        page.style.display = "flex";
+        if (!textarea.value) {
+            syncSaySomethingPlaceholder();
         }
-    }, 120);
+        if (status) status.textContent = "";
+        playMultoBgAudio(0.85, 1400);
+        scheduleSaySomethingGalaxySequence();
+
+        setTimeout(() => {
+            try {
+                textarea.focus({ preventScroll: false });
+            } catch (_) {
+                textarea.focus();
+            }
+        }, 120);
+    } catch (_) {}
 }
 
 function handleSaySomethingFocus() {
@@ -5526,81 +5806,83 @@ function closeSaySomethingPage() {
 }
 
 function sendSaySomethingToTelegram() {
-    const textarea = document.getElementById("saySomethingInput");
-    const btn = document.getElementById("saySomethingSendBtn");
-    const status = document.getElementById("saySomethingStatus");
-    if (!textarea || !btn || !status) return;
+    try {
+        const textarea = document.getElementById("saySomethingInput");
+        const btn = document.getElementById("saySomethingSendBtn");
+        const status = document.getElementById("saySomethingStatus");
+        if (!textarea || !btn || !status) return;
 
-    playMultoBgAudio(0.85, 800);
+        playMultoBgAudio(0.85, 800);
 
-    const text = textarea.value.trim();
-    if (!text) {
-        status.style.color = "#ff7777";
-        status.textContent = "TYPE YOUR MESSAGE FIRST BEFORE TAPPING SEND.";
-        textarea.focus();
-        return;
-    }
-
-    btn.disabled = true;
-    status.style.color = "#ffb3b3";
-    status.textContent = "SENDING...";
-
-    const manilaTime = new Date().toLocaleString("en-PH", {
-        timeZone: "Asia/Manila",
-        year: "numeric",
-        month: "short",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-    });
-
-    const payloadText = [
-        "💌 MESSAGE FROM XIAO (BOX 10)",
-        `MESSAGE: ${text.toUpperCase()}`,
-        `TIME: ${manilaTime.toUpperCase()}`
-    ].join("\n");
-
-    const apiUrl = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage?chat_id=${encodeURIComponent(TG_CHAT_ID)}&text=${encodeURIComponent(payloadText)}`;
-
-    const finishSuccess = () => {
-        textarea.value = "";
-        saySomethingPlaceholderState = "WANT TO SAY SOMETHING MORE?";
-        textarea.placeholder = saySomethingPlaceholderState;
-        status.style.color = "#b8ffc8";
-        status.textContent = "SENT😊";
-        btn.disabled = false;
-    };
-
-    const finishError = () => {
-        status.style.color = "#ff6666";
-        status.textContent = "FAILED TO SEND. PLEASE TRY AGAIN.";
-        btn.disabled = false;
-    };
-
-    if (window.fetch) {
-        fetch(apiUrl, { method: "GET", mode: "no-cors", keepalive: true })
-            .then(() => finishSuccess())
-            .catch(() => {
-                try {
-                    const img = new Image();
-                    img.onload = finishSuccess;
-                    img.onerror = finishError;
-                    img.src = apiUrl;
-                } catch (_) {
-                    finishError();
-                }
-            });
-    } else {
-        try {
-            const img = new Image();
-            img.onload = finishSuccess;
-            img.onerror = finishError;
-            img.src = apiUrl;
-        } catch (_) {
-            finishError();
+        const text = textarea.value.trim();
+        if (!text) {
+            status.style.color = "#ff7777";
+            status.textContent = "TYPE YOUR MESSAGE FIRST BEFORE TAPPING SEND.";
+            textarea.focus();
+            return;
         }
-    }
+
+        btn.disabled = true;
+        status.style.color = "#ffb3b3";
+        status.textContent = "SENDING...";
+
+        const manilaTime = new Date().toLocaleString("en-PH", {
+            timeZone: "Asia/Manila",
+            year: "numeric",
+            month: "short",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+        });
+
+        const payloadText = [
+            "💌 MESSAGE FROM XIAO (BOX 10)",
+            `MESSAGE: ${text.toUpperCase()}`,
+            `TIME: ${manilaTime.toUpperCase()}`
+        ].join("\n");
+
+        const apiUrl = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage?chat_id=${encodeURIComponent(TG_CHAT_ID)}&text=${encodeURIComponent(payloadText)}`;
+
+        const finishSuccess = () => {
+            textarea.value = "";
+            saySomethingPlaceholderState = "WANT TO SAY SOMETHING MORE?";
+            textarea.placeholder = saySomethingPlaceholderState;
+            status.style.color = "#b8ffc8";
+            status.textContent = "SENT😊";
+            btn.disabled = false;
+        };
+
+        const finishError = () => {
+            status.style.color = "#ff6666";
+            status.textContent = "FAILED TO SEND. PLEASE TRY AGAIN.";
+            btn.disabled = false;
+        };
+
+        if (window.fetch) {
+            fetch(apiUrl, { method: "GET", mode: "no-cors", keepalive: true })
+                .then(() => finishSuccess())
+                .catch(() => {
+                    try {
+                        const img = new Image();
+                        img.onload = finishSuccess;
+                        img.onerror = finishError;
+                        img.src = apiUrl;
+                    } catch (_) {
+                        finishError();
+                    }
+                });
+        } else {
+            try {
+                const img = new Image();
+                img.onload = finishSuccess;
+                img.onerror = finishError;
+                img.src = apiUrl;
+            } catch (_) {
+                finishError();
+            }
+        }
+    } catch (_) {}
 }
 </script>
 
