@@ -2672,17 +2672,125 @@ body {
     color: #fff;
     cursor: pointer;
     overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
     box-shadow:
         0 0 22px rgba(255, 0, 0, .85),
         0 0 55px rgba(190, 0, 0, .6),
         inset 0 0 18px rgba(255, 40, 40, .45);
+    transition: opacity 3s ease-in-out, background .2s ease, border-color .2s ease;
+}
+
+.scary-skull-btn.stage-ready {
+    opacity: 1;
+    pointer-events: auto;
     animation: violentSkullBtnShake .09s infinite, scaryBtnAura .85s ease-in-out infinite alternate;
-    transition: background .2s ease, border-color .2s ease, opacity .25s ease;
 }
 
 .scary-skull-btn.fake-hidden {
-    opacity: 0;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+/* SECRET 0.1S GHOST GLITCH / VHS STATIC / RED SCANLINE OVERLAY */
+#ghostGlitchOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
     pointer-events: none;
+    display: none;
+    opacity: 0;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 0, 0, .34) 0 2px,
+            rgba(0, 0, 0, .55) 2px 4px,
+            rgba(255, 255, 255, .14) 4px 5px
+        ),
+        radial-gradient(circle at 50% 50%, rgba(255, 25, 25, .28), rgba(0, 0, 0, .88));
+    mix-blend-mode: screen;
+}
+
+#ghostGlitchOverlay.flash-active {
+    display: block;
+    opacity: 1;
+    animation: ghostFlashJitter .1s steps(2) infinite;
+}
+
+@keyframes ghostFlashJitter {
+    0% { transform: translate(-5px, 2px) skewX(-6deg); filter: hue-rotate(12deg) contrast(1.5); }
+    50% { transform: translate(6px, -3px) skewX(7deg); filter: hue-rotate(-18deg) contrast(1.7); }
+    100% { transform: translate(-3px, -2px) skewX(-4deg); filter: contrast(1.4); }
+}
+
+/* WHOLE-SCREEN SCROLL SPIKE / PHONE BREAK TEAR LINES IN BEYOND THE DOOR */
+#abyssScrollSpikeOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 92;
+    pointer-events: none;
+    opacity: 0;
+    display: none;
+    overflow: hidden;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 18px,
+            rgba(255, 20, 20, .14) 19px,
+            transparent 20px,
+            rgba(255, 90, 90, .22) 21px,
+            transparent 24px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 14px,
+            rgba(255, 0, 0, .24) 15px,
+            rgba(255, 255, 255, .16) 16px,
+            rgba(0, 0, 0, .42) 17px,
+            transparent 19px
+        ),
+        radial-gradient(circle at 50% 50%, rgba(255, 0, 0, .18), rgba(120, 0, 0, .06) 65%, transparent 100%);
+    mix-blend-mode: screen;
+    will-change: transform, opacity, filter;
+}
+
+#abyssScrollSpikeOverlay.spike-active {
+    display: block;
+    opacity: 1;
+    animation: wholeScreenBreakSpike .14s steps(2) infinite;
+}
+
+@keyframes wholeScreenBreakSpike {
+    0% {
+        transform: translate3d(-7px, 4px, 0) skewX(-8deg) scaleY(1.02);
+        filter: contrast(1.65) saturate(1.8) brightness(1.25);
+    }
+    25% {
+        transform: translate3d(8px, -5px, 0) skewX(9deg) scaleY(.98);
+        filter: contrast(1.9) saturate(2.1) brightness(1.4);
+    }
+    50% {
+        transform: translate3d(-9px, -3px, 0) skewX(-10deg) scaleY(1.03);
+        filter: contrast(1.75) saturate(1.7) brightness(1.15);
+    }
+    75% {
+        transform: translate3d(6px, 5px, 0) skewX(7deg) scaleY(.99);
+        filter: contrast(2.0) saturate(2.2) brightness(1.35);
+    }
+    100% {
+        transform: translate3d(-4px, 2px, 0) skewX(-5deg) scaleY(1.01);
+        filter: contrast(1.6) saturate(1.6) brightness(1.2);
+    }
+}
+
+#meAbyssPage.screen-spike-jitter {
+    animation: abyssFrameBreakPulse .13s linear infinite;
+}
+
+@keyframes abyssFrameBreakPulse {
+    0% { transform: translate3d(-4px, 2px, 0); }
+    33% { transform: translate3d(5px, -3px, 0); }
+    66% { transform: translate3d(-5px, -2px, 0); }
+    100% { transform: translate3d(3px, 2px, 0); }
 }
 
 .scary-skull-btn::before {
@@ -3006,25 +3114,9 @@ body {
         0 0 24px rgba(190, 0, 0, .75),
         2px 2px 0 #000,
         -2px -1px 0 #000;
-    opacity: 0;
-    transform: translate3d(0, 14px, 0);
-    transition: opacity .85s ease-out, transform .85s ease-out;
-    will-change: transform, opacity;
-}
-
-.socmed-scary-note.revealed {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
-    animation: scaryNotePulse 2.1s ease-in-out infinite alternate, slightCaptionShake .45s ease-out;
-}
-
-@keyframes slightCaptionShake {
-    0% { transform: translate3d(0, 0, 0) rotate(0deg); }
-    20% { transform: translate3d(-4px, 0, 0) rotate(-0.6deg); }
-    40% { transform: translate3d(4px, 0, 0) rotate(0.6deg); }
-    60% { transform: translate3d(-3px, 0, 0) rotate(-0.4deg); }
-    80% { transform: translate3d(3px, 0, 0) rotate(0.4deg); }
-    100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    transform: translateZ(0);
+    animation: scaryNotePulse 2.1s ease-in-out infinite alternate;
 }
 
 @keyframes scaryNotePulse {
@@ -3056,6 +3148,8 @@ body {
 
 <!-- SECRET 0.1S GHOST GLITCH / VHS STATIC / RED SCANLINE OVERLAY -->
 <div id="ghostGlitchOverlay" aria-hidden="true"></div>
+<!-- WHOLE-SCREEN SCROLL SPIKE / PHONE BREAK OVERLAY FOR BEYOND THE DOOR -->
+<div id="abyssScrollSpikeOverlay" aria-hidden="true"></div>
 
 <!-- FIRST SCREEN - RED/BLACK INTRO -->
 
@@ -3739,118 +3833,118 @@ body {
                 <div class="socmed-media-frame">
                     <img
                         class="socmed-feed-img"
-                        src="revenge.gif"
-                        alt="THIRSTY AND DEEP DESIRE TO REVENGE"
-                        decoding="async"
-                        loading="lazy"
-                    >
-                </div>
-                <div class="socmed-post-note">
-                    <p class="socmed-scary-note">THIRSTY AND DEEP DESIRE TO REVENGE</p>
-                </div>
-            </article>
+/* SCROLL-TRIGGERED REVEALS FOR BEYOND THE DOOR CAPTIONS (NO FADE DELAY - IMMEDIATELY VISIBLE) */
+function initAbyssCaptionReveals() {
+    const captions = document.querySelectorAll("#meAbyssPage .socmed-scary-note");
+    captions.forEach((el) => {
+        el.classList.add("revealed");
+        el.style.opacity = "1";
+    });
+}
 
-            <!-- 4. CNTRL.GIF + CONSUMED BY A DARK THIRST FOR REVENGE -->
-            <article class="socmed-post-card">
-                <div class="socmed-media-frame">
-                    <img
-                        class="socmed-feed-img"
-                        src="cntrl.gif"
-                        alt="CONSUMED BY A DARK THIRST FOR REVENGE"
-                        decoding="async"
-                        loading="lazy"
-                    >
-                </div>
-                <div class="socmed-post-note">
-                    <p class="socmed-scary-note">CONSUMED BY A DARK THIRST FOR REVENGE</p>
-                </div>
-            </article>
+function cleanupAbyssCaptionReveals() {
+    // Captions stay immediately visible without fade/observer delays
+}
 
-            <!-- 5. BLEED.GIF + DESPERATE TO MAKE THEM BLEED -->
-            <article class="socmed-post-card">
-                <div class="socmed-media-frame">
-                    <img
-                        class="socmed-feed-img"
-                        src="bleed.gif"
-                        alt="DESPERATE TO MAKE THEM BLEED"
-                        decoding="async"
-                        loading="lazy"
-                    >
-                </div>
-                <div class="socmed-post-note">
-                    <p class="socmed-scary-note">DESPERATE TO MAKE THEM BLEED</p>
-                </div>
-            </article>
+/* 3-SECOND DELAY + 3-SECOND FADE-IN FOR STAGE ACTION BUTTONS (ENTER / PROCEED) */
+const stageRevealTimers = new WeakMap();
 
-            <!-- 6. NUMB.GIF + EMOTIONAL NUMBNESS -->
-            <article class="socmed-post-card">
-                <div class="socmed-media-frame">
-                    <img
-                        class="socmed-feed-img"
-                        src="numb.gif"
-                        alt="EMOTIONAL NUMBNESS"
-                        decoding="async"
-                        loading="lazy"
-                    >
-                </div>
-                <div class="socmed-post-note">
-                    <p class="socmed-scary-note">EMOTIONAL NUMBNESS</p>
-                </div>
-            </article>
+function armStageActionButton(btnEl, delayBeforeFadeMs = 3000) {
+    if (!btnEl) return;
+    const prevTimer = stageRevealTimers.get(btnEl);
+    if (prevTimer) {
+        clearTimeout(prevTimer);
+        stageRevealTimers.delete(btnEl);
+    }
 
-            <!-- 7. KAIN.GIF + CONSUMED BY MY OWN DARKNESS THOUGHT -->
-            <article class="socmed-post-card">
-                <div class="socmed-media-frame">
-                    <img
-                        class="socmed-feed-img"
-                        src="kain.gif"
-                        alt="CONSUMED BY MY OWN DARKNESS THOUGHT"
-                        decoding="async"
-                        loading="lazy"
-                    >
-                </div>
-                <div class="socmed-post-note">
-                    <p class="socmed-scary-note">CONSUMED BY MY OWN DARKNESS THOUGHT</p>
-                </div>
-            </article>
+    btnEl.classList.remove("stage-ready");
+    btnEl.disabled = true;
+    btnEl.setAttribute("aria-disabled", "true");
 
-            <!-- 8. EYE.GIF + CALMLY REHEARSING DARK RETRIBUTION -->
-            <article class="socmed-post-card">
-                <div class="socmed-media-frame">
-                    <img
-                        class="socmed-feed-img"
-                        src="eye.gif"
-                        alt="CALMLY REHEARSING DARK RETRIBUTION"
-                        decoding="async"
-                        loading="lazy"
-                    >
-                </div>
-                <div class="socmed-post-note">
-                    <p class="socmed-scary-note">CALMLY REHEARSING DARK RETRIBUTION</p>
-                </div>
-            </article>
-        </div>
+    const timerId = setTimeout(() => {
+        stageRevealTimers.delete(btnEl);
+        btnEl.disabled = false;
+        btnEl.removeAttribute("aria-disabled");
+        requestAnimationFrame(() => {
+            btnEl.classList.add("stage-ready");
+        });
+    }, delayBeforeFadeMs);
 
-        <div class="me-bottom-actions">
-            <button class="demon-door-return" type="button" onclick="backToPlsOutStage()">BACK</button>
-            <button class="demon-door-return" type="button" onclick="closeAllHorrorStages()">HUB</button>
-        </div>
-    </div>
-</div>
+    stageRevealTimers.set(btnEl, timerId);
+}
 
-<audio id="multoBgAudio" src="multo.mp3" loop preload="auto" style="display:none;"></audio>
-<audio id="whyBgAudio" src="why.mp3" loop preload="auto" style="display:none;"></audio>
+function disarmStageActionButton(btnEl) {
+    if (!btnEl) return;
+    const prevTimer = stageRevealTimers.get(btnEl);
+    if (prevTimer) {
+        clearTimeout(prevTimer);
+        stageRevealTimers.delete(btnEl);
+    }
+    btnEl.classList.remove("stage-ready");
+    btnEl.disabled = true;
+    btnEl.setAttribute("aria-disabled", "true");
+}
 
-<script>
-/* CURRENT ACTIVE VIEW / BOX TRACKER FOR TELEGRAM TIMER SUMMARY */
-let currentActiveView = "ENTRY SCREEN (HI COME IN)";
-const portalSessionStartMs = Date.now();
-let totalActiveTimeMs = 0;
-let lastActiveTickMs = Date.now();
+/* WHOLE-SCREEN PHONE DESTRUCTION / SPIKE / TEAR LINES WHILE SCROLLING BEYOND THE DOOR */
+let abyssScrollSpikeHandler = null;
+let abyssScrollSpikeStopTimer = null;
+let abyssScrollSpikeBurstTimer = null;
 
-function setCurrentView(viewName) {
-    if (viewName) {
-        currentActiveView = viewName.toUpperCase();
+function triggerWholeScreenScrollSpike() {
+    const abyssPage = document.getElementById("meAbyssPage");
+    const spikeOverlay = document.getElementById("abyssScrollSpikeOverlay");
+    if (!abyssPage || !spikeOverlay || abyssPage.style.display !== "block") return;
+
+    spikeOverlay.classList.add("spike-active");
+    abyssPage.classList.add("screen-spike-jitter");
+    triggerHapticPattern([25, 15, 35]);
+
+    if (abyssScrollSpikeStopTimer) {
+        clearTimeout(abyssScrollSpikeStopTimer);
+    }
+    abyssScrollSpikeStopTimer = setTimeout(() => {
+        spikeOverlay.classList.remove("spike-active");
+        abyssPage.classList.remove("screen-spike-jitter");
+    }, 160);
+}
+
+function startAbyssScrollSpikeEffects() {
+    stopAbyssScrollSpikeEffects();
+    const abyssPage = document.getElementById("meAbyssPage");
+    if (!abyssPage) return;
+
+    let lastSpikeTime = 0;
+    abyssScrollSpikeHandler = () => {
+        const now = performance.now();
+        if (now - lastSpikeTime >= 95) {
+            lastSpikeTime = now;
+            triggerWholeScreenScrollSpike();
+        }
+    };
+
+    abyssPage.addEventListener("scroll", abyssScrollSpikeHandler, { passive: true });
+}
+
+function stopAbyssScrollSpikeEffects() {
+    const abyssPage = document.getElementById("meAbyssPage");
+    const spikeOverlay = document.getElementById("abyssScrollSpikeOverlay");
+    if (abyssPage && abyssScrollSpikeHandler) {
+        abyssPage.removeEventListener("scroll", abyssScrollSpikeHandler);
+    }
+    abyssScrollSpikeHandler = null;
+    if (abyssScrollSpikeStopTimer) {
+        clearTimeout(abyssScrollSpikeStopTimer);
+        abyssScrollSpikeStopTimer = null;
+    }
+    if (abyssScrollSpikeBurstTimer) {
+        clearTimeout(abyssScrollSpikeBurstTimer);
+        abyssScrollSpikeBurstTimer = null;
+    }
+    if (spikeOverlay) {
+        spikeOverlay.classList.remove("spike-active");
+    }
+    if (abyssPage) {
+        abyssPage.classList.remove("screen-spike-jitter");
     }
 }
 
@@ -4695,13 +4789,16 @@ function openDemonDoorPage() {
     playWhyBgAudio(0.85, 1200);
     pauseAbyssFeedVideos();
     stopAbyssRandomGlitches();
+    stopAbyssScrollSpikeEffects();
     cleanupAbyssCaptionReveals();
     document.getElementById("plsOutPage").style.display = "none";
     document.getElementById("meAbyssPage").style.display = "none";
     const doorPage = document.getElementById("demonDoorPage");
+    const enterBtn = document.getElementById("getOutProceedBtn");
     doorPage.style.opacity = "1";
     doorPage.style.display = "flex";
     resetGetOutFakeCorruption();
+    armStageActionButton(enterBtn, 3000);
     startGetOutScreenVibration();
 
     if (!getOutFakeErrorShownOnce) {
@@ -4718,21 +4815,30 @@ function closeDemonDoorPage() {
     setCurrentView("MY DOMAIN (PORTAL HUB)");
     stopGetOutScreenVibration();
     resetGetOutFakeCorruption();
+    disarmStageActionButton(document.getElementById("getOutProceedBtn"));
+    disarmStageActionButton(document.getElementById("plsOutProceedBtn"));
     stopWhyBgAudio(900);
     pauseAbyssFeedVideos();
     stopAbyssRandomGlitches();
+    stopAbyssScrollSpikeEffects();
     cleanupAbyssCaptionReveals();
     document.getElementById("demonDoorPage").style.display = "none";
     resetScaryDoorSpamState();
 }
 
 function openPlsOutPage() {
+    const enterBtn = document.getElementById("getOutProceedBtn");
+    if (!enterBtn || !enterBtn.classList.contains("stage-ready") || enterBtn.disabled) {
+        return;
+    }
     setCurrentView("HORROR STAGE 2: PLEASE GET OUT HERE!");
     stopGetOutScreenVibration();
     resetGetOutFakeCorruption();
+    disarmStageActionButton(enterBtn);
     playWhyBgAudio(0.9, 1000);
     pauseAbyssFeedVideos();
     stopAbyssRandomGlitches();
+    stopAbyssScrollSpikeEffects();
     cleanupAbyssCaptionReveals();
     document.getElementById("demonDoorPage").style.display = "none";
     const plsPage = document.getElementById("plsOutPage");
@@ -4740,7 +4846,7 @@ function openPlsOutPage() {
     plsPage.classList.remove("fading-to-next");
     plsPage.style.opacity = "1";
     plsPage.style.display = "flex";
-    if (proceedBtn) proceedBtn.disabled = false;
+    armStageActionButton(proceedBtn, 3000);
     triggerHapticPattern([150, 50, 150]);
 }
 
@@ -4749,27 +4855,33 @@ function backToGetOutStage() {
     playWhyBgAudio(0.85, 1000);
     pauseAbyssFeedVideos();
     stopAbyssRandomGlitches();
+    stopAbyssScrollSpikeEffects();
     cleanupAbyssCaptionReveals();
+    disarmStageActionButton(document.getElementById("plsOutProceedBtn"));
     const plsPage = document.getElementById("plsOutPage");
     plsPage.classList.remove("fading-to-next");
     plsPage.style.opacity = "1";
     plsPage.style.display = "none";
     document.getElementById("demonDoorPage").style.display = "flex";
+    armStageActionButton(document.getElementById("getOutProceedBtn"), 3000);
     startGetOutScreenVibration();
 }
 
 let plsOutFadeTimer = null;
 
 function openMeAbyssPage() {
+    const proceedBtn = document.getElementById("plsOutProceedBtn");
+    if (!proceedBtn || !proceedBtn.classList.contains("stage-ready") || proceedBtn.disabled) {
+        return;
+    }
     setCurrentView("HORROR STAGE 3: BEYOND THE DOOR");
     stopGetOutScreenVibration();
     playWhyBgAudio(0.9, 1200);
     const plsPage = document.getElementById("plsOutPage");
     const abyssPage = document.getElementById("meAbyssPage");
-    const proceedBtn = document.getElementById("plsOutProceedBtn");
     if (!plsPage || !abyssPage) return;
 
-    if (proceedBtn) proceedBtn.disabled = true;
+    disarmStageActionButton(proceedBtn);
     plsPage.classList.add("fading-to-next");
 
     if (plsOutFadeTimer) {
@@ -4779,7 +4891,6 @@ function openMeAbyssPage() {
     plsOutFadeTimer = setTimeout(() => {
         plsPage.style.display = "none";
         plsPage.classList.remove("fading-to-next");
-        if (proceedBtn) proceedBtn.disabled = false;
 
         abyssPage.classList.remove("fade-ready");
         abyssPage.style.opacity = "0";
@@ -4788,6 +4899,7 @@ function openMeAbyssPage() {
         playAbyssFeedVideos();
         initAbyssCaptionReveals();
         startAbyssRandomGlitches();
+        startAbyssScrollSpikeEffects();
 
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
@@ -4801,6 +4913,7 @@ function openMeAbyssPage() {
 function backToPlsOutStage() {
     setCurrentView("HORROR STAGE 2: PLEASE GET OUT HERE!");
     stopAbyssRandomGlitches();
+    stopAbyssScrollSpikeEffects();
     cleanupAbyssCaptionReveals();
     playWhyBgAudio(0.9, 1000);
     pauseAbyssFeedVideos();
@@ -4812,6 +4925,7 @@ function backToPlsOutStage() {
     plsPage.classList.remove("fading-to-next");
     plsPage.style.opacity = "1";
     plsPage.style.display = "flex";
+    armStageActionButton(document.getElementById("plsOutProceedBtn"), 3000);
 }
 
 function closeAllHorrorStages() {
@@ -4822,7 +4936,10 @@ function closeAllHorrorStages() {
     }
     stopGetOutScreenVibration();
     resetGetOutFakeCorruption();
+    disarmStageActionButton(document.getElementById("getOutProceedBtn"));
+    disarmStageActionButton(document.getElementById("plsOutProceedBtn"));
     stopAbyssRandomGlitches();
+    stopAbyssScrollSpikeEffects();
     cleanupAbyssCaptionReveals();
     stopWhyBgAudio(900);
     pauseAbyssFeedVideos();
