@@ -1,9837 +1,5460 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>MASTER JINRO - PRIVATE PORTAL</title>
 
-
-
 <style>
-
 * {
-
     margin: 0;
-
     padding: 0;
-
     box-sizing: border-box;
-
     text-transform: uppercase;
-
 }
-
-
 
 body {
-
     background: #000;
-
     color: white;
-
     font-family: Arial, sans-serif;
-
     overflow: hidden;
-
     height: 100vh;
-
 }
-
-
 
 /* FIRST SCREEN */
 
-
-
 #screen1 {
-
     position: fixed;
-
     inset: 0;
-
     display: flex;
-
     justify-content: center;
-
     align-items: center;
-
     overflow: hidden;
-
     isolation: isolate;
-
     background:
-
         radial-gradient(ellipse at 50% 48%, rgba(100, 0, 0, .22), transparent 42%),
-
         radial-gradient(ellipse at 50% 110%, rgba(255, 0, 0, .12), transparent 55%),
-
         #020000;
-
     z-index: 5;
-
     transition: opacity 1s ease, visibility 1s ease;
-
 }
-
-
 
 /* DAN.JPG BACKGROUND - SLOW HEARTBEAT FADE */
 
-
-
 .entry-photo {
-
     position: absolute;
-
     inset: 0;
-
     z-index: 0;
-
     pointer-events: none;
-
     background-image:
-
         linear-gradient(rgba(0, 0, 0, .58), rgba(0, 0, 0, .72)),
-
         url("dan.jpg");
-
     background-size: cover;
-
     background-position: center center;
-
     background-repeat: no-repeat;
-
     opacity: .30;
-
     transform: scale(1.02);
-
     animation: photoHeartbeat 6s ease-in-out infinite;
-
 }
-
-
 
 @keyframes photoHeartbeat {
-
     0%, 100% {
-
         opacity: .16;
-
         transform: scale(1.02);
-
         filter: brightness(.78);
-
     }
-
     45% {
-
         opacity: .38;
-
         transform: scale(1.045);
-
         filter: brightness(1);
-
     }
-
     58% {
-
         opacity: .30;
-
         transform: scale(1.035);
-
         filter: brightness(.92);
-
     }
-
 }
-
-
 
 /* FIRST SCREEN ATMOSPHERE */
 
-
-
 #screen1::before {
-
     content: "";
-
     position: absolute;
-
     inset: -50%;
-
     z-index: 1;
-
     background:
-
         repeating-linear-gradient(0deg, transparent 0 59px, rgba(255, 0, 0, .07) 60px),
-
         repeating-linear-gradient(90deg, transparent 0 59px, rgba(255, 0, 0, .07) 60px);
-
     transform: perspective(600px) rotateX(58deg) scale(1.5);
-
     transform-origin: center;
-
     animation: gridDrift 18s linear infinite;
-
     mask-image: linear-gradient(to bottom, transparent 5%, black 45%, transparent 95%);
-
 }
-
-
 
 #screen1::after {
-
     content: "";
-
     position: absolute;
-
     inset: 0;
-
     z-index: 2;
-
     pointer-events: none;
-
     background: repeating-linear-gradient(
-
         to bottom,
-
         transparent 0 3px,
-
         rgba(255, 0, 0, .025) 4px
-
     );
-
     opacity: .7;
-
 }
-
-
 
 @keyframes gridDrift {
-
     from { background-position: 0 0, 0 0; }
-
     to { background-position: 0 240px, 240px 0; }
-
 }
-
-
 
 .entry-ambient {
-
     position: absolute;
-
     z-index: 2;
-
     width: min(72vw, 620px);
-
     aspect-ratio: 1;
-
     border-radius: 50%;
-
     background: radial-gradient(circle, rgba(255, 0, 0, .15), rgba(120, 0, 0, .06) 38%, transparent 70%);
-
     filter: blur(12px);
-
     animation: ambientPulse 4s ease-in-out infinite alternate;
-
     pointer-events: none;
-
 }
-
-
 
 @keyframes ambientPulse {
-
     from { transform: scale(.88); opacity: .55; }
-
     to { transform: scale(1.12); opacity: 1; }
-
 }
-
-
 
 .entry-ring {
-
     position: absolute;
-
     z-index: 3;
-
     width: min(62vw, 470px);
-
     aspect-ratio: 1;
-
     border: 1px solid rgba(255, 20, 20, .22);
-
     border-radius: 50%;
-
     box-shadow: 0 0 35px rgba(255, 0, 0, .08), inset 0 0 35px rgba(255, 0, 0, .06);
-
     animation: ringRotate 24s linear infinite;
-
     pointer-events: none;
-
 }
-
-
 
 .entry-ring::before,
-
 .entry-ring::after {
-
     content: "";
-
     position: absolute;
-
     border: 1px dashed rgba(255, 35, 35, .25);
-
     border-radius: 50%;
-
     inset: 18px;
-
 }
-
-
 
 .entry-ring::after {
-
     inset: 42px;
-
     border-style: solid;
-
     border-color: rgba(255, 0, 0, .12);
-
     animation: ringRotate 16s linear infinite reverse;
-
 }
-
-
 
 @keyframes ringRotate {
-
     to { transform: rotate(360deg); }
-
 }
-
-
 
 .entry-content {
-
     position: relative;
-
     z-index: 4;
-
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
-
     text-align: center;
-
     padding: 24px;
-
 }
-
-
 
 .entry-kicker {
-
     color: #a83232;
-
     font-size: 10px;
-
     letter-spacing: 6px;
-
     margin-bottom: 18px;
-
     text-shadow: 0 0 12px rgba(255, 0, 0, .6);
-
     animation: fadeDown 1s ease both;
-
 }
-
-
 
 .entry-title {
-
     color: #fff;
-
     font-size: clamp(27px, 6vw, 48px);
-
     font-weight: 900;
-
     letter-spacing: clamp(5px, 1.5vw, 12px);
-
     text-shadow: 0 0 12px rgba(255, 0, 0, .55), 0 0 35px rgba(180, 0, 0, .5);
-
     margin-bottom: 12px;
-
     animation: entryTitlePulse 3s ease-in-out infinite alternate;
-
 }
-
-
 
 @keyframes entryTitlePulse {
-
     from { text-shadow: 0 0 8px rgba(255, 0, 0, .35), 0 0 22px rgba(180, 0, 0, .25); }
-
     to { text-shadow: 0 0 16px rgba(255, 0, 0, .9), 0 0 42px rgba(180, 0, 0, .7); }
-
 }
-
-
 
 .entry-subtitle {
-
     color: #777;
-
     font-size: 10px;
-
     letter-spacing: 3px;
-
     margin-bottom: 38px;
-
     animation: fadeUp 1.2s ease .2s both;
-
 }
-
-
 
 .portal {
-
     position: relative;
-
     width: 190px;
-
     height: 68px;
-
     border: 1px solid #ff2424;
-
     border-radius: 4px;
-
     background: linear-gradient(135deg, rgba(70, 0, 0, .72), rgba(8, 0, 0, .96));
-
     color: #fff;
-
     font-size: 15px;
-
     font-weight: 800;
-
     letter-spacing: 8px;
-
     padding-left: 8px;
-
     cursor: pointer;
-
     overflow: hidden;
-
     box-shadow:
-
         0 0 12px rgba(255, 0, 0, .65),
-
         0 0 35px rgba(255, 0, 0, .28),
-
         inset 0 0 18px rgba(255, 0, 0, .16);
-
     animation: portalGlow 2s infinite alternate;
-
     transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
-
 }
-
-
 
 .portal::before {
-
     content: "";
-
     position: absolute;
-
     top: 0;
-
     left: -120%;
-
     width: 80%;
-
     height: 100%;
-
     background: linear-gradient(90deg, transparent, rgba(255,255,255,.24), transparent);
-
     transform: skewX(-25deg);
-
     animation: portalShine 3.2s ease-in-out infinite;
-
 }
-
-
 
 .portal::after {
-
     content: "";
-
     position: absolute;
-
     inset: 5px;
-
     border: 1px solid rgba(255, 80, 80, .25);
-
     pointer-events: none;
-
 }
-
-
 
 @keyframes portalShine {
-
     0%, 35% { left: -120%; }
-
     75%, 100% { left: 150%; }
-
 }
-
-
 
 .portal:hover {
-
     transform: translateY(-4px) scale(1.06);
-
     background: linear-gradient(135deg, rgba(150, 0, 0, .85), rgba(20, 0, 0, .98));
-
     box-shadow: 0 0 22px red, 0 0 65px rgba(255, 0, 0, .55), inset 0 0 25px rgba(255, 0, 0, .25);
-
 }
-
-
 
 @keyframes portalGlow {
-
     from {
-
         box-shadow: 0 0 8px rgba(255, 0, 0, .5), 0 0 22px rgba(255, 0, 0, .2), inset 0 0 10px rgba(255, 0, 0, .12);
-
     }
-
     to {
-
         box-shadow: 0 0 18px rgba(255, 0, 0, .9), 0 0 42px rgba(255, 0, 0, .4), inset 0 0 22px rgba(255, 0, 0, .22);
-
     }
-
 }
-
-
 
 .entry-status {
-
     display: flex;
-
     align-items: center;
-
     gap: 9px;
-
     color: #702020;
-
     font-size: 9px;
-
     letter-spacing: 3px;
-
     margin-top: 25px;
-
 }
-
-
 
 .entry-status span {
-
     width: 6px;
-
     height: 6px;
-
     border-radius: 50%;
-
     background: #ff2020;
-
     box-shadow: 0 0 10px #f00;
-
     animation: statusBlink 1.2s infinite;
-
 }
-
-
 
 @keyframes statusBlink {
-
     50% { opacity: .25; }
-
 }
-
-
 
 .entry-particle {
-
     position: absolute;
-
     z-index: 1;
-
     bottom: -12px;
-
     width: 3px;
-
     height: 3px;
-
     border-radius: 50%;
-
     background: #ff2424;
-
     box-shadow: 0 0 8px 2px rgba(255, 0, 0, .8);
-
     opacity: 0;
-
     pointer-events: none;
-
     animation: entryFloat linear infinite;
-
 }
-
-
 
 @keyframes entryFloat {
-
     0% { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; }
-
     15% { opacity: .85; }
-
     85% { opacity: .55; }
-
     100% { transform: translate3d(35px, -110vh, 0) scale(1.2); opacity: 0; }
-
 }
-
-
 
 @media (max-width: 600px) {
-
     .entry-ring { width: 88vw; }
-
     .entry-kicker { letter-spacing: 4px; }
-
     .entry-subtitle { letter-spacing: 2px; }
-
 }
-
-
 
 /* SECOND SCREEN */
 
-
-
 #screen2 {
-
     position: fixed;
-
     inset: 0;
-
     display: none;
-
     overflow: hidden;
-
     background: #000;
-
 }
-
-
 
 .photo {
-
     position: absolute;
-
     inset: 0;
-
     background-image: url("dan.jpg");
-
     background-size: cover;
-
     background-position: center center;
-
     background-repeat: no-repeat;
-
     opacity: 1;
-
     z-index: 0;
-
 }
-
-
 
 .overlay {
-
     position: absolute;
-
     inset: 0;
-
     background: linear-gradient(
-
         to bottom,
-
         transparent 0%,
-
         transparent 50%,
-
         rgba(0,0,0,0.20) 72%,
-
         rgba(0,0,0,0.65) 100%
-
     );
-
     z-index: 1;
-
     pointer-events: none;
-
 }
-
-
 
 .particles {
-
     position: absolute;
-
     inset: 0;
-
     overflow: hidden;
-
     pointer-events: none;
-
     z-index: 2;
-
 }
-
-
 
 .particle {
-
     position: absolute;
-
     bottom: -10px;
-
     background: #ff2020;
-
     border-radius: 50%;
-
     box-shadow:
-
         0 0 6px 2px #ff0000,
-
         0 0 14px #ff3333;
-
     opacity: 0;
-
     animation: floatUp linear infinite;
-
 }
-
-
 
 @keyframes floatUp {
-
     0% {
-
         transform: translate3d(0, 0, 0);
-
         opacity: 0;
-
     }
-
     15% {
-
         opacity: 0.9;
-
     }
-
     85% {
-
         opacity: 0.7;
-
     }
-
     100% {
-
         transform: translate3d(40px, -110vh, 0);
-
         opacity: 0;
-
     }
-
 }
-
-
 
 .content {
-
     position: absolute;
-
     bottom: 7%;
-
     left: 0;
-
     width: 100%;
-
     padding: 20px;
-
     text-align: center;
-
     z-index: 3;
-
 }
-
-
 
 .transmission {
-
     color: #ff4545;
-
     font-size: 12px;
-
     letter-spacing: 4px;
-
     margin-bottom: 15px;
-
     text-shadow: 0 0 10px red;
-
 }
-
-
 
 .message {
-
     font-size: 12px;
-
     letter-spacing: 2px;
-
     color: white;
-
     margin-bottom: 12px;
-
     text-shadow: 0 2px 8px black;
-
 }
-
-
 
 .jinro {
-
     font-size: clamp(55px, 14vw, 90px);
-
     font-weight: 900;
-
     letter-spacing: 8px;
-
     color: #ff1717;
-
     text-shadow:
-
         0 0 10px red,
-
         0 0 25px red,
-
         0 0 50px #a00000;
-
     margin-bottom: 8px;
-
 }
-
-
 
 .created {
-
     font-size: 11px;
-
     letter-spacing: 5px;
-
     color: #fff;
-
     margin-bottom: 20px;
-
     text-shadow: 0 2px 8px black;
-
 }
-
-
 
 .second-portal {
-
     width: 145px;
-
     height: 55px;
-
     font-size: 14px;
-
 }
-
-
 
 .touch {
-
     color: #ff5555;
-
     font-size: 10px;
-
     letter-spacing: 4px;
-
     margin-top: 15px;
-
     text-shadow: 0 0 8px red;
-
 }
-
-
 
 .hidden {
-
     opacity: 0;
-
     visibility: hidden;
-
 }
-
-
 
 /* THIRD SCREEN - SECURITY PORTAL (STEP 1: ARE YOU XIAO? + STEP 2: 4x7 = 28 COLORS) */
 
-
-
 #screen3 {
-
     position: fixed;
-
     inset: 0;
-
     display: none;
-
     justify-content: center;
-
     align-items: center;
-
     overflow: hidden;
-
     background: #020000;
-
     z-index: 10;
-
 }
-
-
 
 /* DARK RED BACKGROUND */
 
-
-
 .security-bg {
-
     position: absolute;
-
     inset: 0;
-
     background:
-
         radial-gradient(
-
             ellipse at center,
-
             rgba(120, 0, 0, 0.22),
-
             transparent 65%
-
         ),
-
         linear-gradient(135deg, #080000, #000000, #120000);
-
     z-index: 0;
-
 }
-
-
 
 /* MOVING RED LIGHT */
 
-
-
 .red-light {
-
     position: absolute;
-
     width: 150%;
-
     height: 2px;
-
     left: -25%;
-
     top: 50%;
-
     background: linear-gradient(
-
         90deg,
-
         transparent,
-
         #ff0000,
-
         #ff4444,
-
         transparent
-
     );
-
     box-shadow: 0 0 20px red, 0 0 50px red;
-
     opacity: 0.4;
-
     animation: scanLight 5s linear infinite;
-
 }
-
-
 
 @keyframes scanLight {
-
     0% {
-
         transform: translateY(-50vh);
-
     }
-
     100% {
-
         transform: translateY(50vh);
-
     }
-
 }
-
-
 
 /* RED FLOATING PARTICLES */
 
-
-
 .security-particles {
-
     position: absolute;
-
     inset: 0;
-
     pointer-events: none;
-
     overflow: hidden;
-
     z-index: 1;
-
 }
-
-
 
 .security-particle {
-
     position: absolute;
-
     bottom: -10px;
-
     width: 3px;
-
     height: 3px;
-
     background: #ff1717;
-
     border-radius: 50%;
-
     box-shadow: 0 0 10px red, 0 0 20px red;
-
     animation: securityFloat linear infinite;
-
 }
-
-
 
 @keyframes securityFloat {
-
     from {
-
         transform: translateY(0);
-
         opacity: 0;
-
     }
-
     20% {
-
         opacity: 0.9;
-
     }
-
     80% {
-
         opacity: 0.7;
-
     }
-
     to {
-
         transform: translateY(-110vh);
-
         opacity: 0;
-
     }
-
 }
-
-
 
 /* SECURITY CONTENT - SINGLE TAB FIT FOR PHONE */
 
-
-
 .security-content {
-
     position: relative;
-
     z-index: 3;
-
     width: 96%;
-
     max-width: 540px;
-
     max-height: 100dvh;
-
     overflow-y: auto;
-
     text-align: center;
-
     padding: 10px 6px;
-
 }
-
-
 
 /* STEP 1: ARE YOU XIAO? CARD & BUTTONS */
 
-
-
 .xiao-gate-box {
-
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
-
     gap: 14px;
-
     margin-top: 10px;
-
 }
-
-
 
 .xiao-gate-avatar-wrap {
-
     width: min(180px, 48vw);
-
     aspect-ratio: 1 / 1;
-
     border-radius: 14px;
-
     overflow: hidden;
-
     border: 1.5px solid #ff2424;
-
     background: #070000;
-
     box-shadow: 0 0 22px rgba(255, 0, 0, .42), inset 0 0 18px rgba(255, 0, 0, .14);
-
 }
-
-
 
 .xiao-gate-avatar {
-
     width: 100%;
-
     height: 100%;
-
     object-fit: cover;
-
     display: block;
-
 }
-
-
 
 .xiao-gate-actions {
-
     display: flex;
-
     flex-wrap: wrap;
-
     justify-content: center;
-
     gap: 14px;
-
     width: 100%;
-
     margin-top: 4px;
-
 }
-
-
 
 .xiao-gate-btn {
-
     min-width: 128px;
-
     height: 44px;
-
     padding: 0 22px;
-
     border: 1px solid #ff2424;
-
     border-radius: 6px;
-
     background: linear-gradient(135deg, rgba(110, 0, 0, .72), rgba(8, 0, 0, .96));
-
     color: #fff;
-
     font-size: 13px;
-
     font-weight: 900;
-
     letter-spacing: 3px;
-
     cursor: pointer;
-
     box-shadow: 0 0 14px rgba(255, 0, 0, .35);
-
     transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
-
 }
-
-
 
 .xiao-gate-btn:hover {
-
     transform: translateY(-2px) scale(1.04);
-
     background: linear-gradient(135deg, rgba(175, 0, 0, .88), rgba(18, 0, 0, .98));
-
     box-shadow: 0 0 24px rgba(255, 0, 0, .7);
-
 }
-
-
 
 /* HEADER */
 
-
-
 .security-header {
-
     color: #ff3333;
-
     font-size: 9px;
-
     letter-spacing: 3px;
-
     margin-bottom: 6px;
-
     text-shadow: 0 0 12px red;
-
     animation: fadeDown 1s ease both;
-
 }
-
-
 
 .security-line {
-
     width: 76px;
-
     height: 1.5px;
-
     background: #ff1717;
-
     box-shadow: 0 0 12px red;
-
     margin: 0 auto 8px;
-
 }
-
-
 
 /* QUESTION COUNTER */
 
-
-
 .question-count {
-
     color: #ff5555;
-
     font-size: 9px;
-
     letter-spacing: 3px;
-
     margin-bottom: 4px;
-
     text-shadow: 0 0 10px red;
-
 }
-
-
 
 /* QUESTION TEXT */
 
-
-
 .question {
-
     color: white;
-
     font-size: clamp(18px, 5vw, 28px);
-
     font-weight: 900;
-
     letter-spacing: 2px;
-
     line-height: 1.15;
-
     text-shadow:
-
         0 0 10px rgba(255,0,0,0.8),
-
         0 0 24px rgba(255,0,0,0.5);
-
     margin-bottom: 4px;
-
     opacity: 0;
-
 }
-
-
 
 .question.show {
-
     animation: questionAppear 0.75s ease forwards;
-
 }
-
-
 
 @keyframes questionAppear {
-
     0% {
-
         opacity: 0;
-
         transform: translateY(16px) scale(0.95);
-
         filter: blur(6px);
-
     }
-
     100% {
-
         opacity: 1;
-
         transform: translateY(0) scale(1);
-
         filter: blur(0);
-
     }
-
 }
-
-
 
 .question-subtitle {
-
     color: #bbb;
-
     font-size: 9px;
-
     letter-spacing: 1.5px;
-
     margin-bottom: 8px;
-
     opacity: 0;
-
 }
-
-
 
 .question-subtitle.show {
-
     animation: fadeUp 0.75s ease 0.15s forwards;
-
 }
-
-
 
 /* ANSWER BUTTONS: 4 COLUMNS x 7 ROWS = 28 COLORS IN SINGLE TAB */
 
-
-
 .answers {
-
     display: grid;
-
     grid-template-columns: repeat(4, minmax(0, 1fr));
-
     grid-template-rows: repeat(7, minmax(0, 1fr));
-
     gap: 5px;
-
     width: 100%;
-
     margin-top: 4px;
-
     opacity: 0;
-
 }
-
-
 
 .answers.show {
-
     animation: fadeUp 0.7s ease 0.2s forwards;
-
 }
-
-
 
 .answer-btn {
-
     width: 100%;
-
     min-width: 0;
-
     height: clamp(32px, 5.2dvh, 42px);
-
     padding: 0 3px;
-
     background: rgba(255,0,0,0.07);
-
     border: 1px solid #ff2020;
-
     color: #ff4d4d;
-
     font-size: clamp(8px, 2.3vw, 10px);
-
     font-weight: 800;
-
     letter-spacing: 0.6px;
-
     white-space: nowrap;
-
     overflow: hidden;
-
     text-overflow: ellipsis;
-
     cursor: pointer;
-
     box-shadow:
-
         0 0 6px rgba(255,0,0,0.25),
-
         inset 0 0 8px rgba(255,0,0,0.08);
-
     transition: .18s ease;
-
 }
-
-
 
 .answer-btn:hover {
-
     background: rgba(255,0,0,0.25);
-
     color: white;
-
     box-shadow:
-
         0 0 14px red,
-
         inset 0 0 10px rgba(255,0,0,0.35);
-
 }
-
-
 
 .answer-btn.picked-color {
-
     background: rgba(255, 24, 24, 0.38);
-
     border-color: #ffffff;
-
     color: #ffffff;
-
     box-shadow:
-
         0 0 14px #ff2424,
-
         inset 0 0 12px rgba(255, 130, 130, 0.45);
-
 }
-
-
 
 /* FOOTER */
 
-
-
 .security-footer {
-
     margin-top: 8px;
-
     color: #661111;
-
     font-size: 8px;
-
     letter-spacing: 3px;
-
 }
-
-
 
 /* ANIMATIONS */
 
-
-
 @keyframes fadeUp {
-
     from {
-
         opacity: 0;
-
         transform: translateY(14px);
-
     }
-
     to {
-
         opacity: 1;
-
         transform: translateY(0);
-
     }
-
 }
-
-
 
 @keyframes fadeDown {
-
     from {
-
         opacity: 0;
-
         transform: translateY(-14px);
-
     }
-
     to {
-
         opacity: 1;
-
         transform: translateY(0);
-
     }
-
 }
-
-
 
 /* PAGE EXIT */
 
-
-
 .exit-animation {
-
     animation: pageExit 0.7s ease forwards;
-
 }
-
-
 
 @keyframes pageExit {
-
     to {
-
         opacity: 0;
-
         transform: scale(1.08);
-
         filter: blur(12px);
-
     }
-
 }
-
-
 
 /* ACCESS DENIED */
 
-
-
 .denied {
-
     display: none;
-
     position: fixed;
-
     inset: 0;
-
     z-index: 20;
-
     background: rgba(0,0,0,0.95);
-
     justify-content: center;
-
     align-items: center;
-
     text-align: center;
-
     padding: 20px;
-
 }
-
-
 
 .denied-content {
-
     animation: deniedAppear 0.7s ease both;
-
 }
-
-
 
 .denied-title {
-
     color: #ff1717;
-
     font-size: clamp(30px, 7vw, 55px);
-
     font-weight: 900;
-
     letter-spacing: 5px;
-
     text-shadow: 0 0 15px red, 0 0 35px red;
-
     margin-bottom: 20px;
-
 }
-
-
 
 .denied-message {
-
     color: #aaa;
-
     font-size: 11px;
-
     letter-spacing: 3px;
-
     line-height: 2;
-
     margin-bottom: 30px;
-
 }
-
-
 
 .retry-btn {
-
     background: transparent;
-
     border: 1px solid red;
-
     color: #ff3333;
-
     padding: 14px 30px;
-
     font-size: 12px;
-
     letter-spacing: 4px;
-
     cursor: pointer;
-
     box-shadow: 0 0 15px rgba(255,0,0,0.4);
-
     transition: .3s;
-
 }
-
-
 
 .retry-btn:hover {
-
     background: red;
-
     color: white;
-
     box-shadow: 0 0 30px red;
-
 }
-
-
 
 @keyframes deniedAppear {
-
     from {
-
         opacity: 0;
-
         transform: scale(0.8);
-
         filter: blur(10px);
-
     }
-
     to {
-
         opacity: 1;
-
         transform: scale(1);
-
         filter: blur(0);
-
     }
-
 }
-
-
 
 /* MOBILE */
 
-
-
 @media (max-height: 600px) {
-
     .content {
-
         bottom: 2%;
-
     }
-
-
 
     .jinro {
-
         font-size: 48px;
-
     }
-
-
 
     .answer-btn {
-
         height: 30px;
-
     }
-
 }
-
-
-
 
 
 /* CINEMATIC SECOND-PAGE ENTRANCE */
-
 #screen2.intro-enter {
-
     animation: introPageReveal 1.8s cubic-bezier(.2,.75,.25,1) both;
-
 }
-
 #screen2.intro-enter .photo {
-
     animation: introPhotoReveal 2.2s ease both;
-
 }
-
 #screen2.intro-enter .content > * {
-
     animation: introContentReveal 1.1s ease both;
-
 }
-
 #screen2.intro-enter .transmission { animation-delay: .25s; }
-
 #screen2.intro-enter .message { animation-delay: .45s; }
-
 #screen2.intro-enter .jinro { animation-delay: .65s; }
-
 #screen2.intro-enter .created { animation-delay: .8s; }
-
 #screen2.intro-enter .second-portal { animation-delay: 1s; }
-
 #screen2.intro-enter .touch { animation-delay: 1.15s; }
 
-
-
 @keyframes introPageReveal {
-
     from { opacity: 0; filter: blur(14px); transform: scale(1.035); }
-
     to { opacity: 1; filter: blur(0); transform: scale(1); }
-
 }
-
 @keyframes introPhotoReveal {
-
     from { transform: scale(1.09); filter: brightness(.35) blur(5px); }
-
     to { transform: scale(1); filter: brightness(1) blur(0); }
-
 }
-
 @keyframes introContentReveal {
-
     from { opacity: 0; transform: translateY(28px); filter: blur(8px); }
-
     to { opacity: 1; transform: translateY(0); filter: blur(0); }
-
 }
-
-
 
 /* SECURITY QUESTION FLOW */
-
 #screen3 { background: #020000; }
-
 .lives-display {
-
     display: inline-flex; align-items: center; justify-content: center;
-
     gap: 7px; margin: 0 auto 6px; padding: 5px 12px;
-
     border: 1px solid rgba(255,35,35,.55); border-radius: 30px;
-
     color: #ff5555; background: rgba(35,0,0,.55);
-
     font-size: 9px; letter-spacing: 2.5px;
-
     box-shadow: 0 0 14px rgba(255,0,0,.18);
-
 }
-
 .life-dot {
-
     width: 6px; height: 6px; display: inline-block; border-radius: 50%;
-
     background: #ff2424; box-shadow: 0 0 8px #f00;
-
 }
-
 .lives-warning {
-
     position: fixed; inset: 0; z-index: 30; display: none;
-
     align-items: center; justify-content: center; text-align: center;
-
     padding: 24px; background: rgba(0,0,0,.88); backdrop-filter: blur(8px);
-
 }
-
 .lives-warning.show { display: flex; animation: warningFade .35s ease both; }
-
 .warning-card {
-
     width: min(440px, 92vw); padding: 35px 22px;
-
     border: 1px solid #ff2424; background: linear-gradient(145deg, #180000, #030000);
-
     box-shadow: 0 0 35px rgba(255,0,0,.35), inset 0 0 25px rgba(255,0,0,.08);
-
 }
-
 .warning-title {
-
     color: #ff2424; font-size: clamp(27px,6vw,42px); font-weight: 900;
-
     letter-spacing: 4px; text-shadow: 0 0 18px red; margin-bottom: 14px;
-
 }
-
 .warning-copy { color: #ddd; font-size: 12px; letter-spacing: 3px; line-height: 2; }
-
 @keyframes warningFade { from { opacity: 0; } to { opacity: 1; } }
 
-
-
 /* WELCOME + MAIN PORTAL */
-
 #portalWelcome, #mainPortal {
-
     position: fixed; inset: 0; display: none; overflow: hidden;
-
     color: white; background:
-
       radial-gradient(ellipse at 50% 45%, rgba(120,0,0,.24), transparent 55%),
-
       linear-gradient(135deg,#090000,#000,#120000);
-
 }
-
 #portalWelcome { z-index: 15; align-items: center; justify-content: center; text-align: center; }
-
 .welcome-content { position: relative; z-index: 3; width: 92%; padding: 25px; }
-
 .welcome-kicker { color:#ff5555; font-size:11px; letter-spacing:6px; margin-bottom:22px; }
-
 .welcome-title {
-
     font-size: clamp(36px,8vw,76px); line-height:1.12; font-weight:900;
-
     letter-spacing: clamp(2px,1vw,8px); color:#fff;
-
     text-shadow:0 0 12px red,0 0 35px rgba(255,0,0,.7);
-
     animation: welcomePulse 2.8s ease-in-out infinite alternate;
-
 }
-
 .welcome-title span { color:#ff2424; }
-
 .welcome-subtitle { margin:22px 0 32px; color:#aaa; font-size:11px; letter-spacing:4px; }
-
 .welcome-next {
-
     width:170px; height:58px; border:1px solid #ff2424; border-radius:40px;
-
     color:#ff3333; background:rgba(255,0,0,.08); font-weight:bold;
-
     letter-spacing:6px; cursor:pointer; box-shadow:0 0 18px rgba(255,0,0,.35);
-
     animation: portalGlow 2s infinite alternate; transition:.3s;
-
 }
-
 .welcome-next:hover { transform:scale(1.08); background:rgba(255,0,0,.22); color:white; }
-
 @keyframes welcomePulse {
-
     from { text-shadow:0 0 10px rgba(255,0,0,.45),0 0 24px rgba(180,0,0,.3); }
-
     to { text-shadow:0 0 20px red,0 0 55px rgba(255,0,0,.75); }
-
 }
-
 #mainPortal {
-
     z-index:16;
-
     padding: clamp(16px,4vw,45px);
-
     overflow-y:auto;
-
     -webkit-overflow-scrolling: touch;
-
     touch-action: pan-y;
-
 }
-
 .portal-particles { position:fixed; inset:0; overflow:hidden; pointer-events:none; }
-
 .portal-particle {
-
     position:absolute; bottom:-15px; width:3px; height:3px; border-radius:50%;
-
     background:#ff2525; box-shadow:0 0 10px red; animation:securityFloat linear infinite;
-
 }
-
 .main-portal-inner { position:relative; z-index:2; max-width:1050px; min-height:100%; margin:0 auto; display:flex; flex-direction:column; justify-content:flex-start; padding-bottom:24px; }
-
 .main-portal-heading { text-align:center; margin-bottom:22px; }
-
 .main-portal-heading .eyebrow { color:#ff4444; font-size:10px; letter-spacing:6px; margin-bottom:8px; }
-
 .main-portal-heading h2 { font-size:clamp(28px,5.5vw,52px); letter-spacing:5px; text-shadow:0 0 22px red; }
-
 .portal-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
-
 .portal-tile {
-
     min-height:132px; display:flex; align-items:center; justify-content:center;
-
     position:relative; overflow:hidden; border:1px solid rgba(255,35,35,.65);
-
     background:linear-gradient(145deg,rgba(70,0,0,.38),rgba(5,0,0,.88));
-
     box-shadow:0 0 18px rgba(255,0,0,.12),inset 0 0 22px rgba(255,0,0,.06);
-
     animation:tileFloat 5s ease-in-out infinite alternate;
-
 }
-
 .portal-tile:nth-child(2n) { animation-delay:-2s; }
-
 .portal-tile[onclick] { cursor:pointer; }
-
 .portal-tile::before {
-
     content:""; position:absolute; inset:-60%;
-
     background:linear-gradient(115deg,transparent 45%,rgba(255,50,50,.12),transparent 55%);
-
     transform:translateX(-55%); animation:tileSweep 6s linear infinite;
-
 }
-
 .portal-tile span { position:relative; z-index:1; display:flex; align-items:center; justify-content:center; width:100%; height:100%; padding:0 12px; text-align:center; color:#ff5555; font-size:12px; letter-spacing:5px; line-height:1.6; }
-
 .comeback-exit {
-
     position:relative; align-self:center; margin-top:28px; min-width:230px; min-height:48px;
-
     padding:0 24px; overflow:hidden; border:1px solid rgba(255,70,70,.9); border-radius:30px;
-
     color:#fff; background:linear-gradient(135deg,rgba(90,0,0,.78),rgba(8,0,0,.96));
-
     font-size:11px; font-weight:800; letter-spacing:4px; cursor:pointer;
-
     box-shadow:0 0 12px rgba(255,0,0,.45),0 0 28px rgba(255,0,0,.2),inset 0 0 14px rgba(255,0,0,.14);
-
     text-shadow:0 0 8px rgba(255,70,70,.8);
-
     animation:comebackGlow 2.2s ease-in-out infinite alternate;
-
 }
-
 .comeback-exit::before {
-
     content:""; position:absolute; top:0; left:-130%; width:75%; height:100%;
-
     background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);
-
     transform:skewX(-24deg); animation:comebackShine 3.4s ease-in-out infinite;
-
 }
-
 .comeback-exit span { position:relative; z-index:1; }
-
 .comeback-exit:active { transform:scale(.97); }
-
 @keyframes comebackGlow {
-
     from { box-shadow:0 0 10px rgba(255,0,0,.35),0 0 20px rgba(255,0,0,.14),inset 0 0 12px rgba(255,0,0,.1); }
-
     to { box-shadow:0 0 18px rgba(255,30,30,.75),0 0 38px rgba(255,0,0,.35),inset 0 0 18px rgba(255,0,0,.2); }
-
 }
-
 @keyframes comebackShine { 0%,35% { left:-130%; } 75%,100% { left:150%; } }
-
 @keyframes tileFloat { from { transform:translateY(0); } to { transform:translateY(-8px); } }
-
 @keyframes tileSweep { to { transform:translateX(55%); } }
-
 @media(max-width:650px) {
-
     #mainPortal { padding: 18px 14px 48px; }
-
     .main-portal-heading { margin-bottom:18px; }
-
     .portal-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-
     .portal-tile { min-height:112px; }
-
     .comeback-exit { margin-top:24px; margin-bottom:28px; min-height:48px; }
-
 }
-
-
-
-
 
 
 
 /* JIN PROFILE PAGE - FIRST MAIN PORTAL BOX ONLY */
-
 #jinProfile {
-
     position: fixed;
-
     inset: 0;
-
     z-index: 50;
-
     display: none;
-
     align-items: center;
-
     justify-content: center;
-
     overflow-y: auto;
-
     padding: 28px 18px;
-
     color: #fff;
-
     background: #020000;
-
 }
-
 #jinProfile::before {
-
     content: "";
-
     position: fixed;
-
     inset: 0;
-
     z-index: 0;
-
     background-image: url("dan.jpg");
-
     background-size: cover;
-
     background-position: center;
-
     background-repeat: no-repeat;
-
     opacity: .60;
-
 }
-
 #jinProfile::after {
-
     content: "";
-
     position: fixed;
-
     inset: 0;
-
     z-index: 0;
-
     pointer-events: none;
-
     background: linear-gradient(145deg, rgba(0,0,0,.48), rgba(12,0,0,.62));
-
 }
-
 .jin-profile-card {
-
     position: relative;
-
     z-index: 1;
-
     width: min(680px, 94vw);
-
     margin: auto;
-
     padding: clamp(25px, 5vw, 46px);
-
     border: 1px solid rgba(255,35,35,.72);
-
     background: rgba(3,0,0,.72);
-
     box-shadow: 0 0 35px rgba(255,0,0,.22), inset 0 0 28px rgba(255,0,0,.07);
-
     backdrop-filter: blur(5px);
-
     text-align: center;
-
 }
-
 .jin-profile-eyebrow {
-
     color: #ff5555;
-
     font-size: 10px;
-
     letter-spacing: 5px;
-
     margin-bottom: 14px;
-
 }
-
 .jin-profile-name {
-
     color: #fff;
-
     font-size: clamp(38px, 8vw, 62px);
-
     letter-spacing: 7px;
-
     text-shadow: 0 0 14px red, 0 0 32px rgba(255,0,0,.55);
-
     margin-bottom: 25px;
-
 }
-
 .jin-profile-details {
-
     color: #eee;
-
     font-size: clamp(12px, 2.5vw, 14px);
-
     line-height: 2.05;
-
     letter-spacing: 1.2px;
-
     overflow-wrap: anywhere;
-
 }
-
 .jin-profile-details .jin-accent {
-
     color: #ff6262;
-
 }
-
 .jin-profile-divider {
-
     width: 68%;
-
     height: 1px;
-
     margin: 21px auto;
-
     background: linear-gradient(90deg, transparent, #ff2424, transparent);
-
     box-shadow: 0 0 10px rgba(255,0,0,.55);
-
 }
-
 .jin-profile-return {
-
     width: 155px;
-
     height: 48px;
-
     margin-top: 28px;
-
     border: 1px solid #ff2424;
-
     border-radius: 40px;
-
     color: #ff4444;
-
     background: rgba(255,0,0,.08);
-
     font-weight: bold;
-
     letter-spacing: 4px;
-
     cursor: pointer;
-
     box-shadow: 0 0 18px rgba(255,0,0,.25);
-
     transition: .3s;
-
 }
-
 .jin-profile-return:hover {
-
     transform: scale(1.06);
-
     color: #fff;
-
     background: rgba(255,0,0,.2);
-
 }
-
-
-
 
 
 /* SECOND BOX - WHAT IS REALLY HAPPENING */
-
 #jinroStatus {
-
     position: fixed;
-
     inset: 0;
-
     z-index: 51;
-
     display: none;
-
     align-items: center;
-
     justify-content: center;
-
     overflow-y: auto;
-
     padding: 24px 14px;
-
     color: #fff;
-
     background:
-
         radial-gradient(ellipse at 50% 15%, rgba(150,0,0,.22), transparent 55%),
-
         rgba(0,0,0,.97);
-
 }
-
 #jinroStatus::before {
-
     content: "";
-
     position: fixed;
-
     inset: 0;
-
     pointer-events: none;
-
     background: repeating-linear-gradient(to bottom, transparent 0 4px, rgba(255,0,0,.025) 5px);
-
 }
-
 .jinro-status-card {
-
     position: relative;
-
     z-index: 1;
-
     width: min(850px, 96vw);
-
     max-height: 92vh;
-
     overflow-y: auto;
-
     padding: clamp(22px, 4vw, 42px);
-
     border: 1px solid rgba(255,35,35,.78);
-
     background: linear-gradient(145deg, rgba(20,0,0,.97), rgba(2,0,0,.98) 55%, rgba(18,0,0,.96));
-
     box-shadow: 0 0 25px rgba(255,0,0,.28), 0 0 70px rgba(150,0,0,.15), inset 0 0 35px rgba(255,0,0,.06);
-
     backdrop-filter: blur(8px);
-
 }
-
 .jinro-status-kicker {
-
     color: #ff5555;
-
     text-align: center;
-
     font-size: 10px;
-
     letter-spacing: 5px;
-
     margin-bottom: 12px;
-
     text-shadow: 0 0 12px red;
-
 }
-
 .jinro-status-title {
-
     color: #fff;
-
     text-align: center;
-
     font-size: clamp(25px, 5vw, 42px);
-
     letter-spacing: clamp(2px, .8vw, 7px);
-
     line-height: 1.2;
-
     margin-bottom: 8px;
-
     text-shadow: 0 0 12px red, 0 0 32px rgba(255,0,0,.55);
-
 }
-
 .jinro-status-subtitle {
-
     color: #a94444;
-
     text-align: center;
-
     font-size: 9px;
-
     letter-spacing: 3px;
-
     margin-bottom: 25px;
-
 }
-
 .jinro-status-line {
-
     height: 1px;
-
     margin: 0 auto 24px;
-
     background: linear-gradient(90deg, transparent, #ff2424, transparent);
-
     box-shadow: 0 0 12px red;
-
 }
-
 .jinro-status-copy {
-
     color: #d8d0d0;
-
     font-size: clamp(12px, 1.8vw, 14px);
-
     line-height: 2;
-
     letter-spacing: .35px;
-
     overflow-wrap: anywhere;
-
 }
-
 .jinro-status-copy p { margin: 0 0 17px; }
-
 .jinro-status-copy strong { color: #ff6666; font-weight: 700; }
-
 .jinro-status-warning {
-
     margin-top: 22px;
-
     padding: 13px 15px;
-
     border-left: 2px solid #ff2424;
-
     color: #ff7777;
-
     background: rgba(120,0,0,.13);
-
     font-size: 10px;
-
     letter-spacing: 1.5px;
-
     line-height: 1.9;
-
 }
-
 .jinro-status-return {
-
     display: block;
-
     width: 155px;
-
     height: 46px;
-
     margin: 25px auto 0;
-
     border: 1px solid #ff2424;
-
     border-radius: 30px;
-
     color: #ff5555;
-
     background: rgba(255,0,0,.08);
-
     font-weight: bold;
-
     letter-spacing: 4px;
-
     cursor: pointer;
-
     box-shadow: 0 0 18px rgba(255,0,0,.25);
-
     transition: .3s;
-
 }
-
 .jinro-status-return:hover {
-
     transform: scale(1.06);
-
     color: #fff;
-
     background: rgba(255,0,0,.2);
-
     box-shadow: 0 0 28px rgba(255,0,0,.5);
-
 }
-
 .portal-tile[onclick] { cursor: pointer; }
 
 
-
-
-
 /* THIRD BOX - IKAW */
-
 #ikawPage {
-
     position: fixed; inset: 0; z-index: 52; display: none;
-
     align-items: center; justify-content: center; overflow-y: auto;
-
     padding: 24px 14px; color: #fff;
-
     background: radial-gradient(ellipse at 50% 12%, rgba(150,0,0,.24), transparent 56%), linear-gradient(145deg,#080000,#000 58%,#100000);
-
 }
-
 #ikawPage::before {
-
     content: ""; position: fixed; inset: 0; pointer-events: none;
-
     background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
-
 }
-
 .ikaw-card {
-
     position: relative; z-index: 1; width: min(850px,96vw); max-height: 92vh;
-
     overflow-y: auto; padding: clamp(22px,4vw,42px);
-
     border: 1px solid rgba(255,35,35,.78);
-
     background: linear-gradient(145deg,rgba(20,0,0,.97),rgba(2,0,0,.98) 55%,rgba(18,0,0,.96));
-
     box-shadow: 0 0 25px rgba(255,0,0,.28),0 0 70px rgba(150,0,0,.15),inset 0 0 35px rgba(255,0,0,.06);
-
     backdrop-filter: blur(8px);
-
 }
-
 .ikaw-kicker { color:#ff5555; text-align:center; font-size:10px; letter-spacing:5px; margin-bottom:12px; text-shadow:0 0 12px red; }
-
 .ikaw-title {
-
     color:#fff; text-align:center; font-size:clamp(36px,7vw,58px);
-
     letter-spacing:9px; line-height:1.2; margin-bottom:24px;
-
     text-shadow:0 0 12px red,0 0 32px rgba(255,0,0,.55);
-
 }
-
 .ikaw-divider { height:1px; margin:22px auto; background:linear-gradient(90deg,transparent,#ff2424,transparent); box-shadow:0 0 12px red; }
-
 .ikaw-copy { color:#e2dada; font-size:clamp(13px,1.9vw,15px); line-height:2.05; letter-spacing:.25px; overflow-wrap:anywhere; }
-
 .ikaw-copy p { margin:0 0 19px; }
-
 .ikaw-copy .ikaw-emphasis {
-
     display:block; margin:28px 0; color:#ff6262; text-align:center;
-
     font-size:clamp(17px,3vw,22px); line-height:1.7; font-weight:800;
-
     letter-spacing:.7px; text-shadow:0 0 14px rgba(255,0,0,.45);
-
 }
-
 .ikaw-copy .ikaw-english { color:#fff; font-weight:600; }
-
 .ikaw-return {
-
     display:block; width:155px; height:46px; margin:25px auto 0;
-
     border:1px solid #ff2424; border-radius:30px; color:#ff5555;
-
     background:rgba(255,0,0,.08); font-weight:bold; letter-spacing:4px;
-
     cursor:pointer; box-shadow:0 0 18px rgba(255,0,0,.25); transition:.3s;
-
 }
-
 .ikaw-return:hover { transform:scale(1.06); color:#fff; background:rgba(255,0,0,.2); box-shadow:0 0 28px rgba(255,0,0,.5); }
 
 
 
-
-
-
-
 /* FOURTH BOX - XIAO VIDEO / FUTURE BOX NOTICES / SATISFACTION VIDEO */
-
 #xiaoVideoPage, #fallinVideoPage, #comingSoonPage, #satisfactionVideoPage {
-
     position: fixed; inset: 0; z-index: 53; display: none;
-
     align-items: center; justify-content: center; overflow-y: auto;
-
     padding: 24px 14px; color: #fff;
-
     background: radial-gradient(ellipse at 50% 12%, rgba(150,0,0,.24), transparent 56%), linear-gradient(145deg,#080000,#000 58%,#100000);
-
 }
-
 #xiaoVideoPage::before, #fallinVideoPage::before, #comingSoonPage::before, #satisfactionVideoPage::before {
-
     content: ""; position: fixed; inset: 0; pointer-events: none;
-
     background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
-
 }
-
 .portal-extra-card {
-
     position: relative; z-index: 1; width: min(760px,96vw);
-
     max-height: 92vh; overflow-y: auto; padding: clamp(22px,4vw,38px);
-
     border: 1px solid rgba(255,35,35,.78);
-
     background: linear-gradient(145deg,rgba(20,0,0,.97),rgba(2,0,0,.98) 55%,rgba(18,0,0,.96));
-
     box-shadow: 0 0 25px rgba(255,0,0,.28),0 0 70px rgba(150,0,0,.15),inset 0 0 35px rgba(255,0,0,.06);
-
     backdrop-filter: blur(8px); text-align: center;
-
 }
-
 .portal-extra-note {
-
     color: #ff7777; font-size: 10px; letter-spacing: 2px;
-
     line-height: 1.9; margin: 0 auto 22px; max-width: 620px;
-
 }
-
 .portal-extra-title {
-
     color: #fff; font-size: clamp(25px,5vw,40px); letter-spacing: 6px;
-
     margin-bottom: 12px; text-shadow: 0 0 12px red,0 0 32px rgba(255,0,0,.55);
-
 }
-
 .xiao-video {
-
     display: block; width: min(560px,100%); max-height: 55vh;
-
     margin: 0 auto; object-fit: contain; background: #000;
-
     border: 1px solid rgba(255,35,35,.65);
-
     box-shadow: 0 0 22px rgba(255,0,0,.25),0 0 45px rgba(255,0,0,.12);
-
 }
-
 .portal-extra-message {
-
     color: #ddd; font-size: 13px; line-height: 2;
-
     letter-spacing: 1.5px; margin: 18px auto 4px;
-
 }
-
 .portal-extra-return {
-
     width: 155px; height: 46px; margin: 25px auto 0;
-
     border: 1px solid #ff2424; border-radius: 30px; color: #ff5555;
-
     background: rgba(255,0,0,.08); font-weight: bold; letter-spacing: 4px;
-
     cursor: pointer; box-shadow: 0 0 18px rgba(255,0,0,.25); transition: .3s;
-
 }
-
 .portal-extra-return:hover { transform: scale(1.06); color: #fff; background: rgba(255,0,0,.2); box-shadow: 0 0 28px rgba(255,0,0,.5); }
 
 
-
-
-
 .condition-photo {
-
     display: block;
-
     width: min(340px, 82%);
-
     max-height: 290px;
-
     object-fit: cover;
-
     margin: 0 auto 24px;
-
     border-radius: 12px;
-
     border: 1px solid rgba(255,35,35,.65);
-
     box-shadow: 0 0 22px rgba(255,0,0,.28), 0 0 45px rgba(255,0,0,.14);
-
 }
-
-
 
 /* SEVENTH BOX - YEP! */
-
 #yepPage {
-
     position: fixed; inset: 0; z-index: 54; display: none;
-
     align-items: center; justify-content: center; overflow-y: auto;
-
     padding: 24px 14px; color: #fff;
-
     background: radial-gradient(ellipse at 50% 12%, rgba(150,0,0,.24), transparent 56%), linear-gradient(145deg,#080000,#000 58%,#100000);
-
 }
-
 #yepPage::before {
-
     content: ""; position: fixed; inset: 0; pointer-events: none;
-
     background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
-
 }
-
-
 
 /* EIGHTH BOX - EYES */
-
 #eyesPage {
-
     position: fixed; inset: 0; z-index: 55; display: none;
-
     align-items: center; justify-content: center; overflow-y: auto;
-
     padding: 24px 14px; color: #fff;
-
     background: radial-gradient(ellipse at 50% 12%, rgba(150,0,0,.24), transparent 56%), linear-gradient(145deg,#080000,#000 58%,#100000);
-
 }
-
 #eyesPage::before {
-
     content: ""; position: fixed; inset: 0; pointer-events: none;
-
     background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
-
 }
-
 .eyes-sequence-block {
-
     text-align: center;
-
     margin-bottom: 48px;
-
 }
-
 .eyes-sequence-block:last-of-type {
-
     margin-bottom: 18px;
-
 }
-
 .eyes-photo {
-
     display: block;
-
     width: min(360px, 86%);
-
     max-height: 320px;
-
     object-fit: cover;
-
     margin: 0 auto 18px;
-
     border-radius: 12px;
-
     border: 1px solid rgba(255,35,35,.65);
-
     box-shadow: 0 0 22px rgba(255,0,0,.28), 0 0 45px rgba(255,0,0,.14);
-
 }
-
 .eyes-caption {
-
     color: #fff;
-
     font-size: clamp(16px, 2.8vw, 20px);
-
     letter-spacing: 1px;
-
     line-height: 1.7;
-
     margin: 0;
-
 }
-
 .eyes-hug {
-
     display: inline-block;
-
     font-size: clamp(28px, 5vw, 38px);
-
     line-height: 1.25;
-
 }
-
-
 
 /* NINTH BOX - AWAY VIDEO */
-
 #awayVideoPage {
-
     position: fixed; inset: 0; z-index: 56; display: none;
-
     align-items: center; justify-content: center; overflow-y: auto;
-
     padding: 24px 14px; color: #fff;
-
     background: radial-gradient(ellipse at 50% 12%, rgba(150,0,0,.24), transparent 56%), linear-gradient(145deg,#080000,#000 58%,#100000);
-
 }
-
 #awayVideoPage::before {
-
     content: ""; position: fixed; inset: 0; pointer-events: none;
-
     background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
-
 }
-
-
 
 /* XIAO PROMISE INTERSTITIAL BEFORE MAIN PORTAL */
-
 #xiaoPromiseScreen {
-
     position: fixed; inset: 0; z-index: 16; display: none;
-
     align-items: center; justify-content: center; overflow-y: auto;
-
     padding: 24px 16px; text-align: center; color: #fff;
-
     background:
-
       radial-gradient(ellipse at 50% 42%, rgba(135,0,0,.26), transparent 58%),
-
       linear-gradient(135deg,#090000,#000 55%,#120000);
-
 }
-
 #xiaoPromiseScreen::before {
-
     content: ""; position: fixed; inset: 0; pointer-events: none;
-
     background: repeating-linear-gradient(to bottom,transparent 0 4px,rgba(255,0,0,.025) 5px);
-
 }
-
 .promise-content {
-
     position: relative; z-index: 2; width: min(760px, 95vw);
-
     margin: auto; padding: clamp(22px, 4.5vw, 40px) clamp(14px, 3vw, 28px);
-
 }
-
 .promise-kicker {
-
     color: #ff5555; font-size: 10px; letter-spacing: 5px;
-
     margin-bottom: 18px; text-shadow: 0 0 12px red;
-
 }
-
 .promise-headline {
-
     font-size: clamp(26px, 6.2vw, 48px);
-
     font-weight: 900;
-
     line-height: 1.32;
-
     letter-spacing: clamp(1px, .4vw, 3px);
-
     color: #fff;
-
     text-shadow: 0 0 14px rgba(255,0,0,.85), 0 0 38px rgba(180,0,0,.55);
-
     margin-bottom: 22px;
-
 }
-
 .promise-trust {
-
     font-size: clamp(20px, 4.8vw, 34px);
-
     font-weight: 900;
-
     line-height: 1.35;
-
     letter-spacing: clamp(1px, .3vw, 2.5px);
-
     color: #ff5555;
-
     text-shadow: 0 0 14px rgba(255,0,0,.65);
-
     margin-bottom: 26px;
-
 }
-
 .promise-subnote {
-
     max-width: 600px;
-
     margin: 0 auto 34px;
-
     font-size: clamp(11px, 2.3vw, 13px);
-
     line-height: 1.85;
-
     letter-spacing: 1px;
-
     color: #b8aeae;
-
 }
-
 .promise-enter-btn {
-
     position: relative;
-
     display: inline-flex;
-
     align-items: center;
-
     justify-content: center;
-
     min-width: 210px;
-
     min-height: 54px;
-
     padding: 12px 28px;
-
     border: 1px solid #ff2424;
-
     border-radius: 40px;
-
     background: linear-gradient(135deg, rgba(95,0,0,.78), rgba(10,0,0,.96));
-
     color: #fff;
-
     font-size: clamp(14px, 3.2vw, 18px);
-
     font-weight: 800;
-
     letter-spacing: 2.5px;
-
     cursor: pointer;
-
     box-shadow: 0 0 16px rgba(255,0,0,.45), 0 0 36px rgba(255,0,0,.22), inset 0 0 14px rgba(255,0,0,.15);
-
     text-shadow: 0 0 10px rgba(255,60,60,.8);
-
     animation: portalGlow 2s infinite alternate;
-
     transition: transform .3s ease, background .3s ease, box-shadow .3s ease;
-
 }
-
 .promise-enter-btn:hover {
-
     transform: scale(1.06);
-
     background: linear-gradient(135deg, rgba(155,0,0,.88), rgba(20,0,0,.98));
-
     box-shadow: 0 0 24px red, 0 0 55px rgba(255,0,0,.5);
-
 }
-
-
 
 /* TENTH BOX - YOU WANT TO SAY SOMETHING? (RED GALAXY + SATURN + 5S & 4S FADE DELAYS) */
-
 #saySomethingPage {
-
     position: fixed;
-
     inset: 0;
-
     z-index: 57;
-
     display: none;
-
     align-items: center;
-
     justify-content: center;
-
     overflow-y: auto;
-
     padding: 24px 14px;
-
     color: #fff;
-
     background:
-
         radial-gradient(ellipse at 50% 18%, rgba(165, 0, 0, .28), transparent 58%),
-
         linear-gradient(145deg, #090000, #000 58%, #120000);
-
 }
-
-
 
 .say-galaxy-layer {
-
     position: fixed;
-
     inset: 0;
-
     z-index: 0;
-
     pointer-events: none;
-
     overflow: hidden;
-
     opacity: 0;
-
     transition: opacity 1.8s ease-in-out, filter 1.8s ease-in-out, transform 1.8s ease-in-out;
-
 }
-
-
 
 #saySomethingPage.galaxy-active .say-galaxy-layer {
-
     opacity: 1;
-
 }
-
-
 
 .say-nebula-field {
-
     position: absolute;
-
     inset: -20%;
-
     background:
-
         radial-gradient(circle at 22% 28%, rgba(255, 22, 22, .22), transparent 44%),
-
         radial-gradient(circle at 78% 68%, rgba(175, 0, 0, .26), transparent 48%),
-
         radial-gradient(circle at 52% 45%, rgba(255, 65, 45, .14), transparent 55%),
-
         conic-gradient(from 120deg at 50% 50%, rgba(120, 0, 0, .14), rgba(0, 0, 0, .2), rgba(220, 15, 15, .18), rgba(0, 0, 0, .2), rgba(120, 0, 0, .14));
-
     filter: blur(18px);
-
     animation: galaxySwirl 26s linear infinite;
-
     transition: filter 1.6s ease, transform 1.6s ease, opacity 1.6s ease;
-
 }
-
-
 
 #saySomethingPage.galaxy-universe-shifted .say-nebula-field {
-
     transform: scale(1.14) rotate(14deg);
-
     filter: blur(22px) hue-rotate(-14deg) saturate(1.35);
-
 }
-
-
 
 @keyframes galaxySwirl {
-
     0% { transform: rotate(0deg) scale(1); }
-
     50% { transform: rotate(180deg) scale(1.08); }
-
     100% { transform: rotate(360deg) scale(1); }
-
 }
-
-
 
 .say-star {
-
     position: absolute;
-
     border-radius: 50%;
-
     background: #ffd6d6;
-
     box-shadow: 0 0 8px rgba(255, 65, 65, .9), 0 0 18px rgba(255, 0, 0, .65);
-
     animation: sayStarTwinkle var(--twinkle-dur, 3.2s) ease-in-out infinite alternate;
-
 }
-
-
 
 @keyframes sayStarTwinkle {
-
     0% { opacity: .22; transform: scale(.75); }
-
     100% { opacity: 1; transform: scale(1.25); }
-
 }
-
-
 
 .say-falling-star {
-
     position: absolute;
-
     top: -12%;
-
     left: var(--start-x, 50%);
-
     width: var(--streak-len, 110px);
-
     height: 2px;
-
     border-radius: 999px;
-
     background: linear-gradient(90deg, rgba(255, 90, 90, 0), rgba(255, 140, 140, .85), #ffffff);
-
     box-shadow: 0 0 12px rgba(255, 35, 35, .95), 0 0 24px rgba(255, 0, 0, .65);
-
     transform: rotate(34deg);
-
     opacity: 0;
-
     animation: fallingStarStreak var(--fall-dur, 2.8s) linear infinite;
-
     animation-delay: var(--fall-delay, 0s);
-
 }
-
-
 
 @keyframes fallingStarStreak {
-
     0% {
-
         opacity: 0;
-
         transform: translate3d(0, 0, 0) rotate(34deg) scale(.85);
-
     }
-
     12% {
-
         opacity: 1;
-
     }
-
     82% {
-
         opacity: .9;
-
     }
-
     100% {
-
         opacity: 0;
-
         transform: translate3d(calc(var(--drift-x, 220px) * -1), 115vh, 0) rotate(34deg) scale(1.1);
-
     }
-
 }
-
-
 
 /* RED GALAXY SATURN */
-
 .say-saturn-system {
-
     position: fixed;
-
     top: clamp(18px, 6vh, 64px);
-
     right: clamp(14px, 6vw, 84px);
-
     width: clamp(92px, 18vw, 152px);
-
     height: clamp(92px, 18vw, 152px);
-
     z-index: 1;
-
     pointer-events: none;
-
     opacity: 0;
-
     transform: translateY(14px) scale(.88) rotate(-14deg);
-
     transition: opacity 1.8s ease-in-out, transform 1.8s ease-in-out, filter 1.6s ease-in-out;
-
 }
-
-
 
 #saySomethingPage.galaxy-active .say-saturn-system {
-
     opacity: .92;
-
     transform: translateY(0) scale(1) rotate(-14deg);
-
 }
-
-
 
 #saySomethingPage.galaxy-universe-shifted .say-saturn-system {
-
     opacity: 1;
-
     transform: translate3d(-12px, 8px, 0) scale(1.1) rotate(-21deg);
-
     filter: drop-shadow(0 0 28px rgba(255, 30, 30, .75));
-
 }
-
-
 
 .saturn-globe {
-
     position: absolute;
-
     left: 50%;
-
     top: 50%;
-
     width: 56%;
-
     height: 56%;
-
     transform: translate(-50%, -50%);
-
     border-radius: 50%;
-
     background:
-
         radial-gradient(circle at 32% 28%, #ff8a8a 0%, #d41111 46%, #450000 88%, #120000 100%);
-
     box-shadow:
-
         0 0 24px rgba(255, 25, 25, .65),
-
         inset -10px -10px 18px rgba(0, 0, 0, .85),
-
         inset 6px 6px 12px rgba(255, 160, 160, .28);
-
     overflow: hidden;
-
 }
-
-
 
 .saturn-globe::before {
-
     content: "";
-
     position: absolute;
-
     inset: 22% -10% 24% -10%;
-
     background: repeating-linear-gradient(
-
         -12deg,
-
         rgba(255, 90, 90, .14) 0 5px,
-
         rgba(35, 0, 0, .38) 5px 10px
-
     );
-
 }
-
-
 
 .saturn-ring {
-
     position: absolute;
-
     left: 50%;
-
     top: 50%;
-
     width: 118%;
-
     height: 36%;
-
     transform: translate(-50%, -50%) rotate(-12deg);
-
     border-radius: 50%;
-
     border: 5px solid rgba(255, 95, 95, .62);
-
     box-shadow:
-
         0 0 16px rgba(255, 35, 35, .55),
-
         inset 0 0 12px rgba(255, 130, 130, .35);
-
     animation: saturnRingPulse 4.5s ease-in-out infinite alternate;
-
 }
-
-
 
 .saturn-ring::after {
-
     content: "";
-
     position: absolute;
-
     inset: 5px 8px;
-
     border-radius: 50%;
-
     border: 2px dashed rgba(255, 180, 180, .38);
-
 }
-
-
 
 @keyframes saturnRingPulse {
-
     from { opacity: .72; }
-
     to { opacity: 1; }
-
 }
-
-
 
 .say-something-card {
-
     position: relative;
-
     z-index: 2;
-
     width: min(680px, 96vw);
-
     max-height: 92vh;
-
     overflow-y: auto;
-
     padding: clamp(22px, 4vw, 38px);
-
     border: 1px solid rgba(255,35,35,.78);
-
     background: linear-gradient(145deg,rgba(20,0,0,.92),rgba(2,0,0,.95) 55%,rgba(18,0,0,.92));
-
     box-shadow: 0 0 25px rgba(255,0,0,.28),0 0 70px rgba(150,0,0,.15),inset 0 0 35px rgba(255,0,0,.06);
-
     backdrop-filter: blur(8px);
-
     text-align: center;
-
     transition: border-color 1.4s ease, box-shadow 1.4s ease, background 1.4s ease;
-
 }
-
-
 
 #saySomethingPage.galaxy-universe-shifted .say-something-card {
-
     border-color: rgba(255, 75, 75, .95);
-
     background: linear-gradient(145deg, rgba(36, 0, 0, .86), rgba(4, 0, 0, .92) 55%, rgba(30, 0, 0, .86));
-
     box-shadow: 0 0 38px rgba(255, 25, 25, .45), 0 0 85px rgba(180, 0, 0, .28), inset 0 0 38px rgba(255, 30, 30, .12);
-
 }
-
-
 
 .say-something-wrap {
-
     margin-top: 18px;
-
 }
-
 .say-something-area {
-
     width: 100%;
-
     min-height: 130px;
-
     padding: 14px 16px;
-
     border: 1px solid rgba(255,55,55,.7);
-
     border-radius: 10px;
-
     background: rgba(0,0,0,.78);
-
     color: #fff;
-
     font-family: Arial, sans-serif;
-
     font-size: 14px;
-
     line-height: 1.6;
-
     resize: vertical;
-
     outline: none;
-
 }
-
 .say-something-area:focus {
-
     border-color: #ff2424;
-
     box-shadow: 0 0 14px rgba(255,0,0,.35);
-
 }
-
 .say-something-send {
-
     display: block;
-
     width: 100%;
-
     height: 46px;
-
     margin-top: 12px;
-
     border: 1px solid #ff2424;
-
     border-radius: 8px;
-
     background: linear-gradient(135deg, rgba(145,0,0,.88), rgba(15,0,0,.96));
-
     color: #fff;
-
     font-size: 13px;
-
     font-weight: 800;
-
     letter-spacing: 3px;
-
     cursor: pointer;
-
     box-shadow: 0 0 14px rgba(255,0,0,.35);
-
     transition: transform .2s ease, background .2s ease;
-
 }
-
 .say-something-send:hover:not(:disabled) {
-
     transform: scale(1.01);
-
     background: linear-gradient(135deg, rgba(185,0,0,.95), rgba(25,0,0,.98));
-
 }
-
 .say-something-send:disabled {
-
     opacity: .6;
-
     cursor: not-allowed;
-
 }
-
 .say-something-status {
-
     margin-top: 10px;
-
     min-height: 18px;
-
     font-size: 11px;
-
     letter-spacing: 1px;
-
     color: #ff8888;
-
 }
-
-
 
 /* HUB SCREEN AFTER COME IN XIAO BUTTON (5 ACTIVE BUTTONS IN MY DOMAIN - ALL CAPS) */
-
 #portalHubScreen {
-
     position: fixed;
-
     inset: 0;
-
     z-index: 16;
-
     display: none;
-
     align-items: center;
-
     justify-content: center;
-
     overflow-y: auto;
-
     padding: 28px 18px;
-
     color: #fff;
-
     background:
-
         radial-gradient(ellipse at 50% 35%, rgba(125, 0, 0, .25), transparent 58%),
-
         linear-gradient(135deg, #070000, #000 55%, #110000);
-
 }
-
 #portalHubScreen::before {
-
     content: "";
-
     position: fixed;
-
     inset: 0;
-
     pointer-events: none;
-
     background: repeating-linear-gradient(to bottom, transparent 0 4px, rgba(255, 0, 0, .025) 5px);
-
 }
-
 .hub-inner {
-
     position: relative;
-
     z-index: 2;
-
     width: min(1040px, 95vw);
-
     margin: auto;
-
     text-align: center;
-
 }
-
 .hub-title {
-
     font-size: clamp(26px, 5.5vw, 46px);
-
     font-weight: 900;
-
     letter-spacing: 5px;
-
     margin-bottom: 30px;
-
     text-shadow: 0 0 18px rgba(255, 0, 0, .7);
-
 }
-
 .hub-grid {
-
     display: grid;
-
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
     gap: 20px;
-
     align-items: stretch;
-
 }
-
 @media (max-width: 820px) {
-
     .hub-grid {
-
         grid-template-columns: 1fr;
-
         gap: 18px;
-
     }
-
 }
-
-
 
 /* BOX 1 IN HUB: MAIN PORTAL */
-
 .hub-main-btn {
-
     position: relative;
-
     min-height: 165px;
-
     padding: 24px 20px;
-
     border: 1px solid #ff2424;
-
     border-radius: 16px;
-
     background: linear-gradient(145deg, rgba(85, 0, 0, .55), rgba(6, 0, 0, .95));
-
     color: #fff;
-
     cursor: pointer;
-
     overflow: hidden;
-
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
-
     justify-content: center;
-
     gap: 10px;
-
     box-shadow: 0 0 22px rgba(255, 0, 0, .32), inset 0 0 22px rgba(255, 0, 0, .1);
-
     animation: portalGlow 2.4s infinite alternate;
-
     transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
-
 }
-
 .hub-main-btn::before {
-
     content: "";
-
     position: absolute;
-
     top: 0;
-
     left: -120%;
-
     width: 75%;
-
     height: 100%;
-
     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .22), transparent);
-
     transform: skewX(-24deg);
-
     animation: portalShine 3.4s ease-in-out infinite;
-
 }
-
 .hub-main-btn:hover {
-
     transform: translateY(-5px) scale(1.03);
-
     background: linear-gradient(145deg, rgba(145, 0, 0, .72), rgba(14, 0, 0, .98));
-
     box-shadow: 0 0 32px rgba(255, 0, 0, .65), inset 0 0 26px rgba(255, 0, 0, .22);
-
 }
-
 .hub-box-tag {
-
     font-size: 9px;
-
     letter-spacing: 4px;
-
     color: #ff7777;
-
 }
-
 .hub-main-label {
-
     font-size: clamp(20px, 3vw, 28px);
-
     font-weight: 900;
-
     letter-spacing: 4px;
-
     text-shadow: 0 0 14px red;
-
 }
-
 .hub-box-sub {
-
     font-size: 11px;
-
     letter-spacing: 2px;
-
     color: #c9bcbc;
-
 }
-
-
 
 /* NEW 3 HUB BUTTONS (2, 3, 4 - ALL CAPS) */
-
 .hub-topic-btn {
-
     position: relative;
-
     min-height: 165px;
-
     padding: 24px 20px;
-
     border: 1px solid rgba(255, 45, 45, .78);
-
     border-radius: 16px;
-
     background:
-
         radial-gradient(circle at 50% 25%, rgba(135, 0, 0, .28), transparent 65%),
-
         linear-gradient(145deg, rgba(55, 0, 0, .58), rgba(5, 0, 0, .96));
-
     color: #fff;
-
     cursor: pointer;
-
     overflow: hidden;
-
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
-
     justify-content: center;
-
     gap: 10px;
-
     box-shadow: 0 0 18px rgba(255, 0, 0, .22), inset 0 0 20px rgba(255, 0, 0, .08);
-
     transition: transform .28s ease, box-shadow .28s ease, background .28s ease, border-color .28s ease;
-
 }
-
 .hub-topic-btn::before {
-
     content: "";
-
     position: absolute;
-
     top: 0;
-
     left: -120%;
-
     width: 75%;
-
     height: 100%;
-
     background: linear-gradient(90deg, transparent, rgba(255, 90, 90, .2), transparent);
-
     transform: skewX(-24deg);
-
     animation: portalShine 4s ease-in-out infinite;
-
     pointer-events: none;
-
 }
-
 .hub-topic-btn:hover {
-
     transform: translateY(-5px) scale(1.03);
-
     border-color: #ff4d4d;
-
     background:
-
         radial-gradient(circle at 50% 25%, rgba(180, 0, 0, .42), transparent 65%),
-
         linear-gradient(145deg, rgba(110, 0, 0, .74), rgba(10, 0, 0, .98));
-
     box-shadow: 0 0 30px rgba(255, 0, 0, .52), inset 0 0 24px rgba(255, 0, 0, .18);
-
 }
-
 .hub-topic-label {
-
     position: relative;
-
     z-index: 1;
-
     font-size: clamp(16px, 2.4vw, 22px);
-
     font-weight: 900;
-
     letter-spacing: 2px;
-
     line-height: 1.35;
-
     color: #fff;
-
     text-shadow: 0 0 12px rgba(255, 0, 0, .72);
-
 }
-
-
 
 /* THE SUBTLE ART OF NOT GIVING A F*CK PAGE (BUTTON 2 IN HUB) */
-
 #subtleArtPage {
-
     position: fixed;
-
     inset: 0;
-
     z-index: 58;
-
     display: none;
-
     align-items: flex-start;
-
     justify-content: center;
-
     overflow-y: auto;
-
     -webkit-overflow-scrolling: touch;
-
     padding: 28px 14px 48px;
-
     color: #fff;
-
     background:
-
         radial-gradient(ellipse at 50% 10%, rgba(175, 18, 18, .32), transparent 52%),
-
         radial-gradient(ellipse at 85% 82%, rgba(120, 0, 0, .22), transparent 55%),
-
         linear-gradient(160deg, #090000, #000 54%, #130000);
-
 }
-
-
 
 #subtleArtPage::before {
-
     content: "";
-
     position: fixed;
-
     inset: 0;
-
     pointer-events: none;
-
     background: repeating-linear-gradient(to bottom, transparent 0 4px, rgba(255, 0, 0, .025) 5px);
-
 }
-
-
 
 .subtle-art-particles {
-
     position: fixed;
-
     inset: 0;
-
     overflow: hidden;
-
     pointer-events: none;
-
     z-index: 0;
-
 }
-
-
 
 .subtle-art-card {
-
     position: relative;
-
     z-index: 2;
-
     width: min(860px, 96vw);
-
     margin: auto;
-
     padding: clamp(24px, 4.5vw, 46px);
-
     border-radius: 18px;
-
     border: 1px solid rgba(255, 42, 42, .82);
-
     background: linear-gradient(155deg, rgba(24, 0, 0, .96), rgba(3, 0, 0, .98) 56%, rgba(19, 0, 0, .95));
-
     box-shadow:
-
         0 0 32px rgba(255, 0, 0, .3),
-
         0 0 85px rgba(150, 0, 0, .2),
-
         inset 0 0 38px rgba(255, 0, 0, .08);
-
     backdrop-filter: blur(8px);
-
     animation: subtleArtEntrance .55s cubic-bezier(.2, .8, .25, 1) both;
-
 }
-
-
 
 @keyframes subtleArtEntrance {
-
     from {
-
         opacity: 0;
-
         transform: translateY(20px) scale(.97);
-
         filter: blur(6px);
-
     }
-
     to {
-
         opacity: 1;
-
         transform: translateY(0) scale(1);
-
         filter: blur(0);
-
     }
-
 }
-
-
 
 .subtle-art-hero {
-
     position: relative;
-
     width: min(360px, 84%);
-
     margin: 0 auto 28px;
-
     border-radius: 14px;
-
     overflow: hidden;
-
     border: 1.5px solid rgba(255, 48, 48, .85);
-
     box-shadow:
-
         0 0 28px rgba(255, 0, 0, .38),
-
         0 14px 36px rgba(0, 0, 0, .92);
-
     animation: subtleHeroFloat 4.8s ease-in-out infinite alternate;
-
 }
-
-
 
 .subtle-art-hero::after {
-
     content: "";
-
     position: absolute;
-
     top: 0;
-
     left: -130%;
-
     width: 75%;
-
     height: 100%;
-
     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .24), transparent);
-
     transform: skewX(-24deg);
-
     animation: portalShine 4.2s ease-in-out infinite;
-
     pointer-events: none;
-
 }
-
-
 
 @keyframes subtleHeroFloat {
-
     from { transform: translateY(0); }
-
     to { transform: translateY(-6px); }
-
 }
-
-
 
 .subtle-art-photo {
-
     display: block;
-
     width: 100%;
-
     max-height: 400px;
-
     object-fit: cover;
-
     background: #050000;
-
 }
-
-
 
 .subtle-art-title {
-
     font-family: "Impact", "Haettenschweiler", "Arial Narrow Bold", "Trebuchet MS", sans-serif;
-
     text-align: center;
-
     font-size: clamp(26px, 5.4vw, 44px);
-
     font-weight: 900;
-
     letter-spacing: clamp(2px, .6vw, 4px);
-
     line-height: 1.15;
-
     color: #fff;
-
     text-shadow: 0 0 14px rgba(255, 0, 0, .85), 0 0 34px rgba(180, 0, 0, .55);
-
     margin-bottom: 8px;
-
 }
-
-
 
 .subtle-art-author {
-
     text-align: center;
-
     color: #ff6b6b;
-
     font-size: clamp(11px, 2.3vw, 13px);
-
     font-weight: 800;
-
     letter-spacing: 4px;
-
     margin-bottom: 22px;
-
 }
-
-
 
 .subtle-art-divider {
-
     height: 1px;
-
     width: 82%;
-
     margin: 26px auto;
-
     background: linear-gradient(90deg, transparent, #ff2424, #ff7070, #ff2424, transparent);
-
     box-shadow: 0 0 12px rgba(255, 0, 0, .6);
-
 }
-
-
 
 .subtle-art-intro {
-
     padding: 18px 20px;
-
     border-radius: 12px;
-
     border: 1px solid rgba(255, 45, 45, .34);
-
     background: rgba(95, 0, 0, .14);
-
     color: #ebe3e3;
-
     font-size: clamp(13px, 2.1vw, 15px);
-
     line-height: 2;
-
     letter-spacing: .5px;
-
     text-align: center;
-
 }
-
-
 
 .subtle-art-intro p + p {
-
     margin-top: 14px;
-
 }
-
-
 
 .subtle-art-section {
-
     margin-top: 30px;
-
 }
-
-
 
 .subtle-art-heading {
-
     font-family: "Impact", "Haettenschweiler", "Arial Narrow Bold", "Trebuchet MS", sans-serif;
-
     font-size: clamp(20px, 4vw, 28px);
-
     letter-spacing: 2.5px;
-
     color: #ff4747;
-
     text-shadow: 0 0 12px rgba(255, 0, 0, .6);
-
     margin-bottom: 16px;
-
     padding-left: 12px;
-
     border-left: 3px solid #ff2424;
-
 }
-
-
 
 .subtle-art-numbered-list {
-
     list-style: none;
-
     display: grid;
-
     gap: 10px;
-
 }
-
-
 
 .subtle-art-numbered-list li {
-
     display: flex;
-
     align-items: flex-start;
-
     gap: 12px;
-
     padding: 12px 15px;
-
     border-radius: 10px;
-
     border: 1px solid rgba(255, 40, 40, .28);
-
     background: linear-gradient(135deg, rgba(60, 0, 0, .26), rgba(5, 0, 0, .82));
-
     color: #f0e8e8;
-
     font-size: clamp(12.5px, 2vw, 14px);
-
     line-height: 1.75;
-
     letter-spacing: .45px;
-
     transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
-
 }
-
-
 
 .subtle-art-numbered-list li:hover {
-
     transform: translateX(4px);
-
     border-color: rgba(255, 75, 75, .72);
-
     box-shadow: 0 0 16px rgba(255, 0, 0, .22);
-
 }
-
-
 
 .subtle-num-badge {
-
     flex-shrink: 0;
-
     min-width: 28px;
-
     height: 26px;
-
     padding: 0 6px;
-
     border-radius: 6px;
-
     border: 1px solid rgba(255, 55, 55, .75);
-
     background: rgba(160, 0, 0, .35);
-
     color: #ff8585;
-
     font-size: 11px;
-
     font-weight: 900;
-
     display: inline-flex;
-
     align-items: center;
-
     justify-content: center;
-
     box-shadow: 0 0 10px rgba(255, 0, 0, .25);
-
 }
-
-
 
 .subtle-art-prose {
-
     padding: 18px 20px;
-
     border-radius: 12px;
-
     border: 1px solid rgba(255, 40, 40, .28);
-
     background: rgba(25, 0, 0, .42);
-
     color: #e4dada;
-
     font-size: clamp(13px, 2vw, 14.5px);
-
     line-height: 2;
-
     letter-spacing: .45px;
-
 }
-
-
 
 .subtle-art-prose p + p {
-
     margin-top: 15px;
-
 }
-
-
 
 .subtle-art-reminder {
-
     padding: 20px 22px;
-
     border-radius: 12px;
-
     border: 1px solid rgba(255, 55, 55, .6);
-
     border-left: 4px solid #ff2424;
-
     background: linear-gradient(145deg, rgba(90, 0, 0, .28), rgba(6, 0, 0, .9));
-
     box-shadow: 0 0 24px rgba(255, 0, 0, .18);
-
     color: #f3eaea;
-
     font-size: clamp(13px, 2vw, 14.5px);
-
     line-height: 2;
-
     letter-spacing: .45px;
-
 }
-
-
 
 .subtle-art-reminder p + p {
-
     margin-top: 15px;
-
 }
-
-
 
 .subtle-art-highlight {
-
     margin-top: 18px;
-
     padding-top: 14px;
-
     border-top: 1px solid rgba(255, 55, 55, .35);
-
     color: #ff7a7a;
-
     font-weight: 800;
-
     letter-spacing: .7px;
-
     text-shadow: 0 0 12px rgba(255, 0, 0, .45);
-
 }
-
-
 
 .subtle-art-signature-area {
-
     margin-top: 30px;
-
     padding-top: 18px;
-
     text-align: right;
-
 }
-
-
 
 .subtle-art-signature-name {
-
     display: inline-block;
-
     font-family: "Georgia", "Times New Roman", serif;
-
     font-style: italic;
-
     font-size: clamp(20px, 3.6vw, 26px);
-
     font-weight: 700;
-
     letter-spacing: 3px;
-
     color: #ff8a8a;
-
     text-shadow: 0 0 12px rgba(255, 0, 0, .55);
-
 }
 
+/* TYPEWRITER CURSOR & REVEAL POLISH */
+.typewriter-target::after {
+    content: "|";
+    display: inline-block;
+    margin-left: 3px;
+    color: #ff4d4d;
+    animation: typeCursorBlink .75s infinite;
+}
 
+.typewriter-target.typed-done::after {
+    display: none;
+}
+
+@keyframes typeCursorBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
 
 /* BLANK RETURN-ONLY MODAL FOR THE OTHER NEW BUTTONS */
-
 #hubBlankModal {
-
     position: fixed;
-
     inset: 0;
-
     z-index: 58;
-
     display: none;
-
     align-items: center;
-
     justify-content: center;
-
     padding: 24px 16px;
-
     background:
-
         radial-gradient(ellipse at 50% 45%, rgba(120, 0, 0, .2), transparent 60%),
-
         #020000;
-
 }
-
 #hubBlankModal::before {
-
     content: "";
-
     position: fixed;
-
     inset: 0;
-
     pointer-events: none;
-
     background: repeating-linear-gradient(to bottom, transparent 0 4px, rgba(255, 0, 0, .025) 5px);
-
 }
-
 .hub-blank-return {
-
     position: relative;
-
     z-index: 1;
-
     display: block;
-
     margin: 34px auto 0;
-
     width: 175px;
-
     height: 50px;
-
     border: 1px solid #ff2424;
-
     border-radius: 30px;
-
     color: #ff5555;
-
     background: rgba(255, 0, 0, .08);
-
     font-size: 12px;
-
     font-weight: 800;
-
     letter-spacing: 4px;
-
     cursor: pointer;
-
     box-shadow: 0 0 20px rgba(255, 0, 0, .3);
-
     transition: .25s ease;
-
 }
-
 .hub-blank-return:hover {
-
     transform: scale(1.06);
-
     color: #fff;
-
     background: rgba(255, 0, 0, .24);
-
     box-shadow: 0 0 30px rgba(255, 0, 0, .55);
-
 }
-
-
 
 /* TEMPORARILY DEACTIVATED RANDOM VIBES */
-
 @property --vibe-angle {
-
     syntax: "<angle>";
-
     initial-value: 0deg;
-
     inherits: false;
-
 }
-
-
 
 .hub-vibes-box.deactivated-vibes {
-
     display: none !important;
-
 }
-
-
 
 /* BOX 5 (LAST) WRAPPER + SPAM BAR ABOVE IT + WAG.GIF FULL-FIT BUTTON */
-
 .hub-demon-slot {
-
     grid-column: 1 / -1;
-
     display: flex;
-
     flex-direction: column;
-
     align-items: stretch;
-
     justify-content: center;
-
     gap: 10px;
-
 }
-
-
 
 .hub-demon-door {
-
     position: relative;
-
     min-height: 185px;
-
     padding: 0;
-
     border-radius: 18px;
-
     border: 1.5px solid #ff1e1e;
-
     cursor: pointer;
-
     overflow: hidden;
-
     background-color: #050000;
-
     background-image:
-
         radial-gradient(circle at 50% 50%, rgba(255, 0, 0, .14), rgba(0, 0, 0, .62) 85%),
-
         url("wag.gif");
-
     background-size: cover;
-
     background-position: center center;
-
     background-repeat: no-repeat;
-
     box-shadow:
-
         0 0 24px rgba(255, 0, 0, .65),
-
         0 0 60px rgba(175, 0, 0, .48),
-
         inset 0 0 32px rgba(0, 0, 0, .82);
-
     animation:
-
         creepyDoorShake 1.9s infinite,
-
         creepyRedAura 2.2s ease-in-out infinite alternate;
-
     transition: box-shadow .16s ease, border-color .16s ease;
-
 }
-
-
 
 .hub-demon-door::before {
-
     content: "";
-
     position: absolute;
-
     inset: 0;
-
     border-radius: 17px;
-
     background:
-
         radial-gradient(circle at 50% 50%, transparent 32%, rgba(0, 0, 0, .78) 100%),
-
         linear-gradient(180deg, rgba(255, 0, 0, .18), rgba(60, 0, 0, .35));
-
     box-shadow: inset 0 0 26px rgba(255, 0, 0, .42);
-
     pointer-events: none;
-
 }
-
-
 
 .hub-demon-door::after {
-
     content: "";
-
     position: absolute;
-
     top: -15%;
-
     left: -130%;
-
     width: 75%;
-
     height: 130%;
-
     background: linear-gradient(
-
         90deg,
-
         transparent,
-
         rgba(255, 30, 30, .18),
-
         rgba(255, 90, 90, .42),
-
         rgba(255, 20, 20, .18),
-
         transparent
-
     );
-
     transform: skewX(-24deg);
-
     animation: creepyRedShine 2.7s ease-in-out infinite;
-
     pointer-events: none;
-
 }
-
-
 
 .hub-demon-door:hover {
-
     border-color: #ff4d4d;
-
     box-shadow:
-
         0 0 36px rgba(255, 20, 20, .95),
-
         0 0 85px rgba(200, 0, 0, .72),
-
         inset 0 0 24px rgba(255, 0, 0, .55);
-
 }
-
-
 
 .hub-demon-door.spam-active {
-
     border-color: #ff6b6b;
-
     box-shadow:
-
         0 0 calc(26px + var(--vibe-boost, 0) * 32px) rgba(255, 20, 20, .98),
-
         0 0 calc(65px + var(--vibe-boost, 0) * 75px) rgba(220, 0, 0, .82),
-
         inset 0 0 calc(26px + var(--vibe-boost, 0) * 24px) rgba(255, 45, 45, .55);
-
     animation:
-
         escalatingDoorShake calc(0.32s - var(--vibe-boost, 0) * 0.21s) linear infinite,
-
         creepyRedAura 1.1s ease-in-out infinite alternate;
-
 }
-
-
 
 /* Progress bar above scary button (hidden until first click on the scary button) */
-
 .demon-spam-bar-wrap {
-
     display: none;
-
     width: 100%;
-
     height: 12px;
-
     padding: 2px;
-
     border-radius: 999px;
-
     border: 1px solid rgba(255, 36, 36, .85);
-
     background: rgba(12, 0, 0, .92);
-
     box-shadow: 0 0 16px rgba(255, 0, 0, .4), inset 0 0 10px #000;
-
     overflow: hidden;
-
 }
-
-
 
 .demon-spam-bar-wrap.visible {
-
     display: block;
-
 }
-
-
 
 .demon-spam-bar-fill {
-
     width: 0%;
-
     height: 100%;
-
     border-radius: 999px;
-
     background: linear-gradient(90deg, #990000, #ff1e1e, #ff6b6b);
-
     box-shadow: 0 0 14px #ff1e1e;
-
     transition: width .07s linear;
-
 }
-
-
 
 @keyframes escalatingDoorShake {
-
     0% {
-
         transform: translate(
-
             calc((-2px - var(--vibe-boost, 0) * 8px)),
-
             calc((1.5px + var(--vibe-boost, 0) * 6px))
-
         ) rotate(calc(-0.8deg - var(--vibe-boost, 0) * 3.2deg)) scale(calc(1.01 + var(--vibe-boost, 0) * 0.045));
-
     }
-
     25% {
-
         transform: translate(
-
             calc((2.5px + var(--vibe-boost, 0) * 9px)),
-
             calc((-2px - var(--vibe-boost, 0) * 7px))
-
         ) rotate(calc(1deg + var(--vibe-boost, 0) * 3.5deg)) scale(calc(1.02 + var(--vibe-boost, 0) * 0.055));
-
     }
-
     50% {
-
         transform: translate(
-
             calc((-2.5px - var(--vibe-boost, 0) * 9px)),
-
             calc((-1.5px - var(--vibe-boost, 0) * 6.5px))
-
         ) rotate(calc(-1.1deg - var(--vibe-boost, 0) * 3.4deg)) scale(calc(1.01 + var(--vibe-boost, 0) * 0.05));
-
     }
-
     75% {
-
         transform: translate(
-
             calc((2px + var(--vibe-boost, 0) * 8.5px)),
-
             calc((2px + var(--vibe-boost, 0) * 7px))
-
         ) rotate(calc(0.9deg + var(--vibe-boost, 0) * 3.2deg)) scale(calc(1.02 + var(--vibe-boost, 0) * 0.06));
-
     }
-
     100% {
-
         transform: translate(
-
             calc((-1.5px - var(--vibe-boost, 0) * 7px)),
-
             calc((1px + var(--vibe-boost, 0) * 5px))
-
         ) rotate(calc(-0.6deg - var(--vibe-boost, 0) * 2.8deg)) scale(calc(1.01 + var(--vibe-boost, 0) * 0.04));
-
     }
-
 }
-
-
 
 @keyframes creepyDoorShake {
-
     0%, 58%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
-
     60% { transform: translate(-3px, 2px) rotate(-1deg) scale(1.015); }
-
     62% { transform: translate(4px, -2px) rotate(1.1deg) scale(1.02); }
-
     64% { transform: translate(-4px, -1px) rotate(-1.2deg) scale(1.015); }
-
     66% { transform: translate(3px, 2px) rotate(.9deg) scale(1.02); }
-
     68% { transform: translate(-2px, -2px) rotate(-.8deg) scale(1.01); }
-
     70% { transform: translate(2px, 1px) rotate(.6deg) scale(1); }
-
     72% { transform: translate(0, 0) rotate(0deg) scale(1); }
-
     88% { transform: translate(-1.5px, 1px) rotate(-.5deg); }
-
     90% { transform: translate(1.5px, -1px) rotate(.5deg); }
-
     92% { transform: translate(0, 0) rotate(0deg); }
-
 }
-
-
 
 @keyframes creepyRedAura {
-
     from {
-
         box-shadow:
-
             0 0 18px rgba(255, 0, 0, .48),
-
             0 0 46px rgba(140, 0, 0, .34),
-
             inset 0 0 34px rgba(0, 0, 0, .86);
-
         filter: contrast(1.08) brightness(.92);
-
     }
-
     to {
-
         box-shadow:
-
             0 0 34px rgba(255, 20, 20, .9),
-
             0 0 78px rgba(210, 0, 0, .65),
-
             inset 0 0 22px rgba(255, 0, 0, .35);
-
         filter: contrast(1.18) brightness(1.05);
-
     }
-
 }
-
-
 
 @keyframes creepyRedShine {
-
     0%, 28% { left: -130%; }
-
     72%, 100% { left: 155%; }
-
 }
-
-
 
 @keyframes vibeBorderSpin {
-
     to { --vibe-angle: 360deg; }
-
 }
-
 @keyframes vibeFloat {
-
     from { transform: translateY(0); }
-
     to { transform: translateY(-6px); }
-
 }
-
 @keyframes vibeBgShift {
-
     0% { background-position: 0% 50%; }
-
     100% { background-position: 100% 50%; }
-
 }
-
 @keyframes vibeTextFlow {
-
     to { background-position: 250% center; }
-
 }
-
 @keyframes vibeSparkle {
-
     from { opacity: .45; transform: scale(.98); }
-
     to { opacity: 1; transform: scale(1.03); }
-
 }
-
-
 
 /* RETURN BUTTON ON MAIN PORTAL BACK TO HUB */
-
 .portal-hub-back {
-
     position: relative;
-
     align-self: center;
-
     margin-top: 14px;
-
     min-width: 190px;
-
     min-height: 42px;
-
     padding: 0 22px;
-
     border: 1px solid rgba(255, 65, 65, .7);
-
     border-radius: 30px;
-
     color: #ff6666;
-
     background: rgba(255, 0, 0, .07);
-
     font-size: 10px;
-
     font-weight: 800;
-
     letter-spacing: 4px;
-
     cursor: pointer;
-
     transition: .25s ease;
-
 }
-
 .portal-hub-back:hover {
-
     color: #fff;
-
     background: rgba(255, 0, 0, .22);
-
     transform: scale(1.04);
-
 }
-
-
 
 /* JUST RANDOM VIBES MODAL PAGE (LIGHT GREEN & BLACK) */
-
 #randomVibesPage {
-
     position: fixed;
-
     inset: 0;
-
     z-index: 58;
-
     display: none;
-
     align-items: center;
-
     justify-content: center;
-
     overflow-y: auto;
-
     padding: 24px 14px;
-
     color: #fff;
-
     background:
-
         radial-gradient(circle at 30% 25%, rgba(158, 255, 179, .18), transparent 52%),
-
         #030603;
-
 }
-
 .random-vibes-card {
-
     position: relative;
-
     z-index: 1;
-
     width: min(740px, 96vw);
-
     max-height: 92vh;
-
     overflow-y: auto;
-
     padding: clamp(24px, 4.5vw, 42px);
-
     border-radius: 18px;
-
     border: 1px solid rgba(158, 255, 179, .55);
-
     background: linear-gradient(145deg, rgba(7, 18, 9, .96), rgba(2, 4, 2, .98));
-
     box-shadow: 0 0 28px rgba(158, 255, 179, .26);
-
     text-align: center;
-
 }
-
 .random-vibes-title {
-
     font-size: clamp(26px, 5.5vw, 44px);
-
     font-weight: 900;
-
     letter-spacing: 4px;
-
     margin-bottom: 16px;
-
     background: linear-gradient(90deg, #b8ffc8, #ffffff, #8effa8, #d4ffde, #9effb3, #b8ffc8);
-
     background-size: 250% auto;
-
     -webkit-background-clip: text;
-
     background-clip: text;
-
     color: transparent;
-
     animation: vibeTextFlow 3.2s linear infinite;
-
 }
-
 .random-vibes-divider {
-
     height: 2px;
-
     width: 72%;
-
     margin: 0 auto 24px;
-
     background: linear-gradient(90deg, transparent, #b8ffc8, transparent);
-
 }
-
 .random-vibes-copy {
-
     color: #e6f5e8;
-
     font-size: clamp(13px, 2vw, 15px);
-
     line-height: 2;
-
     letter-spacing: .5px;
-
     margin-bottom: 24px;
-
 }
-
 .random-vibes-return {
-
     width: 165px;
-
     height: 46px;
-
     border: 1px solid #b8ffc8;
-
     border-radius: 30px;
-
     color: #b8ffc8;
-
     background: rgba(158, 255, 179, .14);
-
     font-weight: 800;
-
     letter-spacing: 4px;
-
     cursor: pointer;
-
     box-shadow: 0 0 18px rgba(158, 255, 179, .28);
-
     transition: .3s ease;
-
 }
-
 .random-vibes-return:hover {
-
     color: #041006;
-
     background: #b8ffc8;
-
     transform: scale(1.06);
-
     box-shadow: 0 0 26px rgba(158, 255, 179, .55);
-
 }
-
-
 
 /* SCARY HORROR FLOW: STAGE 1 (GETOUT.GIF) & STAGE 2 (PLSOUT.GIF) */
-
 #demonDoorPage,
-
 #plsOutPage {
-
     position: fixed;
-
     inset: 0;
-
     z-index: 59;
-
     display: none;
-
     align-items: center;
-
     justify-content: center;
-
     overflow: hidden;
-
     padding: 24px 16px;
-
     color: #fff;
-
     background-color: #020000;
-
     background-size: cover;
-
     background-position: center center;
-
     background-repeat: no-repeat;
-
     opacity: 1;
-
     transition: opacity 2s ease-in-out;
-
 }
-
-
 
 #demonDoorPage {
-
     background-image: url("getout.gif");
-
 }
-
-
 
 #plsOutPage {
-
     z-index: 60;
-
     background-image: url("plsout.gif");
-
 }
-
-
 
 #plsOutPage.fading-to-next {
-
     opacity: 0;
-
     pointer-events: none;
-
 }
-
-
 
 .horror-gif-backdrop {
-
     position: absolute;
-
     inset: 0;
-
     width: 100%;
-
     height: 100%;
-
     object-fit: cover;
-
     object-position: center center;
-
     z-index: 0;
-
     filter: contrast(1.15) saturate(1.22) brightness(.72);
-
     pointer-events: none;
-
 }
-
-
 
 .horror-dark-vignette {
-
     position: absolute;
-
     inset: 0;
-
     z-index: 1;
-
     background:
-
         radial-gradient(circle at 50% 50%, rgba(160, 0, 0, .14), rgba(0, 0, 0, .78) 88%),
-
         linear-gradient(180deg, rgba(0, 0, 0, .55), rgba(35, 0, 0, .35) 50%, rgba(0, 0, 0, .78));
-
     pointer-events: none;
-
 }
-
-
 
 .horror-stage-content {
-
     position: relative;
-
     z-index: 2;
-
     width: min(740px, 95vw);
-
     min-height: 78dvh;
-
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
-
     justify-content: space-between;
-
     text-align: center;
-
     padding: 18px 8px;
-
 }
-
-
 
 .horror-center-spacer {
-
     flex: 1;
-
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
-
     justify-content: center;
-
     gap: 20px;
-
     width: 100%;
-
 }
-
-
 
 .scary-display-text {
-
     font-family: "Impact", "Haettenschweiler", "Arial Narrow Bold", "Trebuchet MS", sans-serif;
-
     font-weight: 900;
-
     text-transform: uppercase;
-
     color: #ff1a1a;
-
     text-shadow:
-
         0 0 10px #ff0000,
-
         0 0 26px #b80000,
-
         0 0 54px rgba(255, 0, 0, .85),
-
         4px 4px 0 #000,
-
         -3px -2px 0 #000;
-
     animation: scaryTextJitter .18s infinite, scaryTextPulse 1.6s ease-in-out infinite alternate;
-
     user-select: none;
-
 }
-
-
 
 .scary-display-text.getout-title {
-
     font-size: clamp(46px, 12vw, 96px);
-
     letter-spacing: clamp(5px, 1.8vw, 14px);
-
     line-height: 1;
-
 }
-
-
 
 .scary-display-text.plsout-title {
-
     font-size: clamp(32px, 8.2vw, 68px);
-
     letter-spacing: clamp(3px, 1.1vw, 9px);
-
     line-height: 1.08;
-
 }
 
+/* FAKE SYSTEM CORRUPTION OVERLAY ON GET OUT! STAGE */
+.fake-corrupt-banner {
+    display: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    border: 1px solid #ff3b3b;
+    background: rgba(35, 0, 0, .9);
+    color: #ff9494;
+    font-family: "Courier New", Courier, monospace;
+    font-size: clamp(11px, 2.8vw, 14px);
+    font-weight: 800;
+    letter-spacing: 2px;
+    box-shadow: 0 0 22px rgba(255, 0, 0, .65);
+    animation: fakeErrorFlicker .12s infinite;
+}
 
+.fake-corrupt-banner.active {
+    display: inline-block;
+}
+
+@keyframes fakeErrorFlicker {
+    0% { opacity: 1; transform: translateX(-2px); }
+    50% { opacity: .72; transform: translateX(2px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
 
 .horror-controls-stack {
-
     width: 100%;
-
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
-
     gap: 14px;
-
     margin-top: 24px;
-
 }
-
-
 
 .scary-skull-btn {
-
     position: relative;
-
     display: inline-flex;
-
     align-items: center;
-
     justify-content: center;
-
     gap: 12px;
-
     min-width: 220px;
-
     padding: 13px 28px;
-
     border-radius: 12px;
-
     border: 2px solid #ff2222;
-
     background:
-
         radial-gradient(circle at 50% 50%, rgba(255, 0, 0, .42), rgba(15, 0, 0, .95) 85%);
-
     color: #fff;
-
     cursor: pointer;
-
     overflow: hidden;
-
     box-shadow:
-
         0 0 22px rgba(255, 0, 0, .85),
-
         0 0 55px rgba(190, 0, 0, .6),
-
         inset 0 0 18px rgba(255, 40, 40, .45);
-
     animation: violentSkullBtnShake .09s infinite, scaryBtnAura .85s ease-in-out infinite alternate;
-
-    transition: background .2s ease, border-color .2s ease;
-
+    transition: background .2s ease, border-color .2s ease, opacity .25s ease;
 }
 
-
+.scary-skull-btn.fake-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
 
 .scary-skull-btn::before {
-
     content: "";
-
     position: absolute;
-
     top: -20%;
-
     left: -130%;
-
     width: 70%;
-
     height: 140%;
-
     background: linear-gradient(90deg, transparent, rgba(255, 110, 110, .55), transparent);
-
     transform: skewX(-22deg);
-
     animation: creepyRedShine 1.4s linear infinite;
-
     pointer-events: none;
-
 }
-
-
 
 .scary-skull-btn:hover {
-
     border-color: #ff7777;
-
     background: radial-gradient(circle at 50% 50%, rgba(255, 25, 25, .65), rgba(35, 0, 0, .98) 85%);
-
 }
-
-
 
 .scary-skull-icon {
-
     width: 34px;
-
     height: 34px;
-
     flex-shrink: 0;
-
     fill: #ff3b3b;
-
     filter: drop-shadow(0 0 10px #ff0000);
-
     animation: skullInsideFrenzy .07s infinite;
-
 }
-
-
 
 .scary-skull-label {
-
     font-family: "Impact", "Haettenschweiler", "Arial Narrow Bold", sans-serif;
-
     font-size: 16px;
-
     letter-spacing: 3px;
-
     text-transform: uppercase;
-
     color: #ffd6d6;
-
     text-shadow: 0 0 10px #ff0000;
-
 }
-
-
 
 .demon-door-return {
-
     width: 165px;
-
     height: 46px;
-
     border: 1px solid #ff2424;
-
     border-radius: 30px;
-
     color: #ff6666;
-
     background: rgba(15, 0, 0, .82);
-
     font-weight: 800;
-
     letter-spacing: 4px;
-
     cursor: pointer;
-
     box-shadow: 0 0 20px rgba(255, 0, 0, .38);
-
     transition: .25s ease;
-
 }
-
 .demon-door-return:hover {
-
     color: #fff;
-
     background: rgba(210, 0, 0, .45);
-
     transform: scale(1.05);
-
 }
-
-
 
 @keyframes violentSkullBtnShake {
-
     0% { transform: translate(-4px, -3px) rotate(-2.2deg) scale(1.03); }
-
     20% { transform: translate(4px, -4px) rotate(2.4deg) scale(1.05); }
-
     40% { transform: translate(-5px, 3px) rotate(-2.5deg) scale(1.02); }
-
     60% { transform: translate(5px, 3px) rotate(2.1deg) scale(1.06); }
-
     80% { transform: translate(-3px, -2px) rotate(-1.8deg) scale(1.03); }
-
     100% { transform: translate(3px, 2px) rotate(1.6deg) scale(1.04); }
-
 }
-
-
 
 @keyframes skullInsideFrenzy {
-
     0% { transform: translate(-2px, -2px) rotate(-6deg) scale(1.08); }
-
     33% { transform: translate(2.5px, -1.5px) rotate(7deg) scale(1.14); }
-
     66% { transform: translate(-2.5px, 2px) rotate(-5deg) scale(1.05); }
-
     100% { transform: translate(2px, 2px) rotate(5deg) scale(1.1); }
-
 }
-
-
 
 @keyframes scaryBtnAura {
-
     from {
-
         box-shadow: 0 0 16px rgba(255, 0, 0, .65), 0 0 38px rgba(150, 0, 0, .4), inset 0 0 12px rgba(255, 0, 0, .35);
-
     }
-
     to {
-
         box-shadow: 0 0 34px rgba(255, 35, 35, 1), 0 0 75px rgba(220, 0, 0, .8), inset 0 0 24px rgba(255, 80, 80, .6);
-
     }
-
 }
-
-
 
 @keyframes scaryTextJitter {
-
     0% { transform: translate(-1.5px, -1px) skewX(-2deg); }
-
     25% { transform: translate(2px, -1.5px) skewX(2.5deg); }
-
     50% { transform: translate(-2px, 1.5px) skewX(-1.5deg); }
-
     75% { transform: translate(1.5px, 1px) skewX(2deg); }
-
     100% { transform: translate(-1px, 0) skewX(-1deg); }
-
 }
-
-
 
 @keyframes scaryTextPulse {
-
     from { filter: brightness(.9) contrast(1.1); }
-
     to { filter: brightness(1.22) contrast(1.32); }
-
 }
 
+/* SECRET 0.1S GHOST GLITCH / VHS STATIC / RED SCANLINE FLASH */
+#ghostGlitchOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    pointer-events: none;
+    display: none;
+    opacity: 0;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 0, 0, .34) 0 2px,
+            rgba(0, 0, 0, .55) 2px 4px,
+            rgba(255, 255, 255, .14) 4px 5px
+        ),
+        radial-gradient(circle at 50% 50%, rgba(255, 25, 25, .28), rgba(0, 0, 0, .88));
+    mix-blend-mode: screen;
+}
 
+#ghostGlitchOverlay.flash-active {
+    display: block;
+    opacity: 1;
+    animation: ghostFlashJitter .1s steps(2) infinite;
+}
+
+@keyframes ghostFlashJitter {
+    0% { transform: translate(-5px, 2px) skewX(-6deg); filter: hue-rotate(12deg) contrast(1.5); }
+    50% { transform: translate(6px, -3px) skewX(7deg); filter: hue-rotate(-18deg) contrast(1.7); }
+    100% { transform: translate(-3px, -2px) skewX(-4deg); filter: contrast(1.4); }
+}
 
 /* STAGE 3 PAGE: STICKY TOP 25% ME.GIF + SOCMED SCROLLABLE HORROR FEED */
-
 #meAbyssPage {
-
     position: fixed;
-
     inset: 0;
-
     z-index: 61;
-
     display: none;
-
     overflow-y: auto;
-
     -webkit-overflow-scrolling: touch;
-
     background:
-
         radial-gradient(circle at 50% 20%, rgba(135, 0, 0, .24), transparent 55%),
-
         #020000;
-
     color: #fff;
-
     opacity: 0;
-
     transition: opacity 2s ease-in-out;
-
 }
-
-
 
 #meAbyssPage.fade-ready {
-
     opacity: 1;
-
 }
-
-
 
 .me-sticky-banner {
-
     position: sticky;
-
     top: 0;
-
     z-index: 15;
-
     width: 100%;
-
     height: 25dvh;
-
     min-height: 140px;
-
     max-height: 240px;
-
     overflow: hidden;
-
     border-bottom: 2px solid #ff1e1e;
-
     box-shadow: 0 10px 35px rgba(255, 0, 0, .55), 0 2px 16px rgba(0, 0, 0, .98);
-
     background: #050000;
-
 }
-
-
 
 .me-sticky-gif {
-
     width: 100%;
-
     height: 100%;
-
     object-fit: cover;
-
     object-position: center center;
-
     display: block;
-
     filter: contrast(1.14) saturate(1.22) brightness(.84);
-
 }
-
-
 
 .me-sticky-overlay {
-
     position: absolute;
-
     inset: 0;
-
     background: linear-gradient(
-
         180deg,
-
         rgba(0, 0, 0, .22) 0%,
-
         rgba(18, 0, 0, .38) 55%,
-
         rgba(0, 0, 0, .86) 100%
-
     );
-
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
-
     justify-content: flex-end;
-
     padding: 10px 16px;
-
     pointer-events: none;
-
 }
-
-
 
 .me-sticky-tag {
-
     font-family: "Impact", "Haettenschweiler", "Arial Narrow Bold", sans-serif;
-
     font-size: clamp(13px, 3vw, 18px);
-
     letter-spacing: 5px;
-
     text-transform: uppercase;
-
     color: #ff4d4d;
-
     text-shadow: 0 0 12px #ff0000, 0 2px 4px #000;
-
 }
-
-
 
 .me-scroll-body {
-
     position: relative;
-
     z-index: 2;
-
     width: min(650px, 95vw);
-
     margin: 26px auto 72px;
-
     padding: clamp(20px, 4vw, 34px);
-
     border-radius: 18px;
-
     border: 2px solid rgba(255, 30, 30, .82);
-
     background: linear-gradient(155deg, rgba(26, 0, 0, .96), rgba(3, 0, 0, .99) 58%, rgba(22, 0, 0, .95));
-
     box-shadow:
-
         0 0 42px rgba(255, 0, 0, .32),
-
         0 0 90px rgba(140, 0, 0, .22),
-
         inset 0 0 38px rgba(0, 0, 0, .9);
-
 }
-
-
 
 .me-section-title {
-
     font-family: "Impact", "Haettenschweiler", "Arial Narrow Bold", sans-serif;
-
     font-size: clamp(26px, 6vw, 42px);
-
     letter-spacing: 4px;
-
     text-transform: uppercase;
-
     color: #ff2a2a;
-
     text-shadow: 0 0 16px rgba(255, 0, 0, .8);
-
     margin-bottom: 14px;
-
     text-align: center;
-
 }
-
-
 
 .me-divider {
-
     height: 1px;
-
     width: 82%;
-
     margin: 20px auto 28px;
-
     background: linear-gradient(90deg, transparent, #ff2424, #ff6b6b, #ff2424, transparent);
-
     box-shadow: 0 0 14px rgba(255, 0, 0, .65);
-
 }
-
-
 
 /* SOCMED-STYLE SCROLLABLE HORROR FEED WITH CREEPY STYLED BORDERS */
-
 .socmed-feed-list {
-
     display: flex;
-
     flex-direction: column;
-
     gap: 44px;
-
 }
-
-
 
 .socmed-post-card {
-
     position: relative;
-
     border-radius: 6px 22px 8px 24px;
-
     border: 2px solid rgba(255, 28, 28, .85);
-
     outline: 1px dashed rgba(255, 75, 75, .42);
-
     outline-offset: -6px;
-
     background:
-
         radial-gradient(circle at 50% 0%, rgba(160, 0, 0, .24), transparent 65%),
-
         linear-gradient(165deg, rgba(20, 0, 0, .97), rgba(3, 0, 0, .99));
-
     box-shadow:
-
         0 0 28px rgba(255, 0, 0, .34),
-
         0 10px 30px rgba(0, 0, 0, .92),
-
         inset 0 0 28px rgba(255, 0, 0, .14);
-
     overflow: hidden;
-
 }
-
-
 
 .socmed-post-card::before {
-
     content: "";
-
     position: absolute;
-
     inset: 0;
-
     pointer-events: none;
-
     box-shadow: inset 0 0 38px rgba(0, 0, 0, .88);
-
     z-index: 2;
-
 }
-
-
 
 .socmed-media-frame {
-
     position: relative;
-
     width: 100%;
-
     background: #020000;
-
     border-bottom: 2px solid rgba(255, 36, 36, .75);
-
     box-shadow: 0 4px 20px rgba(255, 0, 0, .25);
-
 }
-
-
 
 .socmed-feed-video {
-
     display: block;
-
     width: 100%;
-
     max-height: 62dvh;
-
     object-fit: cover;
-
     background: #000;
-
     filter: contrast(1.12) saturate(1.15);
-
 }
-
-
 
 .socmed-feed-img {
-
     display: block;
-
     width: 100%;
-
     max-height: 64dvh;
-
     object-fit: cover;
-
     background: #000;
-
     filter: contrast(1.16) saturate(1.22);
-
 }
-
-
 
 .socmed-post-note {
-
     position: relative;
-
     z-index: 3;
-
     padding: 22px 22px 26px;
-
     text-align: center;
-
     background: linear-gradient(180deg, rgba(40, 0, 0, .42), rgba(5, 0, 0, .95));
-
 }
-
-
 
 .socmed-scary-note {
-
     font-family: "Impact", "Haettenschweiler", "Arial Narrow Bold", "Trebuchet MS", sans-serif;
-
     font-size: clamp(22px, 5.4vw, 34px);
-
     font-weight: 900;
-
     letter-spacing: clamp(2px, .7vw, 4px);
-
     line-height: 1.24;
-
     text-transform: uppercase;
-
     color: #ff2b2b;
-
     text-shadow:
-
         0 0 10px rgba(255, 0, 0, .95),
-
         0 0 24px rgba(190, 0, 0, .75),
-
         2px 2px 0 #000,
-
         -2px -1px 0 #000;
-
-    animation: scaryNotePulse 2.1s ease-in-out infinite alternate;
-
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .85s ease-out, transform .85s ease-out;
 }
 
+.socmed-scary-note.revealed {
+    opacity: 1;
+    transform: translateY(0);
+    animation: scaryNotePulse 2.1s ease-in-out infinite alternate, slightCaptionShake .45s ease-out;
+}
 
+@keyframes slightCaptionShake {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(-4px) rotate(-0.6deg); }
+    40% { transform: translateX(4px) rotate(0.6deg); }
+    60% { transform: translateX(-3px) rotate(-0.4deg); }
+    80% { transform: translateX(3px) rotate(0.4deg); }
+    100% { transform: translateX(0) rotate(0deg); }
+}
 
 @keyframes scaryNotePulse {
-
     from {
-
         text-shadow:
-
             0 0 8px rgba(255, 0, 0, .75),
-
             0 0 18px rgba(160, 0, 0, .55),
-
             2px 2px 0 #000;
-
     }
-
     to {
-
         text-shadow:
-
             0 0 14px rgba(255, 35, 35, 1),
-
             0 0 32px rgba(230, 0, 0, .9),
-
             2px 2px 0 #000;
-
     }
-
 }
-
-
 
 .me-bottom-actions {
-
     display: flex;
-
     flex-wrap: wrap;
-
     gap: 14px;
-
     justify-content: center;
-
     margin-top: 38px;
-
 }
-
 </style>
-
 </head>
-
-
 
 <body>
 
-
+<!-- SECRET 0.1S GHOST GLITCH / VHS STATIC / RED SCANLINE OVERLAY -->
+<div id="ghostGlitchOverlay" aria-hidden="true"></div>
 
 <!-- FIRST SCREEN - RED/BLACK INTRO -->
 
-
-
 <div id="screen1">
-
     <div class="entry-photo"></div>
-
     <div class="entry-ambient"></div>
-
     <div class="entry-ring"></div>
 
-
-
     <div class="entry-content">
-
         <div class="entry-kicker">// SECURE CONNECTION // ESTABLISHED //</div>
-
         <div class="entry-title">HI COME IN :)</div>
-
         <div class="entry-subtitle">A PRIVATE DIGITAL EXPERIENCE</div>
-
-
 
         <button class="portal" onclick="enterSite()">ENTER</button>
 
-
-
         <div class="entry-status">
-
             <span></span>
-
             SYSTEM ONLINE // AWAITING AUTHORIZATION
-
         </div>
-
     </div>
-
 </div>
-
-
 
 <!-- SECOND SCREEN -->
 
-
-
 <div id="screen2">
 
-
-
     <div class="photo"></div>
-
     <div class="overlay"></div>
-
-
 
     <div class="particles" id="particles"></div>
 
-
-
     <div class="content">
 
-
-
         <div class="transmission">
-
             // YOU'RE SAFE😊 //
-
         </div>
-
-
 
         <div class="message">
-
             THIS WEBSITE WAS CREATED FOR A SPECIFIC PERSON.
-
         </div>
-
-
 
         <div class="jinro">JINRO</div>
 
-
-
         <div class="created">CREATED BY</div>
 
-
-
         <button class="portal second-portal" onclick="continueSite()">
-
             ENTER
-
         </button>
 
-
-
         <div class="touch">
-
             [ TOUCH TO CONTINUE ]
-
         </div>
 
-
-
     </div>
-
 </div>
-
-
 
 <!-- THIRD SCREEN - SINGLE TAB SECURITY QUESTION (STEP 1: ARE YOU XIAO? + STEP 2: 28 COLORS: 4 COLS x 7 ROWS) -->
-
 <div id="screen3">
-
     <div class="security-bg"></div>
-
     <div class="red-light"></div>
-
     <div class="security-particles" id="securityParticles"></div>
 
-
-
     <div class="security-content" id="securityContent">
-
         <div class="security-header">// MASTER JINRO SECURITY SYSTEM //</div>
-
         <div class="security-line"></div>
-
         <div class="lives-display"><span class="life-dot"></span><span id="livesText">3 LIVES LEFT</span></div>
-
         <div class="question-count" id="questionCount">SECURITY CHECK // STEP 1 OF 2</div>
-
         <div class="question show" id="question">ARE YOU XIAO?</div>
-
         <div class="question-subtitle show" id="questionSubtitle">VERIFY IDENTITY BEFORE COLOR CHECK.</div>
-
         <div class="answers show" id="answers"></div>
-
         <div class="security-footer">ENCRYPTED ACCESS // MASTER JINRO</div>
-
     </div>
-
 </div>
-
-
 
 <!-- WRONG ANSWER / LIVES WARNING -->
-
 <div class="lives-warning" id="livesWarning">
-
     <div class="warning-card">
-
         <div class="warning-title" id="warningTitle">INCORRECT ANSWER</div>
-
         <div class="warning-copy" id="warningCopy">YOU HAVE 2 LIVES LEFT.</div>
-
     </div>
-
 </div>
-
-
 
 <!-- ACCESS DENIED / FINAL LIFE LOST -->
-
 <div class="denied" id="deniedScreen">
-
     <div class="denied-content">
-
         <div class="denied-title">ACCESS DENIED</div>
-
         <div class="denied-message">
-
             YOU HAVE USED ALL 3 LIVES.<br>
-
             THIS PORTAL WILL NOW CLOSE.
-
         </div>
-
         <button class="retry-btn" onclick="closePortal()">CLOSE PORTAL</button>
-
     </div>
-
 </div>
-
-
 
 <!-- WELCOME PAGE -->
-
 <div id="portalWelcome">
-
     <div class="security-particles" id="welcomeParticles"></div>
-
     <div class="welcome-content">
-
         <div class="welcome-kicker"></div>
-
         <div class="welcome-title">HELLO PO😊<br><span>XIAOSKIEEE</span></div>
-
         <div class="welcome-subtitle">I'M HAPPY YOU'RE HERE AGAIN</div>
-
         <button class="welcome-next" onclick="openXiaoPromise()">NEXT</button>
-
     </div>
-
 </div>
-
-
 
 <!-- XIAO PROMISE SCREEN BEFORE MAIN PORTAL -->
-
 <div id="xiaoPromiseScreen">
-
     <div class="security-particles" id="promiseParticles"></div>
-
     <div class="promise-content">
-
         <div class="promise-kicker">// PRIVATE TRUST // XIAO //</div>
-
         <div class="promise-headline">XIAO PROMISE WALANG IBANG NAKAKA ALAM NETO IKAW LANG DAPAT AH😊</div>
-
         <div class="promise-trust">I TRUST YOU MORE THAN YOU KNOW</div>
-
         <div class="promise-subnote">IF U REALLY WANT TO TELL THEM JUST SAID THAT HE'S JUST GOING THROUGH HEAVY AND SERIOUS PROBLEMS THAT HE'S STRUGGLING TO DEAL WITH😊</div>
-
         <button class="promise-enter-btn" type="button" onclick="openPortalHub()">COME IN XIAO😊</button>
-
     </div>
-
 </div>
-
-
 
 <!-- PORTAL HUB SCREEN (5 BUTTONS IN MY DOMAIN - ALL CAPSLOCK) -->
-
 <div id="portalHubScreen">
-
     <div class="security-particles" id="hubParticles"></div>
-
     <div class="hub-inner">
-
         <h2 class="hub-title">MY DOMAIN</h2>
-
         <div class="hub-grid">
-
             <!-- 1. MAIN PORTAL -->
-
             <button class="hub-main-btn" type="button" onclick="openMainPortal()">
-
                 <span class="hub-box-tag">// PRIVATE ACCESS //</span>
-
                 <span class="hub-main-label">MAIN PORTAL</span>
-
                 <span class="hub-box-sub">ENTER THE 12 BOXES INSIDE</span>
-
             </button>
-
-
 
             <!-- 2. THE ART OF NOT GIVING A FUCK -->
-
             <button class="hub-topic-btn" type="button" onclick="openSubtleArtPage()">
-
                 <span class="hub-topic-label">THE ART OF NOT GIVING A FUCK</span>
-
             </button>
-
-
 
             <!-- 3. VIBING MUSIC, UNWIND, TAMBAY, COFFEE -->
-
             <button class="hub-topic-btn" type="button" onclick="openHubBlankModal('VIBING MUSIC, UNWIND, TAMBAY, COFFEE')">
-
                 <span class="hub-topic-label">VIBING MUSIC, UNWIND, TAMBAY, COFFEE</span>
-
             </button>
-
-
 
             <!-- 4. REMINDER MOTIVATION, SAYINGS THOUGHTS -->
-
             <button class="hub-topic-btn" type="button" onclick="openHubBlankModal('REMINDER MOTIVATION, SAYINGS THOUGHTS')">
-
                 <span class="hub-topic-label">REMINDER MOTIVATION, SAYINGS THOUGHTS</span>
-
             </button>
-
-
 
             <!-- TEMPORARILY DEACTIVATED: SET .DEACTIVATED-VIBES CLASS TO HIDE UNTIL NEXT TIME -->
-
             <button class="hub-vibes-box deactivated-vibes" type="button" aria-hidden="true" tabindex="-1" onclick="openRandomVibesPage()">
-
                 <div class="hub-vibes-inner">
-
                     <span class="hub-vibes-label">JUST RANDOM VIBES</span>
-
                 </div>
-
             </button>
 
-
-
             <!-- 5. LAST: SPAM BAR ON TOP + SCARY BUTTON -->
-
             <div class="hub-demon-slot">
-
                 <div id="demonSpamBarWrap" class="demon-spam-bar-wrap" aria-hidden="true">
-
                     <div id="demonSpamBarFill" class="demon-spam-bar-fill"></div>
-
                 </div>
-
                 <button id="hubScarySpamBtn" class="hub-demon-door" type="button" aria-label="UNLABELED DOORWAY" onclick="handleScaryDoorSpamClick()"></button>
-
             </div>
-
         </div>
-
     </div>
-
 </div>
 
-
-
 <!-- THE SUBTLE ART OF NOT GIVING A F*CK PAGE (HUB BUTTON 2) -->
-
 <div id="subtleArtPage">
-
     <div class="subtle-art-particles" id="subtleArtParticles"></div>
-
     <div class="subtle-art-card">
-
         <div class="subtle-art-hero">
-
             <img class="subtle-art-photo" src="book.jpg" alt="THE SUBTLE ART OF NOT GIVING A F*CK">
-
         </div>
 
-
-
         <h1 class="subtle-art-title">THE SUBTLE ART OF NOT GIVING A F*CK</h1>
-
         <div class="subtle-art-author">BY MARK MANSON</div>
-
-
 
         <div class="subtle-art-divider"></div>
 
-
-
         <div class="subtle-art-intro">
-
-            <p>THIS BOOK TEACHES ME THAT LIFE IS NOT ABOUT CARING ABOUT EVERYTHING OR TRYING TO PLEASE EVERYONE. IT'S ABOUT UNDERSTANDING WHAT TRULY DESERVES MY TIME, ENERGY, AND ATTENTION.</p>
-
+            <p id="subtleArtFirstLine" data-typewriter-text="THIS BOOK TEACHES ME THAT LIFE IS NOT ABOUT CARING ABOUT EVERYTHING OR TRYING TO PLEASE EVERYONE. IT'S ABOUT UNDERSTANDING WHAT TRULY DESERVES MY TIME, ENERGY, AND ATTENTION.">THIS BOOK TEACHES ME THAT LIFE IS NOT ABOUT CARING ABOUT EVERYTHING OR TRYING TO PLEASE EVERYONE. IT'S ABOUT UNDERSTANDING WHAT TRULY DESERVES MY TIME, ENERGY, AND ATTENTION.</p>
             <p>I CANNOT CONTROL EVERYTHING THAT HAPPENS IN MY LIFE, BUT I CAN CONTROL HOW I RESPOND TO IT.</p>
-
             <p>IT REMINDS ME THAT PROBLEMS ARE PART OF LIFE, AND INSTEAD OF RUNNING AWAY FROM THEM, I SHOULD LEARN TO FACE THEM, ACCEPT THEM, AND GROW THROUGH THEM.</p>
-
         </div>
 
-
-
         <div class="subtle-art-section">
-
             <h2 class="subtle-art-heading">WHAT I'VE LEARNED</h2>
-
             <ol class="subtle-art-numbered-list">
-
                 <li><span class="subtle-num-badge">01</span><span>NOT EVERYTHING DESERVES MY ATTENTION.</span></li>
-
                 <li><span class="subtle-num-badge">02</span><span>I DON'T NEED TO REACT TO EVERYTHING OR LET EVERY SITUATION AFFECT MY PEACE.</span></li>
-
                 <li><span class="subtle-num-badge">03</span><span>ACCEPT WHAT I CANNOT CONTROL.</span></li>
-
                 <li><span class="subtle-num-badge">04</span><span>SOME THINGS ARE BEYOND MY CONTROL, AND LEARNING TO ACCEPT THAT IS PART OF GROWING UP.</span></li>
-
                 <li><span class="subtle-num-badge">05</span><span>TAKE RESPONSIBILITY.</span></li>
-
                 <li><span class="subtle-num-badge">06</span><span>I MAY NOT BE RESPONSIBLE FOR EVERYTHING THAT HAPPENS TO ME, BUT I AM RESPONSIBLE FOR HOW I HANDLE IT.</span></li>
-
                 <li><span class="subtle-num-badge">07</span><span>CHOOSE MY BATTLES.</span></li>
-
                 <li><span class="subtle-num-badge">08</span><span>MY TIME AND ENERGY ARE LIMITED. I SHOULD INVEST THEM IN THINGS THAT GENUINELY MATTER.</span></li>
-
                 <li><span class="subtle-num-badge">09</span><span>PROBLEMS ARE PART OF LIFE.</span></li>
-
                 <li><span class="subtle-num-badge">10</span><span>A MEANINGFUL LIFE DOESN'T MEAN HAVING NO PROBLEMS. IT MEANS LEARNING TO DEAL WITH THE RIGHT PROBLEMS.</span></li>
-
                 <li><span class="subtle-num-badge">11</span><span>STOP SEEKING EVERYONE'S APPROVAL.</span></li>
-
                 <li><span class="subtle-num-badge">12</span><span>I DON'T HAVE TO LIVE ACCORDING TO OTHER PEOPLE'S EXPECTATIONS JUST TO FEEL ACCEPTED.</span></li>
-
             </ol>
-
         </div>
 
-
-
         <div class="subtle-art-section">
-
             <h2 class="subtle-art-heading">LOOKING FORWARD: APPLYING IT TO MYSELF</h2>
-
             <div class="subtle-art-prose">
-
                 <p>MOVING FORWARD, I WANT TO BECOME MORE INTENTIONAL WITH MY DECISIONS, REACTIONS, AND PRIORITIES.</p>
-
                 <p>I WANT TO SPEND LESS TIME WORRYING ABOUT UNNECESSARY THINGS AND MORE TIME IMPROVING MYSELF, UNDERSTANDING OTHERS, AND WORKING TOWARD WHAT GENUINELY MATTERS.</p>
-
                 <p>I KNOW THAT READING A BOOK is ONE THING, BUT APPLYING ITS LESSONS IN EVERYDAY LIFE IS ANOTHER.</p>
-
                 <p>I DON'T EXPECT MYSELF TO CHANGE OVERNIGHT. I JUST WANT TO BECOME A LITTLE WISER, MORE PATIENT, AND MORE AWARE OF MY ACTIONS AS I MOVE FORWARD.</p>
-
             </div>
-
         </div>
-
-
 
         <div class="subtle-art-section">
-
             <h2 class="subtle-art-heading">A PERSONAL REMINDER</h2>
-
             <div class="subtle-art-reminder">
-
                 <p>I AM NOT WRITING THESE LESSONS TO MAKE MYSELF LOOK KNOWLEDGEABLE OR TO ACT LIKE I ALREADY UNDERSTAND EVERYTHING.</p>
-
                 <p>I AM STILL LEARNING, STILL OBSERVING, AND STILL FIGURING THINGS OUT.</p>
-
                 <p>I DON'T CLAIM TO HAVE MASTERED THESE PRINCIPLES JUST BECAUSE I'VE READ THIS BOOK. UNDERSTANDING SOMETHING AND ACTUALLY LIVING BY IT ARE TWO DIFFERENT THINGS.</p>
-
                 <p>I AM SIMPLY DOCUMENTING WHAT I HAVE LEARNED, WHAT I STILL NEED TO UNDERSTAND, AND THE KIND OF PERSON I WANT TO BECOME.</p>
-
                 <p class="subtle-art-highlight">GROWTH IS NOT ABOUT KNOWING EVERYTHING. IT'S ABOUT BEING HUMBLE ENOUGH TO RECOGNIZE THAT THERE IS ALWAYS SOMETHING MORE TO LEARN.</p>
-
                 <div class="subtle-art-signature-area">
-
-                    <span class="subtle-art-signature-name">JINRO :)</span>
-
+                    <span id="subtleArtSignature" class="subtle-art-signature-name" data-typewriter-text="JINRO :)">JINRO :)</span>
                 </div>
-
             </div>
-
         </div>
-
-
 
         <button class="hub-blank-return" type="button" onclick="closeSubtleArtPage()">RETURN</button>
-
     </div>
-
 </div>
-
-
 
 <!-- BLANK RETURN-ONLY MODAL FOR UNPOPULATED BUTTONS -->
-
 <div id="hubBlankModal">
-
     <button class="hub-blank-return" type="button" onclick="closeHubBlankModal()">RETURN</button>
-
 </div>
 
-
-
 <!-- MAIN PORTAL - TWELVE BOXES -->
-
 <div id="mainPortal">
-
     <div class="portal-particles" id="portalParticles"></div>
-
     <div class="main-portal-inner">
-
         <div class="main-portal-heading">
-
             <div class="eyebrow">// MASTER JINRO // PRIVATE ACCESS //</div>
-
             <h2>MAIN PORTAL</h2>
-
         </div>
-
         <div class="portal-grid">
-
             <div class="portal-tile" onclick="openJinProfile()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openJinProfile()"><span>JIN</span></div>
-
             <div class="portal-tile" onclick="openJinroStatus()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openJinroStatus()"><span>WHAT IS REALLY HAPPENING?</span></div>
-
             <div class="portal-tile" onclick="openIkawPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openIkawPage()"><span>IKAW</span></div>
-
             <div class="portal-tile" onclick="openXiaoVideo()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openXiaoVideo()"><span>☺️</span></div>
-
             <div class="portal-tile" onclick="openFallinVideo()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openFallinVideo()"><span>☺️</span></div>
-
             <div class="portal-tile" onclick="openComingSoon()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openComingSoon()"><span>CURRENT CONDITION</span></div>
-
             <div class="portal-tile" onclick="openYepPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openYepPage()"><span>YEP!</span></div>
-
             <div class="portal-tile" onclick="openEyesPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openEyesPage()"><span>👀</span></div>
-
             <div class="portal-tile" onclick="openAwayVideo()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openAwayVideo()"><span>😊</span></div>
-
             <div class="portal-tile" onclick="openSaySomethingPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openSaySomethingPage()"><span>YOU WANT TO SAY SOMETHING?</span></div>
-
             <div class="portal-tile" onclick="openDeadSoulPage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openDeadSoulPage()"><span>DEAD SOUL</span></div>
-
             <div class="portal-tile" onclick="openSatisfactionVideo()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openSatisfactionVideo()"><span>SATISFACTION</span></div>
-
         </div>
-
-
-
 
 
         <button class="comeback-exit" type="button" onclick="closePortalSite()"><span>BALIK KA AH☺️</span></button>
-
         <button class="portal-hub-back" type="button" onclick="backToPortalHub()">BACK</button>
-
     </div>
-
 </div>
-
-
-
 
 
 <!-- JIN PROFILE PAGE -->
-
 <div id="jinProfile">
-
     <div class="jin-profile-card">
-
         <div class="jin-profile-eyebrow">// MASTER JINRO // PERSONAL PROFILE //</div>
-
         <h1 class="jin-profile-name">JINRO</h1>
-
         <div class="jin-profile-details">
-
             <div>SEPTEMBER 24, 2001</div>
-
             <div>DASMARINAS CAVITE</div>
-
             <div>FORMER MEMBER OF UNDERGROUND ETIVAC HIPHOP</div>
-
             <div class="jin-accent">RAP • BBOX • BBOY</div>
-
             <div>I.T HEAD 2 DEPT</div>
-
             <div>MAKATI MANILA</div>
-
             <div class="jin-profile-divider"></div>
-
             <div class="jin-accent">RED • BLACK</div>
-
             <div class="jin-profile-divider"></div>
-
             <div>THEORIES AND CONSPIRACY</div>
-
             <div>LIFE THOUGHTS</div>
-
             <div>CURIOUS PEOPLE'S INSIGHTS</div>
-
             <div>MEDITATE</div>
-
             <div class="jin-profile-divider"></div>
-
             <div class="jin-accent">HUMILITY</div>
-
         </div>
-
         <button class="jin-profile-return" onclick="closeJinProfile()">RETURN</button>
-
     </div>
-
 </div>
-
-
-
 
 
 <!-- SECOND MAIN PORTAL BOX - WHAT IS REALLY HAPPENING -->
-
 <div id="jinroStatus">
-
     <div class="jinro-status-card">
-
         <div class="jinro-status-kicker">MASTER JINRO</div>
-
         <h1 class="jinro-status-title">WHAT IS REALLY HAPPENING?</h1>
-
         <div class="jinro-status-subtitle"></div>
-
         <div class="jinro-status-line"></div>
 
-
-
         <div class="jinro-status-copy">
-
             <p>JIN IS CURRENTLY GOING THROUGH A PERIOD OF SEVERE EMOTIONAL AND MENTAL DISTRESS BECAUSE OF THE WEIGHT OF EVERYTHING HAPPENING AROUND HIM. ALMOST EVERY NIGHT, ESPECIALLY AT 2:00 AM, HE IS OVERWHELMED BY RELENTLESS THOUGHTS, WORRY, ANXIETY, AND ANGER ABOUT HIS SITUATION. HE CHOOSES TO REMAIN SILENT AND DEAL WITH HIS STRUGGLES ALONE, HOPING TO RETURN TO THE PEOPLE HE LOVES ONCE HE FEELS OKAY AND LIKE HIMSELF AGAIN. HE DOES NOT WANT OTHERS TO SEE HOW MUCH HE IS STRUGGLING.</p>
-
-
 
             <p>HE FINDS IT DIFFICULT TO RETURN TO HIS FORMER SELF AFTER FEELING MISTREATED AND TAKEN ADVANTAGE OF BY PEOPLE AROUND HIM. FOR A LONG TIME, HE FELT THAT HIS GENUINE NATURE WAS NEVER APPRECIATED. THAT RESENTMENT HAS AWAKENED A DARKER SIDE OF HIS CHARACTER: A SIDE CONSUMED BY THOUGHTS OF REVENGE AND THE DESIRE TO MAKE THOSE WHO HURT HIM UNDERSTAND THE PAIN THEY CAUSED.</p>
 
-
-
             <p>HE'S ALSO DEALING WITH INTENSE ANGER TOWARD HIS COMPANY AND SOME COWORKERS. HE HAS BEEN THINKING ABOUT RETALIATION AND RECOGNIZES THAT ACTING ON THOSE THOUGHTS COULD HAVE SERIOUS CONSEQUENCES FOR HIM AND OTHERS. THE CONFLICT BETWEEN HIS ANGER AND HIS AWARENESS OF THOSE CONSEQUENCES IS BECOMING A CENTRAL PART OF HIS LIFE.</p>
-
-
 
             <p>HE HAS REPORTEDLY BEEN ADMITTED TO THE HOSPITAL TWICE AFTER HIS HEALTH DETERIORATED. LACK OF SLEEP, DEHYDRATION, AND NOT EATING PROPERLY HAVE LEFT HIM PHYSICALLY WEAK. HE IS NOW UNWELL AND TRYING TO RECOVER, WHILE STRUGGLING TO MANAGE THE ANGER AND RESENTMENT THAT HAVE TAKEN OVER MUCH OF HIS THINKING.</p>
 
-
-
             <p>EVEN HIMSELF IS FRIGHTENED BY HOW DIFFICULT IT HAS BECOME TO FEEL LIKE HIS OLD SELF. HE FEELS AS THOUGH THIS NEWER, COLDER VERSION OF HIM IS SLOWLY TAKING OVER. HE IS FIXATED ON REVENGE AND ON THE IDEA OF SEEING THE PEOPLE WHO MISTREATED HIM SUFFER, BELIEVING THAT THIS WOULD FINALLY GIVE HIM SATISFACTION.</p>
-
-
 
             <p>WHEN THESE THOUGHTS BECOME OVERWHELMING, HE FEELS RESTLESS AND UNABLE TO SLEEP. HIS MIND FILLS WITH DISTURBING IMAGES AND THOUGHTS OF VIOLENCE. THESE THOUGHTS REFLECT THE DEPTH OF HIS DISTRESS, BUT THEY DO NOT HAVE TO DEFINE WHAT HE CHOOSES TO DO. THE STRUGGLE IS BETWEEN THE PERSON HE USED TO BE, THE ANGER HE IS CARRYING, AND THE POSSIBILITY OF FINDING A WAY FORWARD WITHOUT DESTROYING HIS OWN FUTURE.</p>
 
-
-
             <p>IN SHORT, HE IS FACING A HEAVY PERSONAL STRGLE THAT MAY TAKE A LONG TIME TO OVERCOME. HE EXPERIENCES CONSTANT WORRY, OVERTHINKING, ANXIETY, EMOTIONAL NUMBNESS, AND A DEEP DESIRE FOR REVENGE. FOR NOW, HE CONTINUES GOING TO WORK WHILE TRYING TO RECOVER AND MAKE SENSE OF WHAT IS HAPPENING INSIDE HIM. HE UNDERSTANDS THAT HIS CHOICES COULD CARRY SERIOUS CONSEQUENCES, HE KNOWS THAT ALL HIS PLANS HAVE A CONSEQUENCE, AND HE ALSO KNOWS WHAT HE IS DOING..</p>
-
         </div>
 
-
-
         <div class="jinro-status-warning">HE NEEDS HELP, BUT HE DOESN'T WANT OTHERS TO KNOW HOW HORRIFYING AND HEAVY WHAT HE'S GOING THROUGH IS, OR HOW CHAOTIC THE THOUGHTS RUNNING THROUGH HIS MIND ARE...</div>
-
         <button class="jinro-status-return" onclick="closeJinroStatus()">RETURN</button>
-
     </div>
-
 </div>
-
-
-
 
 
 <!-- THIRD MAIN PORTAL BOX - IKAW -->
-
 <div id="ikawPage">
-
     <div class="ikaw-card">
-
         <div class="ikaw-kicker">// XIAO //</div>
-
         <h1 class="ikaw-title">IKAW</h1>
-
         <div class="ikaw-divider"></div>
-
         <div class="ikaw-copy">
-
-            <p><strong>IKAW, OO IKAW.</strong> KUNG NAKARATING KA HANGGANG DITO, MARAMING SALAMAT😊<br>
-
+            <p id="ikawFirstLine" data-typewriter-text="IKAW, OO IKAW. KUNG NAKARATING KA HANGGANG DITO, MARAMING SALAMAT😊 NAIS KO SANANG TAWAGIN KA SA TUNAY MONG NGALAN, PERO OK NAKO SA XIAO😊"><strong>IKAW, OO IKAW.</strong> KUNG NAKARATING KA HANGGANG DITO, MARAMING SALAMAT😊<br>
             NAIS KO SANANG TAWAGIN KA SA TUNAY MONG NGALAN, PERO OK NAKO SA XIAO😊</p>
 
-
-
             <p><strong>IKAW, OO IKAW, KAMUSTA KA NA?</strong><br>
-
             ALAM MO, SA TUWING SUMASAGI KA SA ISIP KO, NAIS KITANG MAKAUSAP AT MARINIG. NGUNIT ANG SARILI KO AY HINDI PA MAKALAYA SA KULUNGANG DULOT NG PAGNANASA NA MARAMDAMAN ANG PAGKAKAKUNTENTO SA PAGHIHIGANTI LABAN SA MGA TAONG MAPANG-ABUSO AT WALANG PUSO😊</p>
-
-
 
             <p>SANA MAKINIG KA SA MGA SINASABI NIYA. LAHAT NG IYON AY PARA SA'YO😊</p>
 
-
-
             <p>HUWAG MONG HAYAANG MALASON ANG ISIP MO NG MGA NAKIKITA MO.<br>
-
             HUWAG MONG HAYAANG BAGUHIN NG PALIGID MO ANG IYONG MGA PANINIWALA AT NARARAMDAMAN.<br>
-
             MAS MAKINIG KA SA NARARAMDAMAN MO.</p>
 
-
-
             <p>HUWAG MO SANANG MADALIIN ANG BUHAY. HUWAG KA SANANG MAGMADALI.<br>
-
             PANSAMANTALA LAMANG ANG KALIGAYAHANG NAKUKUHA SA MGA BAGAY NA MADALIAN. KAPAG NINAIS MONG MAKUHA AGAD ANG MGA BAGAY NA GUSTO MO AT HINDI KA MAKAPAG-HINTAY, MABILIS DIN ITONG MAGLAHO O MAWALA.</p>
-
-
 
             <p class="ikaw-emphasis">WAITING IS BETTER THAN FORCING THINGS TO HAPPEN.</p>
 
-
-
            <p>NAWA'Y PANGHAWAKAN MO SANA ANG LAHAT NG ITO.</p>
 
-
-
 <p>
-
     ISANG BESES LANG TAYO MABUBUHAY SA MUNDONG ITO.
-
 </p>
 
-
-
 <p>
-
     MAGLALAHO RIN TAYO SA MUNDONG IBABAW AT MAKAKALIMUTAN DIN TAYO NG LAHAT.
-
 </p>
 
-
-
 <p>
-
     MAY HANGGANAN ANG LAHAT.<br>
-
     MAY KATAPUSAN.
-
 </p>
 
-
-
 <p>
-
     KUNG SINO TAYO AT KUNG ANO MAN ANG PINAGDARAANAN NATIN, LAHAT NG ITO AY MAY HANGGANAN.
-
 </p>
 
-
-
 <p>
-
     LAHAT NG HIRAP, BIGAT, AT ALALAHANIN AY HINDI HABANG-BUHAY NA MANANATILI.
-
 </p>
-
-
 
 <p>
-
     LAHAT AY MAY HANGGANAN, AT NASA ATIN ANG HULING DESISYON KUNG PAANO NATIN PAGAGANDAHIN ANG KUWENTO NG BUHAY NATIN SA MUNDONG IBABAW.
-
 </p>
-
-
 
 <p>MAHAL TAYO NG MAYLIKHA. MAY KATAPUSAN ANG HIRAP AT SAKIT.</p>
 
-
-
             <div class="ikaw-divider"></div>
 
-
-
             <p>
-
     <strong>IKAW, OO IKAW, KAMUSTA KA NA, XIAO?</strong><br>
-
     I STILL REMEMBER ALL YOUR ADVICE AND REMINDERS SA AKIN NA KUMAIN SA TAMANG ORAS, TAKE CARE OF MYSELF, AT MAGPAHINGA.<br>
-
     IKAW, XIAO, KAMUSTA KA NAMAN?<br>
-
     HIRAP, NOH? HAHA. WELL, THAT'S HOW THE LIFE WORKS MAHAL😊<br>
-
     MAHIHIRAPAN, NGUNIT HINDI SUSUKO. AT ALAM KO NAMAN NA KAYA MO. SIYEMPRE, IKAW PA😊</p>
 
-
-
             <p>KAMUSTA? KUMAKAIN KA RIN BA SA TAMANG ORAS?<br>
-
             YUNG GINAWA KO SA'YONG WORKOUT ROUTINE NA IMAGE FOR DAILY REMINDERS, REMEMBER? NAGAGAWABA?<br>
-
             PLEASE DRINK PLENTY OF WATER, AT HUWAG MAGING MADAMOT SA SARILI MAGING MASAYA.<br>
-
             XIAO, MAG-INGAT KA PALAGI AH😊</p>
 
-
-
             <p>YOUR UNDERSTANDING IS WHAT I NEED THE MOST😊<br>
-
             ALAM KONG MAIINTINDIHAN AT MARARAMDAMAN MO ANG LAHAT, KAYA HINDI NA AKO NAGPAPALIWAG😊</p>
 
-
-
             <p>XIAO, THANK YOU. AT PANGAKO MO SA AKIN NA MAGSUSUOT KA NG TOGA BALANG ARAW, AT MAG-IINGAT KA PALAGI.<br>
-
             HINDI NATIN SIGURADO KUNG ANO ANG MGA MANGYAYARI.</p>
-
-
 
             <p><strong>PERO ISA LANG ANG SIGURADO.</strong></p>
 
-
-
             <p class="ikaw-english">CHOOSING TO BE HAPPY IS THE ULTIMATE, PRICELESS CURE FOR ANY PAIN IN LIFE.<br>
-
             IT ISN'T EXPENSIVE.<br>
-
             IT ISN'T HARD.<br>
-
             AND IT'S COMPLETELY FREE.</p>
 
-
-
             <p class="ikaw-english">DON'T DEPRIVE YOURSELF OF JOY.<br>
-
             ALL THE HURT AND STRUGGLES WILL PASS,<br>
-
             AND I TRULY BELIEVE A BRIGHT TOMORROW AND A JOYFUL FUTURE ARE WAITING FOR ALL OF US😊</p>
 
+            <p id="ikawSignatureLine" data-typewriter-text="JINRO :)" style="text-align:right; font-style:italic; font-weight:700; color:#ff8a8a; letter-spacing:3px; margin-top:24px;">JINRO :)</p>
         </div>
-
         <button class="ikaw-return" onclick="closeIkawPage()">RETURN</button>
-
     </div>
-
 </div>
-
-
-
 
 
 <!-- FOURTH MAIN PORTAL BOX - XIAO VIDEO -->
-
 <div id="xiaoVideoPage">
-
     <div class="portal-extra-card">
-
         <video class="xiao-video" src="xiao.mp4" autoplay loop playsinline preload="auto"></video>
-
         <button class="portal-extra-return" onclick="closeXiaoVideo()">RETURN</button>
-
     </div>
-
 </div>
-
-
 
 <!-- FIFTH MAIN PORTAL BOX - FALLIN VIDEO -->
-
 <div id="fallinVideoPage">
-
     <div class="portal-extra-card">
-
         <video class="xiao-video" src="fallin.mp4" autoplay loop playsinline preload="auto"></video>
-
         <button class="portal-extra-return" onclick="closeFallinVideo()">RETURN</button>
-
     </div>
-
 </div>
 
-
-
 <!-- SIXTH MAIN PORTAL BOX - CURRENT CONDITION -->
-
 <div id="comingSoonPage">
-
     <div class="jinro-status-card">
-
         <div class="jinro-status-kicker">MASTER JINRO</div>
-
         <h1 class="jinro-status-title">CURRENT CONDITION</h1>
-
         <div class="jinro-status-subtitle"></div>
-
         <div class="jinro-status-line"></div>
-
         <img class="condition-photo" src="sick.jpg" alt="CURRENT CONDITION">
-
         <div class="jinro-status-copy">
-
             <p>RIGHT NOW, HE IS SLOWLY RECOVERING FROM HIS ILLNESS. EVER SINCE EVERYTHING HAPPENED, HE HAS LOST SO MUCH—ESPECIALLY IN TERMS OF HIS PHYSICAL HEALTH. HE NEGLECTED HIMSELF DEEPLY BECAUSE OF OVERWHELMING THOUGHTS, RESTLESS NIGHTS, AND INTENSE ANXIETY.</p>
-
-
 
             <p>AT THE MOMENT, HE IS RESTING ALONE BECAUSE HE DOES NOT WANT ANYONE TO KNOW ABOUT HIS CONDITION, ESPECIALLY HIS FAMILY, AS HE DOES NOT WANT THEM TO WORRY. HE IS CURRENTLY IN MAKATI, MANILA AND HAS RETURNED TO THE APARTMENT WHERE HE STAYS. HE HAS BEEN AWAY FROM WORK FOR ALMOST A MONTH NOW TO REST AND RECOVER FROM HIS ILLNESS.</p>
 
-
-
             <p>STARTING TODAY, HE IS TRYING TO TAKE CARE OF HIMSELF AGAIN. HE HAS BOUGHT PROPER FOOD SUCH AS VEGETABLES, FRUITS, AND PURIFIED DRINKING WATER, AND HE IS BEGINNING TO EAT WELL ONCE MORE—WHILE ALSO THINKING AHEAD ABOUT HIS NEXT DANGEROUS PLAN AGAINST HIS COMPANY. ONCE HE FULLY RECOVERS, HE STILL INTENDS TO CARRY OUT THAT PLAN. FOR NOW, HOWEVER, HE IS DOING SOMEWHAT BETTER AND SIMPLY NEEDS A LONG, PEACEFUL REST.</p>
-
         </div>
-
         <button class="jinro-status-return" onclick="closeComingSoon()">RETURN</button>
-
     </div>
-
 </div>
 
-
-
 <!-- SEVENTH MAIN PORTAL BOX - YEP! -->
-
 <div id="yepPage">
-
     <div class="ikaw-card">
-
         <div class="ikaw-kicker">// XIAO //</div>
-
         <h1 class="ikaw-title">YEP!</h1>
-
         <div class="ikaw-divider"></div>
-
         <div class="ikaw-copy">
-
             <p><strong>HELLO XIAOSSKIEEE😊</strong></p>
-
-
 
             <p>OPO NABASA KO LAHAT😊</p>
 
-
-
             <p>I SEE U</p>
-
-
 
             <p>I GET U</p>
 
-
-
             <p>AND I FEEL U ALWAYS😊</p>
-
-
 
             <p><strong>NAKUHA KO PO YUNG GUSTO MONG SABIHIN AT MAINTINDIHAN KO😊</strong></p>
 
-
-
             <p class="ikaw-english">YOU'RE TRYING TO EXPLAIN THE SUBTLE ART OF NOT GIVING A F*CK BY: MARK MANSON</p>
 
-
-
             <p>THAT STOP WASTING YOUR ENERGY CARING ABOUT THINGS THAT DON'T REALLY MATTER.<br>
-
             CHOOSE YOUR BATTLES, ACCEPT WHAT YOU CAN'T CONTROL, AND FOCUS ON WHAT TRULY MATTERS IN YOUR LIFE.</p>
-
-
 
             <p>SA MADALING SALITA PO NOT EVERYTHING DESERVES YOUR ATTENTION😊</p>
 
-
-
             <p><strong>THANK YOU XIAO😊</strong><br>
-
             SALAMAT AH NARAMDAMAN KO YUN</p>
-
-
 
             <div class="ikaw-divider"></div>
 
-
-
             <p><strong>HELLLO XIAO XIAOSKIEEE KAMUSTA PO😊</strong><br>
-
             KONTING ARAW NALANG PASKO NA<br>
-
             WALA AKONG IBANG HILING KUNDI ANG MAGING MASAYA KAYO BUONG PAMILYA<br>
-
             WALANG SAKIT<br>
-
             KUMPLETO AT MASAYA MAY PASKO AN KAYO O WALA HAPPY HOLIDAYS PO</p>
-
-
 
             <p>MASAYA AKO NAKILALA KITA AT SANA MAGTAGUMPAY KA SA MGA PLANO MO SA BUHAY AT PAY THE SACRIFICES OF YOUR PARENTS OK😊</p>
 
-
-
             <p>MAG IINGAT KA PALAGI XIAO<br>
-
             WALA MAN AKO ALAM KUNG MANANATILI ANG PRESENSYA KO SA ISIP AT PUSO MO AT HANGAD KO NA MAGING ISA AKO SA MGA PINAGKUKUNA MO NG LAKAS AT INSPIRASYON SA BUHAY PARA MAS MAGING MAGANDA ANG RESULTA NG MGA BAGAY NA GINAGAWA MO<br>
-
             TO BOOST YOU, TO INSPIRED AND MAKE YOUR FEELINGS GOODVIBCES AND LOVED<br>
-
             MALAYO KAPA PERO MALAYO KANA KAYA WAG MONG SAYANGIN ANG MGA SAKRIPISYO NA GINAWA MO SA NAKARAAN, GAWIN MO SILANG MOTIBASYON PARA SA HINAHRAP</p>
-
-
 
             <p>WAG MO DIN KALIMUTANG MAGING MASAYA SA PARAAN NA GUSTO MO😊</p>
 
-
-
             <p style="margin-top: 34px;"><strong>XIAO</strong></p>
 
-
-
             <p style="margin-top: 28px;">MAG IINGAT KA😊</p>
-
         </div>
-
         <button class="ikaw-return" onclick="closeYepPage()">RETURN</button>
-
     </div>
-
 </div>
-
-
 
 <!-- EIGHTH MAIN PORTAL BOX - EYES -->
-
 <div id="eyesPage">
-
     <div class="ikaw-card">
-
         <div class="ikaw-kicker">// XIAO //</div>
-
         <h1 class="ikaw-title">👀</h1>
-
         <div class="ikaw-divider"></div>
 
-
-
         <div class="eyes-sequence-block">
-
             <img class="eyes-photo" src="1.jpg" alt="MEMORY 1">
-
             <p class="eyes-caption">HEHE😊</p>
-
         </div>
 
-
-
         <div class="eyes-sequence-block">
-
             <img class="eyes-photo" src="2.jpg" alt="MEMORY 2">
-
             <p class="eyes-caption">OO NAMAN😊</p>
-
         </div>
-
-
 
         <div class="eyes-sequence-block">
-
             <img class="eyes-photo" src="3.jpg" alt="MEMORY 3">
-
             <p class="eyes-caption"><span class="eyes-hug" aria-label="HUG">🫂</span></p>
-
         </div>
-
-
 
         <button class="ikaw-return" onclick="closeEyesPage()">RETURN</button>
-
     </div>
-
 </div>
-
-
 
 <!-- NINTH MAIN PORTAL BOX - AWAY VIDEO -->
-
 <div id="awayVideoPage">
-
     <div class="portal-extra-card">
-
         <video class="xiao-video" src="away.mp4" autoplay loop playsinline preload="auto"></video>
-
         <button class="portal-extra-return" onclick="closeAwayVideo()">RETURN</button>
-
     </div>
-
 </div>
-
-
-
 
 
 <!-- TENTH MAIN PORTAL BOX - YOU WANT TO SAY SOMETHING? (RED GALAXY + SATURN + 5S & 4S FADE DELAYS) -->
-
 <div id="saySomethingPage">
-
     <div class="say-galaxy-layer" id="sayGalaxyLayer" aria-hidden="true">
-
         <div class="say-nebula-field"></div>
-
         <div id="sayGalaxyStars"></div>
-
     </div>
-
-
 
     <div class="say-saturn-system" aria-hidden="true">
-
         <div class="saturn-ring"></div>
-
         <div class="saturn-globe"></div>
-
     </div>
-
-
 
     <div class="say-something-card">
-
         <div class="ikaw-kicker">// XIAO //</div>
-
         <h1 class="portal-extra-title">YOU WANT TO SAY SOMETHING?</h1>
-
         <div class="ikaw-divider"></div>
 
-
-
         <div class="say-something-wrap">
-
             <textarea
-
                 id="saySomethingInput"
-
                 class="say-something-area"
-
                 maxlength="2000"
-
                 aria-label="MESSAGE INPUT"
-
                 onfocus="handleSaySomethingFocus()"
-
             ></textarea>
-
             <button id="saySomethingSendBtn" class="say-something-send" type="button" onclick="sendSaySomethingToTelegram()">SEND</button>
-
             <div id="saySomethingStatus" class="say-something-status" aria-live="polite"></div>
-
         </div>
 
-
-
         <button class="portal-extra-return" type="button" onclick="closeSaySomethingPage()">RETURN</button>
-
     </div>
-
 </div>
-
-
 
 <!-- TWELFTH MAIN PORTAL BOX - SATISFACTION (REV.MP4 AUTOPLAY WITH SOUND & LOOP) -->
-
 <div id="satisfactionVideoPage">
-
     <div class="portal-extra-card">
-
         <video class="xiao-video" src="rev.mp4" autoplay loop playsinline preload="auto"></video>
-
         <button class="portal-extra-return" type="button" onclick="closeSatisfactionVideo()">RETURN</button>
-
     </div>
-
 </div>
-
-
-
 
 
 <!-- JUST RANDOM VIBES PAGE -->
-
 <div id="randomVibesPage">
-
     <div class="random-vibes-card">
-
         <h1 class="random-vibes-title">JUST RANDOM VIBES</h1>
-
         <div class="random-vibes-divider"></div>
-
         <div class="random-vibes-copy">
-
             <p>LIGHT GREEN AND BLACK ENERGY IN MOTION—CLEAN, SHARP, AND FULL OF CHARACTER.</p>
-
         </div>
-
         <button class="random-vibes-return" type="button" onclick="closeRandomVibesPage()">RETURN</button>
-
     </div>
-
 </div>
 
-
-
-<!-- SCARY STAGE 1: GETOUT.GIF AUTO LOOP BG + GET OUT! + BACK UNDER GET OUT + VIOLENT VIBRATING SKULL ENTER BUTTON -->
-
+<!-- SCARY STAGE 1: GETOUT.GIF AUTO LOOP BG + GET OUT! + FAKE ERROR + BACK + VIOLENT VIBRATING SKULL ENTER BUTTON -->
 <div id="demonDoorPage">
-
     <img class="horror-gif-backdrop" src="getout.gif" alt="" aria-hidden="true">
-
     <div class="horror-dark-vignette"></div>
-
     <div class="horror-stage-content">
-
         <div class="horror-center-spacer">
-
             <h1 class="scary-display-text getout-title">GET OUT!</h1>
-
+            <div id="fakeCorruptBanner" class="fake-corrupt-banner" role="status" aria-live="polite">SYSTEM CORRUPTED / RETRYING...</div>
             <button class="demon-door-return" type="button" onclick="closeDemonDoorPage()">BACK</button>
-
         </div>
-
         <div class="horror-controls-stack">
-
-            <button class="scary-skull-btn" type="button" aria-label="PROCEED DEEPER" onclick="openPlsOutPage()">
-
+            <button id="getOutProceedBtn" class="scary-skull-btn" type="button" aria-label="PROCEED DEEPER" onclick="openPlsOutPage()">
                 <svg class="scary-skull-icon" viewBox="0 0 64 64" aria-hidden="true">
-
                     <path d="M32 6C17.6 6 8 15.2 8 27.5c0 7.4 3.6 13.7 9.2 17.5V56c0 1.7 1.3 3 3 3h23.6c1.7 0 3-1.3 3-3V45c5.6-3.8 9.2-10.1 9.2-17.5C56 15.2 46.4 6 32 6zm-9.5 27a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11zm19 0a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11zM32 35.5l4 7h-8l4-7zM23 53v-5h3v5h-3zm7.5 0v-5h3v5h-3zm7.5 0v-5h3v5h-3z"/>
-
                 </svg>
-
                 <span class="scary-skull-label">ENTER</span>
-
             </button>
-
         </div>
-
     </div>
-
 </div>
-
-
 
 <!-- SCARY STAGE 2: PLSOUT.GIF AUTO LOOP BG + PLEASE GET OUT HERE! + BACK + VIOLENT SKULL BUTTON -->
-
 <div id="plsOutPage">
-
     <img class="horror-gif-backdrop" src="plsout.gif" alt="" aria-hidden="true">
-
     <div class="horror-dark-vignette"></div>
-
     <div class="horror-stage-content">
-
         <div class="horror-center-spacer">
-
             <h1 class="scary-display-text plsout-title">PLEASE GET OUT HERE!</h1>
-
         </div>
-
         <div class="horror-controls-stack">
-
             <button class="demon-door-return" type="button" onclick="backToGetOutStage()">BACK</button>
-
             <button id="plsOutProceedBtn" class="scary-skull-btn" type="button" aria-label="ENTER NEXT HORROR PAGE" onclick="openMeAbyssPage()">
-
                 <svg class="scary-skull-icon" viewBox="0 0 64 64" aria-hidden="true">
-
                     <path d="M32 6C17.6 6 8 15.2 8 27.5c0 7.4 3.6 13.7 9.2 17.5V56c0 1.7 1.3 3 3 3h23.6c1.7 0 3-1.3 3-3V45c5.6-3.8 9.2-10.1 9.2-17.5C56 15.2 46.4 6 32 6zm-9.5 27a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11zm19 0a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11zM32 35.5l4 7h-8l4-7zM23 53v-5h3v5h-3zm7.5 0v-5h3v5h-3zm7.5 0v-5h3v5h-3z"/>
-
                 </svg>
-
                 <span class="scary-skull-label">PROCEED</span>
-
             </button>
-
         </div>
-
     </div>
-
 </div>
-
-
 
 <!-- SCARY STAGE 3: STICKY TOP 25% ME.GIF + SOCMED SCROLLABLE HORROR FEED -->
-
 <div id="meAbyssPage">
-
     <div class="me-sticky-banner">
-
         <img class="me-sticky-gif" src="me.gif" alt="PINNED TOP HORROR VISUAL">
-
         <div class="me-sticky-overlay">
-
             <span class="me-sticky-tag">// PINNED SIGNAL //</span>
-
         </div>
-
     </div>
-
-
 
     <div class="me-scroll-body">
-
         <h1 class="me-section-title">BEYOND THE DOOR</h1>
-
         <div class="me-divider"></div>
 
-
-
         <div class="socmed-feed-list">
-
             <!-- 1. CREEP1.MP4 (MUTED, AUTO-LOOP) + 2 AM PSYCHOSIS -->
-
             <article class="socmed-post-card">
-
                 <div class="socmed-media-frame">
-
                     <video
-
                         class="socmed-feed-video"
-
                         src="creep1.mp4"
-
                         autoplay
-
                         loop
-
                         muted
-
                         playsinline
-
                         preload="auto"
-
                     ></video>
-
                 </div>
-
                 <div class="socmed-post-note">
-
                     <p class="socmed-scary-note">2 AM PSYCHOSIS</p>
-
                 </div>
-
             </article>
-
-
 
             <!-- 2. LOSE.JPG + UNCONTROLLABLE THOUGHTS -->
-
             <article class="socmed-post-card">
-
                 <div class="socmed-media-frame">
-
                     <img
-
                         class="socmed-feed-img"
-
                         src="lose.jpg"
-
                         alt="UNCONTROLLABLE THOUGHTS"
-
                     >
-
                 </div>
-
                 <div class="socmed-post-note">
-
                     <p class="socmed-scary-note">UNCONTROLLABLE THOUGHTS</p>
-
                 </div>
-
             </article>
-
-
 
             <!-- 3. REVENGE.GIF + THIRSTY AND DEEP DESIRE TO REVENGE -->
-
             <article class="socmed-post-card">
-
                 <div class="socmed-media-frame">
-
                     <img
-
                         class="socmed-feed-img"
-
                         src="revenge.gif"
-
                         alt="THIRSTY AND DEEP DESIRE TO REVENGE"
-
                     >
-
                 </div>
-
                 <div class="socmed-post-note">
-
                     <p class="socmed-scary-note">THIRSTY AND DEEP DESIRE TO REVENGE</p>
-
                 </div>
-
             </article>
-
-
 
             <!-- 4. CNTRL.GIF + CONSUMED BY A DARK THIRST FOR REVENGE -->
-
             <article class="socmed-post-card">
-
                 <div class="socmed-media-frame">
-
                     <img
-
                         class="socmed-feed-img"
-
                         src="cntrl.gif"
-
                         alt="CONSUMED BY A DARK THIRST FOR REVENGE"
-
                     >
-
                 </div>
-
                 <div class="socmed-post-note">
-
                     <p class="socmed-scary-note">CONSUMED BY A DARK THIRST FOR REVENGE</p>
-
                 </div>
-
             </article>
-
-
 
             <!-- 5. BLEED.GIF + DESPERATE TO MAKE THEM BLEED -->
-
             <article class="socmed-post-card">
-
                 <div class="socmed-media-frame">
-
                     <img
-
                         class="socmed-feed-img"
-
                         src="bleed.gif"
-
                         alt="DESPERATE TO MAKE THEM BLEED"
-
                     >
-
                 </div>
-
                 <div class="socmed-post-note">
-
                     <p class="socmed-scary-note">DESPERATE TO MAKE THEM BLEED</p>
-
                 </div>
-
             </article>
-
-
 
             <!-- 6. NUMB.GIF + EMOTIONAL NUMBNESS -->
-
             <article class="socmed-post-card">
-
                 <div class="socmed-media-frame">
-
                     <img
-
                         class="socmed-feed-img"
-
                         src="numb.gif"
-
                         alt="EMOTIONAL NUMBNESS"
-
                     >
-
                 </div>
-
                 <div class="socmed-post-note">
-
                     <p class="socmed-scary-note">EMOTIONAL NUMBNESS</p>
-
                 </div>
-
             </article>
-
-
 
             <!-- 7. KAIN.GIF + CONSUMED BY MY OWN DARKNESS THOUGHT -->
-
             <article class="socmed-post-card">
-
                 <div class="socmed-media-frame">
-
                     <img
-
                         class="socmed-feed-img"
-
                         src="kain.gif"
-
                         alt="CONSUMED BY MY OWN DARKNESS THOUGHT"
-
                     >
-
                 </div>
-
                 <div class="socmed-post-note">
-
                     <p class="socmed-scary-note">CONSUMED BY MY OWN DARKNESS THOUGHT</p>
-
                 </div>
-
             </article>
-
-
 
             <!-- 8. EYE.GIF + CALMLY REHEARSING DARK RETRIBUTION -->
-
             <article class="socmed-post-card">
-
                 <div class="socmed-media-frame">
-
                     <img
-
                         class="socmed-feed-img"
-
                         src="eye.gif"
-
                         alt="CALMLY REHEARSING DARK RETRIBUTION"
-
                     >
-
                 </div>
-
                 <div class="socmed-post-note">
-
                     <p class="socmed-scary-note">CALMLY REHEARSING DARK RETRIBUTION</p>
-
                 </div>
-
             </article>
-
         </div>
-
-
 
         <div class="me-bottom-actions">
-
             <button class="demon-door-return" type="button" onclick="backToPlsOutStage()">BACK</button>
-
             <button class="demon-door-return" type="button" onclick="closeAllHorrorStages()">HUB</button>
-
         </div>
-
     </div>
-
 </div>
 
-
-
 <audio id="multoBgAudio" src="multo.mp3" loop preload="auto" style="display:none;"></audio>
-
 <audio id="whyBgAudio" src="why.mp3" loop preload="auto" style="display:none;"></audio>
 
-
-
 <script>
+/* CURRENT ACTIVE VIEW / BOX TRACKER FOR TELEGRAM TIMER SUMMARY */
+let currentActiveView = "ENTRY SCREEN (HI COME IN)";
+const portalSessionStartMs = Date.now();
+let totalActiveTimeMs = 0;
+let lastActiveTickMs = Date.now();
+
+function setCurrentView(viewName) {
+    if (viewName) {
+        currentActiveView = viewName.toUpperCase();
+    }
+}
+
+function getCurrentElapsedMs() {
+    const now = Date.now();
+    const liveDelta = document.visibilityState === "visible" ? Math.max(0, now - lastActiveTickMs) : 0;
+    return totalActiveTimeMs + liveDelta;
+}
+
+function formatDurationSummary(ms) {
+    const totalSec = Math.max(1, Math.floor(ms / 1000));
+    const hrs = Math.floor(totalSec / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+    const parts = [];
+    if (hrs > 0) parts.push(`${hrs}H`);
+    if (mins > 0) parts.push(`${mins}M`);
+    parts.push(`${secs}S`);
+    return parts.join(" ");
+}
+
+/* MOBILE HAPTIC VIBRATION HELPER */
+function triggerHapticPattern(pattern) {
+    try {
+        if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+            navigator.vibrate(pattern);
+        }
+    } catch (_) {}
+}
+
+let getOutPulseTimer = null;
+
+function startGetOutScreenVibration() {
+    stopGetOutScreenVibration();
+    triggerHapticPattern([140, 60, 180]);
+    getOutPulseTimer = setInterval(() => {
+        const page = document.getElementById("demonDoorPage");
+        if (!page || page.style.display !== "flex") {
+            stopGetOutScreenVibration();
+            return;
+        }
+        triggerHapticPattern([110, 50, 140]);
+    }, 650);
+}
+
+function stopGetOutScreenVibration() {
+    if (getOutPulseTimer) {
+        clearInterval(getOutPulseTimer);
+        getOutPulseTimer = null;
+    }
+}
+
+/* CUSTOM AUDIO FADE-IN & FADE-OUT ENGINE FOR WHY.MP3 & MULTO.MP3 */
+const audioFadeControllers = new WeakMap();
+
+function fadeAudioVolume(audioEl, targetVolume, durationMs = 1100, onComplete = null) {
+    if (!audioEl) {
+        if (typeof onComplete === "function") onComplete();
+        return;
+    }
+    const prev = audioFadeControllers.get(audioEl);
+    if (prev && prev.rafId) {
+        cancelAnimationFrame(prev.rafId);
+    }
+
+    const clampedTarget = Math.max(0, Math.min(1, targetVolume));
+    const startVolume = typeof audioEl.volume === "number" ? audioEl.volume : 0;
+    const startTime = performance.now();
+
+    function step(now) {
+        const elapsed = now - startTime;
+        const progress = durationMs <= 0 ? 1 : Math.min(1, elapsed / durationMs);
+        const eased = 1 - Math.pow(1 - progress, 2);
+        audioEl.volume = Math.max(0, Math.min(1, startVolume + (clampedTarget - startVolume) * eased));
+
+        if (progress < 1) {
+            const rafId = requestAnimationFrame(step);
+            audioFadeControllers.set(audioEl, { rafId });
+        } else {
+            audioFadeControllers.delete(audioEl);
+            if (typeof onComplete === "function") onComplete();
+        }
+    }
+
+    const rafId = requestAnimationFrame(step);
+    audioFadeControllers.set(audioEl, { rafId });
+}
+
+/* SECRET 0.1S GHOST GLITCH FLASH IN BEYOND THE DOOR */
+let abyssGlitchTimer = null;
+
+function flashGhostGlitch(durationMs = 100) {
+    const overlay = document.getElementById("ghostGlitchOverlay");
+    if (!overlay) return;
+    overlay.classList.remove("flash-active");
+    void overlay.offsetWidth;
+    overlay.classList.add("flash-active");
+    triggerHapticPattern([45, 25, 55]);
+    setTimeout(() => {
+        overlay.classList.remove("flash-active");
+    }, durationMs);
+}
+
+function startAbyssRandomGlitches() {
+    stopAbyssRandomGlitches();
+    function scheduleNextGlitch() {
+        const delay = 4500 + Math.random() * 6500;
+        abyssGlitchTimer = setTimeout(() => {
+            const abyss = document.getElementById("meAbyssPage");
+            if (abyss && abyss.style.display === "block") {
+                flashGhostGlitch(100);
+                scheduleNextGlitch();
+            }
+        }, delay);
+    }
+    scheduleNextGlitch();
+}
+
+function stopAbyssRandomGlitches() {
+    if (abyssGlitchTimer) {
+        clearTimeout(abyssGlitchTimer);
+        abyssGlitchTimer = null;
+    }
+    const overlay = document.getElementById("ghostGlitchOverlay");
+    if (overlay) overlay.classList.remove("flash-active");
+}
+
+/* FAKE "SYSTEM CORRUPTED / RETRYING..." POPUP ON GET OUT! STAGE */
+let fakeErrorTimeout = null;
+let getOutFakeErrorShownOnce = false;
+
+function triggerGetOutFakeCorruption() {
+    const banner = document.getElementById("fakeCorruptBanner");
+    const btn = document.getElementById("getOutProceedBtn");
+    if (!banner || !btn) return;
+
+    if (fakeErrorTimeout) {
+        clearTimeout(fakeErrorTimeout);
+        fakeErrorTimeout = null;
+    }
+
+    banner.textContent = "SYSTEM CORRUPTED / RETRYING...";
+    banner.classList.add("active");
+    btn.classList.add("fake-hidden");
+    triggerHapticPattern([90, 40, 90]);
+
+    fakeErrorTimeout = setTimeout(() => {
+        banner.textContent = "OVERRIDE ACCEPTED // UNLOCKING...";
+        setTimeout(() => {
+            banner.classList.remove("active");
+            btn.classList.remove("fake-hidden");
+        }, 550);
+    }, 1500);
+}
+
+function resetGetOutFakeCorruption() {
+    if (fakeErrorTimeout) {
+        clearTimeout(fakeErrorTimeout);
+        fakeErrorTimeout = null;
+    }
+    const banner = document.getElementById("fakeCorruptBanner");
+    const btn = document.getElementById("getOutProceedBtn");
+    if (banner) banner.classList.remove("active");
+    if (btn) btn.classList.remove("fake-hidden");
+}
+
+/* SCROLL-TRIGGERED REVEALS FOR BEYOND THE DOOR CAPTIONS */
+let abyssCaptionObserver = null;
+
+function initAbyssCaptionReveals() {
+    const abyssPage = document.getElementById("meAbyssPage");
+    const captions = document.querySelectorAll("#meAbyssPage .socmed-scary-note");
+    if (!abyssPage || !captions.length) return;
+
+    if (abyssCaptionObserver) {
+        abyssCaptionObserver.disconnect();
+        abyssCaptionObserver = null;
+    }
+
+    captions.forEach((el) => {
+        el.classList.remove("revealed");
+    });
+
+    abyssCaptionObserver = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("revealed");
+                    abyssCaptionObserver.unobserve(entry.target);
+                }
+            });
+        },
+        {
+            root: abyssPage,
+            threshold: 0.25
+        }
+    );
+
+    captions.forEach((caption) => {
+        abyssCaptionObserver.observe(caption);
+    });
+}
+
+function cleanupAbyssCaptionReveals() {
+    if (abyssCaptionObserver) {
+        abyssCaptionObserver.disconnect();
+        abyssCaptionObserver = null;
+    }
+}
+
+/* TYPEWRITER EFFECT FOR THE ART OF NOT GIVING A F*CK & IKAW */
+const typewriterRunTokens = new WeakMap();
+
+function runTypewriterEffect(el, fullText, speedMs = 28) {
+    if (!el) return;
+    const textToType = fullText || el.getAttribute("data-typewriter-text") || el.textContent || "";
+    const token = Symbol("tw");
+    typewriterRunTokens.set(el, token);
+
+    el.classList.remove("typed-done");
+    el.classList.add("typewriter-target");
+    el.textContent = "";
+
+    let idx = 0;
+    function tick() {
+        if (typewriterRunTokens.get(el) !== token) return;
+        if (idx < textToType.length) {
+            el.textContent += textToType.charAt(idx);
+            idx++;
+            setTimeout(tick, speedMs);
+        } else {
+            el.classList.add("typed-done");
+        }
+    }
+    tick();
+}
+
+function setupSubtleArtTypewriters() {
+    const page = document.getElementById("subtleArtPage");
+    const firstLine = document.getElementById("subtleArtFirstLine");
+    const sig = document.getElementById("subtleArtSignature");
+    if (!page || !firstLine || !sig) return;
+
+    runTypewriterEffect(firstLine, firstLine.getAttribute("data-typewriter-text"), 24);
+
+    let sigTriggered = false;
+    const checkSigAtBottom = () => {
+        if (sigTriggered) return;
+        const rect = sig.getBoundingClientRect();
+        const pageRect = page.getBoundingClientRect();
+        const nearBottom = page.scrollTop + page.clientHeight >= page.scrollHeight - 40;
+        if (rect.top <= pageRect.bottom + 20 || nearBottom) {
+            sigTriggered = true;
+            runTypewriterEffect(sig, sig.getAttribute("data-typewriter-text") || "JINRO :)", 90);
+            page.removeEventListener("scroll", checkSigAtBottom);
+        }
+    };
+
+    page.removeEventListener("scroll", checkSigAtBottom);
+    page.addEventListener("scroll", checkSigAtBottom, { passive: true });
+    setTimeout(checkSigAtBottom, 250);
+}
+
+function setupIkawTypewriters() {
+    const page = document.getElementById("ikawPage");
+    const firstLine = document.getElementById("ikawFirstLine");
+    const sig = document.getElementById("ikawSignatureLine");
+    if (!page || !firstLine || !sig) return;
+
+    runTypewriterEffect(firstLine, firstLine.getAttribute("data-typewriter-text"), 24);
+
+    let sigTriggered = false;
+    const checkIkawBottom = () => {
+        if (sigTriggered) return;
+        const rect = sig.getBoundingClientRect();
+        const pageRect = page.getBoundingClientRect();
+        const nearBottom = page.scrollTop + page.clientHeight >= page.scrollHeight - 40;
+        if (rect.top <= pageRect.bottom + 20 || nearBottom) {
+            sigTriggered = true;
+            runTypewriterEffect(sig, sig.getAttribute("data-typewriter-text") || "JINRO :)", 90);
+            page.removeEventListener("scroll", checkIkawBottom);
+        }
+    };
+
+    page.removeEventListener("scroll", checkIkawBottom);
+    page.addEventListener("scroll", checkIkawBottom, { passive: true });
+    setTimeout(checkIkawBottom, 250);
+}
 
 /* FIRST SCREEN TRANSITION */
-
 function createEntryParticles() {
-
     const screen = document.getElementById("screen1");
-
     if (screen.querySelector(".entry-particle")) return;
-
     for (let i = 0; i < 42; i++) {
-
         const particle = document.createElement("span");
-
         particle.className = "entry-particle";
-
         particle.style.left = Math.random() * 100 + "%";
-
         const size = 1 + Math.random() * 3;
-
         particle.style.width = size + "px";
-
         particle.style.height = size + "px";
-
         particle.style.animationDuration = (7 + Math.random() * 10) + "s";
-
         particle.style.animationDelay = (Math.random() * 8) + "s";
-
         screen.appendChild(particle);
-
     }
-
 }
-
-
 
 function enterSite() {
-
+    setCurrentView("JINRO INTRO (SCREEN 2)");
     const screen1 = document.getElementById("screen1");
-
     const screen2 = document.getElementById("screen2");
-
     if (document.documentElement.requestFullscreen) {
-
         document.documentElement.requestFullscreen().catch(() => {});
-
     }
-
     createEntryParticles();
-
     screen1.classList.add("hidden");
-
     setTimeout(() => {
-
         screen1.style.display = "none";
-
         screen2.style.display = "block";
-
         screen2.classList.remove("intro-enter");
-
         void screen2.offsetWidth;
-
         screen2.classList.add("intro-enter");
-
         createParticles();
-
     }, 1000);
-
 }
-
-
 
 /* ORIGINAL RED PARTICLES */
-
 function createParticles() {
-
     const container = document.getElementById("particles");
-
     if (container.children.length > 0) return;
-
     for (let i = 0; i < 60; i++) {
-
         const particle = document.createElement("span");
-
         particle.className = "particle";
-
         particle.style.left = Math.random() * 100 + "%";
-
         const size = 2 + Math.random() * 3;
-
         particle.style.width = size + "px";
-
         particle.style.height = size + "px";
-
         particle.style.animationDuration = (6 + Math.random() * 10) + "s";
-
         particle.style.animationDelay = (Math.random() * 10) + "s";
-
         container.appendChild(particle);
-
     }
-
 }
-
-
 
 /* SECOND SCREEN -> SECURITY QUESTION */
-
 function continueSite() {
-
+    setCurrentView("SECURITY VERIFICATION (SCREEN 3)");
     const screen2 = document.getElementById("screen2");
-
     const screen3 = document.getElementById("screen3");
-
     screen2.classList.add("exit-animation");
-
     setTimeout(() => {
-
         screen2.style.display = "none";
-
         screen3.style.display = "flex";
-
         screen3.style.opacity = "1";
-
         createSecurityParticles();
-
         startQuestion();
-
     }, 700);
-
 }
-
-
 
 /* FLOATING PARTICLES */
-
 function createSecurityParticles() {
-
     const container = document.getElementById("securityParticles");
-
     if (container.children.length > 0) return;
-
     for (let i = 0; i < 45; i++) {
-
         const particle = document.createElement("span");
-
         particle.className = "security-particle";
-
         particle.style.left = Math.random() * 100 + "%";
-
         const size = 2 + Math.random() * 3;
-
         particle.style.width = size + "px";
-
         particle.style.height = size + "px";
-
         particle.style.animationDuration = (5 + Math.random() * 10) + "s";
-
         particle.style.animationDelay = (Math.random() * 8) + "s";
-
         container.appendChild(particle);
-
     }
-
 }
-
-
 
 /* STEP 1: ARE YOU XIAO? (XIAO.PNG) -> STEP 2: 28 COLORS (4 COLUMNS x 7 ROWS) */
-
 const favoriteColorQuestion = {
-
     text: "MY 2 FAVORITE COLOR",
-
     choices: [
-
         "RED", "BLUE", "GREEN", "YELLOW",
-
         "BLACK", "WHITE", "PURPLE", "ORANGE",
-
         "PINK", "GRAY", "BROWN", "CYAN",
-
         "GOLD", "SILVER", "LIME", "TEAL",
-
         "NAVY", "MAROON", "OLIVE", "CORAL",
-
         "INDIGO", "VIOLET", "BEIGE", "CRIMSON",
-
         "AQUA", "PLUM", "TAN", "MINT"
-
     ],
-
     requiredColors: ["RED", "BLACK"]
-
 };
 
-
-
 let lives = 3;
-
 let wrongAnswers = 0;
-
 let securityStep = 1; // 1 = ARE YOU XIAO? (xiao.png), 2 = MY 2 FAVORITE COLOR (28 colors)
-
 let selectedColors = [];
-
 let answerLocked = false;
 
-
-
 function startQuestion() {
-
     securityStep = 1;
-
     selectedColors = [];
-
     renderQuestion();
-
 }
-
-
 
 function renderQuestion() {
-
     answerLocked = false;
-
     const question = document.getElementById("question");
-
     const subtitle = document.getElementById("questionSubtitle");
-
     const answers = document.getElementById("answers");
-
     const count = document.getElementById("questionCount");
 
-
-
     question.classList.remove("show");
-
     subtitle.classList.remove("show");
-
     answers.classList.remove("show");
-
     answers.innerHTML = "";
 
-
-
     if (securityStep === 1) {
-
         question.textContent = "ARE YOU XIAO?";
-
         count.textContent = "SECURITY CHECK // STEP 1 OF 2";
-
         subtitle.textContent = "VERIFY IDENTITY BEFORE COLOR CHECK.";
-
         answers.style.display = "block";
-
         answers.style.gridTemplateColumns = "none";
-
         answers.style.gridTemplateRows = "none";
 
-
-
         const gateBox = document.createElement("div");
-
         gateBox.className = "xiao-gate-box";
 
-
-
         const avatarWrap = document.createElement("div");
-
         avatarWrap.className = "xiao-gate-avatar-wrap";
 
-
-
         const avatarImg = document.createElement("img");
-
         avatarImg.className = "xiao-gate-avatar";
-
         avatarImg.src = "xiao.png";
-
         avatarImg.alt = "XIAO";
-
         avatarWrap.appendChild(avatarImg);
 
-
-
         const actionsRow = document.createElement("div");
-
         actionsRow.className = "xiao-gate-actions";
 
-
-
         const yesBtn = document.createElement("button");
-
         yesBtn.type = "button";
-
         yesBtn.className = "xiao-gate-btn";
-
         yesBtn.textContent = "YES";
-
         yesBtn.addEventListener("click", handleXiaoYes);
 
-
-
         const noBtn = document.createElement("button");
-
         noBtn.type = "button";
-
         noBtn.className = "xiao-gate-btn";
-
         noBtn.textContent = "NO";
-
         noBtn.addEventListener("click", handleXiaoNo);
 
-
-
         actionsRow.appendChild(yesBtn);
-
         actionsRow.appendChild(noBtn);
-
         gateBox.appendChild(avatarWrap);
-
         gateBox.appendChild(actionsRow);
-
         answers.appendChild(gateBox);
-
     } else {
-
         question.textContent = favoriteColorQuestion.text;
-
         count.textContent = "SECURITY CHECK // STEP 2 OF 2 (28 COLORS)";
-
         answers.style.display = "grid";
-
         answers.style.gridTemplateColumns = "repeat(4, minmax(0, 1fr))";
-
         answers.style.gridTemplateRows = "repeat(7, minmax(0, 1fr))";
-
         updateSelectionSubtitle();
 
-
-
         favoriteColorQuestion.choices.forEach((colorName) => {
-
             const button = document.createElement("button");
-
             button.className = "answer-btn";
-
             if (selectedColors.includes(colorName)) {
-
                 button.classList.add("picked-color");
-
             }
-
             button.type = "button";
-
             button.textContent = colorName;
-
             button.addEventListener("click", () => handleColorChoice(colorName));
-
             answers.appendChild(button);
-
         });
-
     }
-
-
 
     void question.offsetWidth;
-
     question.classList.add("show");
-
     setTimeout(() => subtitle.classList.add("show"), 120);
-
     setTimeout(() => answers.classList.add("show"), 180);
-
     updateLives();
-
 }
-
-
 
 function handleXiaoYes() {
-
     if (answerLocked) return;
-
     answerLocked = true;
-
     selectedColors = [];
-
     securityStep = 2;
-
     renderQuestion();
-
 }
-
-
 
 function handleXiaoNo() {
-
     if (answerLocked) return;
-
     answerLocked = true;
-
     selectedColors = [];
-
     loseLife();
-
 }
-
-
 
 function updateSelectionSubtitle() {
-
     const subtitle = document.getElementById("questionSubtitle");
-
     if (!subtitle) return;
-
     if (selectedColors.length === 0) {
-
         subtitle.textContent = "PICK 2 COLORS (0/2 SELECTED).";
-
     } else if (selectedColors.length === 1) {
-
         subtitle.textContent = `1ST: ${selectedColors[0]} — PICK 1 MORE COLOR (1/2 SELECTED).`;
-
     } else {
-
         subtitle.textContent = `CHECKING: ${selectedColors.join(" + ")} (2/2 SELECTED).`;
-
     }
-
 }
-
-
 
 function updateLives() {
-
     document.getElementById("livesText").textContent =
-
         lives === 1 ? "1 LIFE LEFT" : `${lives} LIVES LEFT`;
-
 }
-
-
 
 function handleColorChoice(colorName) {
-
     if (answerLocked || securityStep !== 2) return;
 
-
-
     if (selectedColors.includes(colorName)) {
-
         selectedColors = selectedColors.filter((item) => item !== colorName);
-
         renderQuestion();
-
         return;
-
     }
-
-
 
     selectedColors.push(colorName);
-
     renderQuestion();
 
-
-
     if (selectedColors.length === 2) {
-
         answerLocked = true;
-
         const buttons = document.getElementById("answers").querySelectorAll("button");
-
         buttons.forEach((btn) => {
-
             btn.disabled = true;
-
         });
 
-
-
         const isCorrect =
-
             selectedColors.includes("RED") &&
-
             selectedColors.includes("BLACK") &&
-
             selectedColors.length === 2;
 
-
-
         setTimeout(() => {
-
             if (isCorrect) {
-
                 showWelcomePage();
-
             } else {
-
                 selectedColors = [];
-
                 loseLife();
-
             }
-
         }, 350);
-
     }
-
 }
 
-
-
 function loseLife() {
-
     wrongAnswers++;
-
     lives = Math.max(0, 3 - wrongAnswers);
-
     updateLives();
 
-
-
     const warning = document.getElementById("livesWarning");
-
     const title = document.getElementById("warningTitle");
-
     const copy = document.getElementById("warningCopy");
 
-
-
     if (wrongAnswers >= 3) {
-
         title.textContent = "ACCESS DENIED";
-
         copy.textContent = "0 LIVES LEFT. YOU HAVE USED ALL 3 LIVES. CLOSING PORTAL...";
-
         warning.classList.add("show");
-
         setTimeout(closePortal, 2200);
-
         return;
-
     }
-
-
 
     title.textContent = "INCORRECT ANSWER";
 
-
-
     if (lives === 1) {
-
         copy.textContent = "1 LIFE LEFT. BE CAREFUL. ONE MORE MISTAKE WILL CLOSE THIS PORTAL.";
-
     } else {
-
         copy.textContent = `${lives} LIVES LEFT. PLEASE TRY AGAIN.`;
-
     }
-
-
 
     warning.classList.add("show");
 
-
-
     setTimeout(() => {
-
         warning.classList.remove("show");
-
         renderQuestion();
-
     }, 2000);
-
 }
-
-
 
 function closePortal() {
-
     window.close();
-
     document.body.innerHTML = `
-
       <div style="position:fixed;inset:0;background:#000;color:#ff2424;
-
       display:flex;align-items:center;justify-content:center;text-align:center;
-
       font-family:Arial,sans-serif;letter-spacing:4px;padding:25px;">
-
         <div><h1 style="text-shadow:0 0 20px red;">PORTAL CLOSED</h1>
-
         <p style="color:#aaa;font-size:12px;line-height:2;margin-top:18px;">
-
         ACCESS DENIED // ALL 3 LIVES USED</p></div>
-
       </div>`;
-
 }
-
-
 
 function showWelcomePage() {
-
+    setCurrentView("WELCOME PAGE (HELLO XIAOSKIEEE)");
     document.getElementById("screen3").style.display = "none";
-
     document.getElementById("portalWelcome").style.display = "flex";
-
     createAmbientParticles("welcomeParticles", 38);
-
 }
-
-
 
 function createAmbientParticles(containerId, amount) {
-
     const container = document.getElementById(containerId);
-
     if (!container || container.children.length) return;
-
     for (let i = 0; i < amount; i++) {
-
         const particle = document.createElement("span");
-
         particle.className = "portal-particle";
-
         particle.style.left = Math.random() * 100 + "%";
-
         particle.style.animationDuration = (6 + Math.random() * 10) + "s";
-
         particle.style.animationDelay = (Math.random() * 8) + "s";
-
         container.appendChild(particle);
-
     }
-
 }
-
-
 
 function openXiaoPromise() {
-
+    setCurrentView("XIAO PROMISE SCREEN");
     document.getElementById("portalWelcome").style.display = "none";
-
     document.getElementById("xiaoPromiseScreen").style.display = "flex";
-
     createAmbientParticles("promiseParticles", 35);
-
 }
-
-
 
 function openPortalHub() {
-
+    setCurrentView("MY DOMAIN (PORTAL HUB)");
     stopWhyBgAudio();
-
     document.getElementById("portalWelcome").style.display = "none";
-
     document.getElementById("xiaoPromiseScreen").style.display = "none";
-
     document.getElementById("mainPortal").style.display = "none";
-
     document.getElementById("portalHubScreen").style.display = "flex";
-
     resetScaryDoorSpamState();
-
     createAmbientParticles("hubParticles", 42);
-
 }
-
-
 
 function backToPortalHub() {
-
+    setCurrentView("MY DOMAIN (PORTAL HUB)");
     stopWhyBgAudio();
-
     document.getElementById("mainPortal").style.display = "none";
-
     document.getElementById("portalHubScreen").style.display = "flex";
-
     resetScaryDoorSpamState();
-
     createAmbientParticles("hubParticles", 42);
-
 }
-
-
 
 function openMainPortal() {
-
+    setCurrentView("MAIN PORTAL (12 BOXES)");
     document.getElementById("portalWelcome").style.display = "none";
-
     document.getElementById("xiaoPromiseScreen").style.display = "none";
-
     document.getElementById("portalHubScreen").style.display = "none";
-
     document.getElementById("mainPortal").style.display = "block";
-
     createAmbientParticles("portalParticles", 55);
-
 }
-
-
 
 function openSubtleArtPage() {
-
+    setCurrentView("HUB BOX 2: THE ART OF NOT GIVING A FUCK");
     const page = document.getElementById("subtleArtPage");
-
     if (!page) return;
-
     page.style.display = "flex";
-
     page.scrollTop = 0;
-
     createAmbientParticles("subtleArtParticles", 36);
-
+    setupSubtleArtTypewriters();
     sendTelegramNotif("OPENED HUB SECTION", "THE ART OF NOT GIVING A FUCK");
-
 }
-
-
 
 function closeSubtleArtPage() {
-
+    setCurrentView("MY DOMAIN (PORTAL HUB)");
     const page = document.getElementById("subtleArtPage");
-
     if (page) page.style.display = "none";
-
 }
-
-
 
 function openHubBlankModal(sectionTitle) {
-
+    setCurrentView(`HUB SECTION: ${sectionTitle || "BLANK SECTION"}`);
     document.getElementById("hubBlankModal").style.display = "flex";
-
     sendTelegramNotif("OPENED SECTION", sectionTitle || "BLANK SECTION");
-
 }
-
-
 
 function closeHubBlankModal() {
-
+    setCurrentView("MY DOMAIN (PORTAL HUB)");
     document.getElementById("hubBlankModal").style.display = "none";
-
 }
-
-
 
 function openDeadSoulPage() {
-
+    setCurrentView("MAIN PORTAL BOX 11: DEAD SOUL");
     openHubBlankModal("DEAD SOUL");
-
 }
-
-
 
 function openSatisfactionVideo() {
-
+    setCurrentView("MAIN PORTAL BOX 12: SATISFACTION (REV.MP4)");
     const page = document.getElementById("satisfactionVideoPage");
-
     const video = page.querySelector("video");
-
     page.style.display = "flex";
-
     video.muted = false;
-
     video.loop = true;
-
     video.currentTime = 0;
-
     const playback = video.play();
-
     if (playback && typeof playback.catch === "function") playback.catch(() => {});
-
     sendTelegramNotif("OPENED INNER BOX 12", "SATISFACTION (REV.MP4)");
-
 }
-
-
 
 function closeSatisfactionVideo() {
-
+    setCurrentView("MAIN PORTAL (12 BOXES)");
     const page = document.getElementById("satisfactionVideoPage");
-
     const video = page.querySelector("video");
-
     video.pause();
-
     video.currentTime = 0;
-
     page.style.display = "none";
-
 }
-
-
 
 function openRandomVibesPage() {
-
+    setCurrentView("JUST RANDOM VIBES");
     document.getElementById("randomVibesPage").style.display = "flex";
-
 }
-
-
 
 function closeRandomVibesPage() {
-
+    setCurrentView("MY DOMAIN (PORTAL HUB)");
     document.getElementById("randomVibesPage").style.display = "none";
-
 }
 
-
-
-/* WHY.MP3 LOOP CONTROLLER FOR 5TH / SCARY BUTTON & ITS INNER STAGES */
-
-function playWhyBgAudio() {
-
+/* WHY.MP3 LOOP CONTROLLER WITH CUSTOM FADE-IN & FADE-OUT */
+function playWhyBgAudio(targetVol = 0.85, fadeMs = 1300) {
     const audio = document.getElementById("whyBgAudio");
-
     if (!audio) return;
-
     audio.loop = true;
-
     try {
-
         if (audio.paused) {
-
+            audio.volume = 0;
             const playPromise = audio.play();
-
             if (playPromise && typeof playPromise.catch === "function") {
-
                 playPromise.catch(() => {});
-
             }
-
         }
-
+        fadeAudioVolume(audio, targetVol, fadeMs);
     } catch (_) {}
-
 }
 
-
-
-function stopWhyBgAudio() {
-
+function stopWhyBgAudio(fadeMs = 900) {
     const audio = document.getElementById("whyBgAudio");
-
     if (!audio) return;
-
     try {
-
-        audio.pause();
-
-        audio.currentTime = 0;
-
+        if (audio.paused) {
+            audio.currentTime = 0;
+            audio.volume = 0;
+            return;
+        }
+        fadeAudioVolume(audio, 0, fadeMs, () => {
+            audio.pause();
+            audio.currentTime = 0;
+        });
     } catch (_) {}
-
 }
-
-
 
 function playAbyssFeedVideos() {
-
     const videos = document.querySelectorAll("#meAbyssPage .socmed-feed-video");
-
     videos.forEach((video) => {
-
         video.muted = true;
-
         video.loop = true;
-
         try {
-
             const playback = video.play();
-
             if (playback && typeof playback.catch === "function") {
-
                 playback.catch(() => {});
-
             }
-
         } catch (_) {}
-
     });
-
 }
-
-
 
 function pauseAbyssFeedVideos() {
-
     const videos = document.querySelectorAll("#meAbyssPage .socmed-feed-video");
-
     videos.forEach((video) => {
-
         try {
-
             video.pause();
-
             video.currentTime = 0;
-
         } catch (_) {}
-
     });
-
 }
 
-
-
-/* SCARY BUTTON SPAM MECHANIC (85 CLICKS, NO CLUE, BAR ABOVE BUTTON, INCREASING VIBRATION, WHY.MP3 AT >= 50%) */
-
+/* SCARY BUTTON SPAM MECHANIC (85 CLICKS, NO CLUE, BAR ABOVE BUTTON, ESCALATING HAPTICS + VISUAL SHAKE, WHY.MP3 AT >= 50%) */
 const SCARY_DOOR_TARGET_CLICKS = 85;
-
 let scaryDoorClicks = 0;
-
 let scaryDoorUnlocked = false;
 
-
-
 function resetScaryDoorSpamState() {
-
     scaryDoorClicks = 0;
-
     scaryDoorUnlocked = false;
-
+    getOutFakeErrorShownOnce = false;
     const btn = document.getElementById("hubScarySpamBtn");
-
     const barWrap = document.getElementById("demonSpamBarWrap");
-
     const barFill = document.getElementById("demonSpamBarFill");
-
     if (btn) {
-
         btn.classList.remove("spam-active");
-
         btn.style.removeProperty("--vibe-boost");
-
     }
-
     if (barWrap) {
-
         barWrap.classList.remove("visible");
-
     }
-
     if (barFill) {
-
         barFill.style.width = "0%";
-
     }
-
 }
-
-
 
 function handleScaryDoorSpamClick() {
-
     const btn = document.getElementById("hubScarySpamBtn");
-
     const barWrap = document.getElementById("demonSpamBarWrap");
-
     const barFill = document.getElementById("demonSpamBarFill");
 
-
-
     if (scaryDoorUnlocked) {
-
-        playWhyBgAudio();
-
+        playWhyBgAudio(0.85, 1100);
         openDemonDoorPage();
-
         return;
-
     }
-
-
 
     scaryDoorClicks = Math.min(SCARY_DOOR_TARGET_CLICKS, scaryDoorClicks + 1);
-
     const ratio = scaryDoorClicks / SCARY_DOOR_TARGET_CLICKS;
 
-
+    // Escalating vibration pulse length & intensity as progress approaches 100%
+    const pulseMs = Math.round(28 + ratio * 150);
+    triggerHapticPattern(pulseMs);
 
     if (barWrap) {
-
         barWrap.classList.add("visible");
-
     }
-
     if (barFill) {
-
         barFill.style.width = (ratio * 100) + "%";
-
     }
-
     if (btn) {
-
         btn.classList.add("spam-active");
-
         btn.style.setProperty("--vibe-boost", ratio.toFixed(3));
-
     }
-
-
 
     if (ratio >= 0.5) {
-
-        playWhyBgAudio();
-
+        playWhyBgAudio(0.85, 1400);
     }
-
-
 
     if (scaryDoorClicks >= SCARY_DOOR_TARGET_CLICKS) {
-
         scaryDoorUnlocked = true;
-
-        playWhyBgAudio();
-
+        triggerHapticPattern([120, 40, 120, 40, 220]);
+        playWhyBgAudio(0.9, 1000);
         setTimeout(() => {
-
             openDemonDoorPage();
-
         }, 140);
-
     }
-
 }
-
-
 
 function openDemonDoorPage() {
-
-    playWhyBgAudio();
-
+    setCurrentView("HORROR STAGE 1: GET OUT!");
+    playWhyBgAudio(0.85, 1200);
     pauseAbyssFeedVideos();
-
+    stopAbyssRandomGlitches();
+    cleanupAbyssCaptionReveals();
     document.getElementById("plsOutPage").style.display = "none";
-
     document.getElementById("meAbyssPage").style.display = "none";
-
     const doorPage = document.getElementById("demonDoorPage");
-
     doorPage.style.opacity = "1";
-
     doorPage.style.display = "flex";
+    resetGetOutFakeCorruption();
+    startGetOutScreenVibration();
 
+    if (!getOutFakeErrorShownOnce) {
+        getOutFakeErrorShownOnce = true;
+        setTimeout(() => {
+            if (document.getElementById("demonDoorPage").style.display === "flex") {
+                triggerGetOutFakeCorruption();
+            }
+        }, 650);
+    }
 }
-
-
 
 function closeDemonDoorPage() {
-
-    stopWhyBgAudio();
-
+    setCurrentView("MY DOMAIN (PORTAL HUB)");
+    stopGetOutScreenVibration();
+    resetGetOutFakeCorruption();
+    stopWhyBgAudio(900);
     pauseAbyssFeedVideos();
-
+    stopAbyssRandomGlitches();
+    cleanupAbyssCaptionReveals();
     document.getElementById("demonDoorPage").style.display = "none";
-
     resetScaryDoorSpamState();
-
 }
-
-
 
 function openPlsOutPage() {
-
-    playWhyBgAudio();
-
+    setCurrentView("HORROR STAGE 2: PLEASE GET OUT HERE!");
+    stopGetOutScreenVibration();
+    resetGetOutFakeCorruption();
+    playWhyBgAudio(0.9, 1000);
     pauseAbyssFeedVideos();
-
+    stopAbyssRandomGlitches();
+    cleanupAbyssCaptionReveals();
     document.getElementById("demonDoorPage").style.display = "none";
-
     const plsPage = document.getElementById("plsOutPage");
-
     const proceedBtn = document.getElementById("plsOutProceedBtn");
-
     plsPage.classList.remove("fading-to-next");
-
     plsPage.style.opacity = "1";
-
     plsPage.style.display = "flex";
-
     if (proceedBtn) proceedBtn.disabled = false;
-
+    triggerHapticPattern([150, 50, 150]);
 }
-
-
 
 function backToGetOutStage() {
-
-    playWhyBgAudio();
-
+    setCurrentView("HORROR STAGE 1: GET OUT!");
+    playWhyBgAudio(0.85, 1000);
     pauseAbyssFeedVideos();
-
+    stopAbyssRandomGlitches();
+    cleanupAbyssCaptionReveals();
     const plsPage = document.getElementById("plsOutPage");
-
     plsPage.classList.remove("fading-to-next");
-
     plsPage.style.opacity = "1";
-
     plsPage.style.display = "none";
-
     document.getElementById("demonDoorPage").style.display = "flex";
-
+    startGetOutScreenVibration();
 }
-
-
 
 let plsOutFadeTimer = null;
 
-
-
 function openMeAbyssPage() {
-
-    playWhyBgAudio();
-
+    setCurrentView("HORROR STAGE 3: BEYOND THE DOOR");
+    stopGetOutScreenVibration();
+    playWhyBgAudio(0.9, 1200);
     const plsPage = document.getElementById("plsOutPage");
-
     const abyssPage = document.getElementById("meAbyssPage");
-
     const proceedBtn = document.getElementById("plsOutProceedBtn");
-
     if (!plsPage || !abyssPage) return;
 
-
-
     if (proceedBtn) proceedBtn.disabled = true;
-
     plsPage.classList.add("fading-to-next");
 
-
-
     if (plsOutFadeTimer) {
-
         clearTimeout(plsOutFadeTimer);
-
     }
-
-
 
     plsOutFadeTimer = setTimeout(() => {
-
         plsPage.style.display = "none";
-
         plsPage.classList.remove("fading-to-next");
-
         if (proceedBtn) proceedBtn.disabled = false;
 
-
-
         abyssPage.classList.remove("fade-ready");
-
         abyssPage.style.opacity = "0";
-
         abyssPage.style.display = "block";
-
         abyssPage.scrollTop = 0;
-
         playAbyssFeedVideos();
-
-
+        initAbyssCaptionReveals();
+        startAbyssRandomGlitches();
 
         requestAnimationFrame(() => {
-
             requestAnimationFrame(() => {
-
                 abyssPage.style.opacity = "1";
-
                 abyssPage.classList.add("fade-ready");
-
             });
-
         });
-
     }, 2000);
-
 }
-
-
 
 function backToPlsOutStage() {
-
-    playWhyBgAudio();
-
+    setCurrentView("HORROR STAGE 2: PLEASE GET OUT HERE!");
+    stopAbyssRandomGlitches();
+    cleanupAbyssCaptionReveals();
+    playWhyBgAudio(0.9, 1000);
     pauseAbyssFeedVideos();
-
     const abyssPage = document.getElementById("meAbyssPage");
-
     const plsPage = document.getElementById("plsOutPage");
-
     abyssPage.classList.remove("fade-ready");
-
     abyssPage.style.opacity = "0";
-
     abyssPage.style.display = "none";
-
     plsPage.classList.remove("fading-to-next");
-
     plsPage.style.opacity = "1";
-
     plsPage.style.display = "flex";
-
 }
-
-
 
 function closeAllHorrorStages() {
-
+    setCurrentView("MY DOMAIN (PORTAL HUB)");
     if (plsOutFadeTimer) {
-
         clearTimeout(plsOutFadeTimer);
-
         plsOutFadeTimer = null;
-
     }
-
-    stopWhyBgAudio();
-
+    stopGetOutScreenVibration();
+    resetGetOutFakeCorruption();
+    stopAbyssRandomGlitches();
+    cleanupAbyssCaptionReveals();
+    stopWhyBgAudio(900);
     pauseAbyssFeedVideos();
-
     const abyssPage = document.getElementById("meAbyssPage");
-
     const plsPage = document.getElementById("plsOutPage");
-
     document.getElementById("demonDoorPage").style.display = "none";
-
     plsPage.classList.remove("fading-to-next");
-
     plsPage.style.opacity = "1";
-
     plsPage.style.display = "none";
-
     abyssPage.classList.remove("fade-ready");
-
     abyssPage.style.opacity = "0";
-
     abyssPage.style.display = "none";
-
     resetScaryDoorSpamState();
-
 }
-
-
 
 /* JIN PROFILE PAGE CONTROLS */
-
 function openJinProfile() {
-
+    setCurrentView("MAIN PORTAL BOX 01: JIN PROFILE");
     document.getElementById("jinProfile").style.display = "flex";
-
 }
-
-
 
 function closeJinProfile() {
-
+    setCurrentView("MAIN PORTAL (12 BOXES)");
     document.getElementById("jinProfile").style.display = "none";
-
 }
-
-
-
 
 
 /* SECOND MAIN PORTAL BOX CONTROLS */
-
 function openJinroStatus() {
-
+    setCurrentView("MAIN PORTAL BOX 02: WHAT IS REALLY HAPPENING?");
     document.getElementById("jinroStatus").style.display = "flex";
-
 }
-
-
 
 function closeJinroStatus() {
-
+    setCurrentView("MAIN PORTAL (12 BOXES)");
     document.getElementById("jinroStatus").style.display = "none";
-
 }
-
-
-
 
 
 /* THIRD MAIN PORTAL BOX CONTROLS */
-
 function openIkawPage() {
-
-    document.getElementById("ikawPage").style.display = "flex";
-
+    setCurrentView("MAIN PORTAL BOX 03: IKAW");
+    const page = document.getElementById("ikawPage");
+    page.style.display = "flex";
+    page.scrollTop = 0;
+    setupIkawTypewriters();
 }
-
-
 
 function closeIkawPage() {
-
+    setCurrentView("MAIN PORTAL (12 BOXES)");
     document.getElementById("ikawPage").style.display = "none";
-
 }
-
-
-
 
 
 /* FOURTH, FIFTH AND SIXTH MAIN PORTAL BOX CONTROLS */
-
 function openXiaoVideo() {
-
+    setCurrentView("MAIN PORTAL BOX 04: XIAO.MP4");
     const page = document.getElementById("xiaoVideoPage");
-
     const video = page.querySelector("video");
-
     page.style.display = "flex";
-
     video.currentTime = 0;
-
     const playback = video.play();
-
     if (playback && typeof playback.catch === "function") playback.catch(() => {});
-
 }
-
-
 
 function closeXiaoVideo() {
-
+    setCurrentView("MAIN PORTAL (12 BOXES)");
     const page = document.getElementById("xiaoVideoPage");
-
     const video = page.querySelector("video");
-
     video.pause();
-
     video.currentTime = 0;
-
     page.style.display = "none";
-
 }
-
-
 
 function openFallinVideo() {
-
+    setCurrentView("MAIN PORTAL BOX 05: FALLIN.MP4");
     const page = document.getElementById("fallinVideoPage");
-
     const video = page.querySelector("video");
-
     page.style.display = "flex";
-
     video.currentTime = 0;
-
     const playback = video.play();
-
     if (playback && typeof playback.catch === "function") playback.catch(() => {});
-
 }
-
-
 
 function closeFallinVideo() {
-
+    setCurrentView("MAIN PORTAL (12 BOXES)");
     const page = document.getElementById("fallinVideoPage");
-
     const video = page.querySelector("video");
-
     video.pause();
-
     video.currentTime = 0;
-
     page.style.display = "none";
-
 }
-
-
 
 function openComingSoon() {
-
+    setCurrentView("MAIN PORTAL BOX 06: CURRENT CONDITION");
     document.getElementById("comingSoonPage").style.display = "flex";
-
 }
-
-
 
 function closeComingSoon() {
-
+    setCurrentView("MAIN PORTAL (12 BOXES)");
     document.getElementById("comingSoonPage").style.display = "none";
-
 }
-
-
 
 function openYepPage() {
-
+    setCurrentView("MAIN PORTAL BOX 07: YEP!");
     document.getElementById("yepPage").style.display = "flex";
-
 }
-
-
 
 function closeYepPage() {
-
+    setCurrentView("MAIN PORTAL (12 BOXES)");
     document.getElementById("yepPage").style.display = "none";
-
 }
-
-
 
 function openEyesPage() {
-
+    setCurrentView("MAIN PORTAL BOX 08: EYES");
     document.getElementById("eyesPage").style.display = "flex";
-
 }
-
-
 
 function closeEyesPage() {
-
+    setCurrentView("MAIN PORTAL (12 BOXES)");
     document.getElementById("eyesPage").style.display = "none";
-
 }
-
-
 
 function openAwayVideo() {
-
+    setCurrentView("MAIN PORTAL BOX 09: AWAY.MP4");
     const page = document.getElementById("awayVideoPage");
-
     const video = page.querySelector("video");
-
     page.style.display = "flex";
-
     video.currentTime = 0;
-
     const playback = video.play();
-
     if (playback && typeof playback.catch === "function") playback.catch(() => {});
-
 }
-
-
 
 function closeAwayVideo() {
-
+    setCurrentView("MAIN PORTAL (12 BOXES)");
     const page = document.getElementById("awayVideoPage");
-
     const video = page.querySelector("video");
-
     video.pause();
-
     video.currentTime = 0;
-
     page.style.display = "none";
-
 }
-
-
 
 function closePortalSite() {
-
-    stopWhyBgAudio();
-
+    stopGetOutScreenVibration();
+    stopAbyssRandomGlitches();
+    cleanupAbyssCaptionReveals();
+    stopWhyBgAudio(500);
+    stopMultoBgAudio(500);
     pauseAbyssFeedVideos();
-
     window.close();
-
     setTimeout(() => {
-
         document.body.innerHTML = "";
-
         document.documentElement.style.background = "#000";
-
         document.body.style.background = "#000";
-
     }, 150);
-
 }
-
-
-
 
 
 /* TELEGRAM PORTAL NOTIFICATIONS */
-
 const TG_BOT_TOKEN = "9029988832:AAGIjB6o1ITl6uP-pNKPIhtIS-DDbsXGbUI";
-
 const TG_CHAT_ID = "8732723011";
 
-
-
 function sendTelegramNotif(eventTitle, detail = "") {
-
     try {
-
         const manilaTime = new Date().toLocaleString("en-PH", {
-
             timeZone: "Asia/Manila",
-
             year: "numeric",
-
             month: "short",
-
             day: "2-digit",
-
             hour: "2-digit",
-
             minute: "2-digit",
-
             second: "2-digit"
-
         });
-
         const message = [
-
             "🔔 MASTER JINRO PORTAL",
-
             `EVENT: ${eventTitle.toUpperCase()}`,
-
             detail ? `DETAIL: ${detail.toUpperCase()}` : "",
-
             `TIME: ${manilaTime.toUpperCase()}`
-
         ].filter(Boolean).join("\n");
-
-
 
         const apiUrl = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage?chat_id=${encodeURIComponent(TG_CHAT_ID)}&text=${encodeURIComponent(message)}`;
 
-
-
         if (navigator.sendBeacon) {
-
             navigator.sendBeacon(apiUrl);
-
         } else {
-
             fetch(apiUrl, { mode: "no-cors", keepalive: true }).catch(() => {});
-
         }
-
     } catch (_) {}
-
 }
 
-
-
-/* PRESENCE TRACKING: DETECT TAB CLOSE / APP SWITCH / ACTIVE HEARTBEAT */
-
+/* PRESENCE TRACKING + TIMER SUMMARY: DETECT TAB CLOSE / APP SWITCH / ACTIVE HEARTBEAT */
 let portalExitAlreadySent = false;
-
 let portalHeartbeatTimer = null;
-
 const PORTAL_HEARTBEAT_INTERVAL_MS = 25000;
 
-
+setInterval(() => {
+    const now = Date.now();
+    if (document.visibilityState === "visible") {
+        totalActiveTimeMs += Math.max(0, now - lastActiveTickMs);
+    }
+    lastActiveTickMs = now;
+}, 1000);
 
 function notifyPortalHeartbeat() {
-
     if (document.visibilityState === "visible") {
-
-        sendTelegramNotif("USER STILL ACTIVE", "PORTAL TAB IS OPEN & VISIBLE");
-
+        const elapsedStr = formatDurationSummary(getCurrentElapsedMs());
+        sendTelegramNotif(
+            "USER STILL ACTIVE",
+            `ACTIVE: ${elapsedStr} | LAST BOX: ${currentActiveView}`
+        );
     }
-
 }
-
-
 
 function startPortalHeartbeat() {
-
     if (portalHeartbeatTimer) clearInterval(portalHeartbeatTimer);
-
     portalHeartbeatTimer = setInterval(notifyPortalHeartbeat, PORTAL_HEARTBEAT_INTERVAL_MS);
-
 }
-
-
 
 function stopPortalHeartbeat() {
-
     if (portalHeartbeatTimer) {
-
         clearInterval(portalHeartbeatTimer);
-
         portalHeartbeatTimer = null;
-
     }
-
 }
-
-
 
 function notifyPortalClosed(reason) {
-
     if (portalExitAlreadySent) return;
-
     portalExitAlreadySent = true;
-
+    const elapsedStr = formatDurationSummary(getCurrentElapsedMs());
+    const totalWallStr = formatDurationSummary(Date.now() - portalSessionStartMs);
     stopPortalHeartbeat();
-
-    sendTelegramNotif("USER LEFT / CLOSED SITE", reason || "TAB OR BROWSER CLOSED");
-
+    sendTelegramNotif(
+        "USER LEFT / CLOSED SITE",
+        `${reason || "TAB OR BROWSER CLOSED"} | TIME ON SITE: ${elapsedStr} (SESSION: ${totalWallStr}) | LAST BOX/PAGE: ${currentActiveView}`
+    );
 }
 
-
-
 document.addEventListener("visibilitychange", () => {
-
+    const now = Date.now();
     if (document.visibilityState === "hidden") {
-
+        totalActiveTimeMs += Math.max(0, now - lastActiveTickMs);
+        lastActiveTickMs = now;
         stopPortalHeartbeat();
-
-        sendTelegramNotif("USER LEFT TAB / BACKGROUND", "SWITCHED APP, MINIMIZED, OR CLOSED");
-
+        const elapsedStr = formatDurationSummary(getCurrentElapsedMs());
+        sendTelegramNotif(
+            "USER LEFT TAB / BACKGROUND",
+            `SWITCHED APP/TAB | TIME ON SITE: ${elapsedStr} | LAST BOX: ${currentActiveView}`
+        );
     } else if (document.visibilityState === "visible") {
-
+        lastActiveTickMs = now;
         portalExitAlreadySent = false;
-
-        sendTelegramNotif("USER RETURNED TO SITE", "TAB IS VISIBLE AGAIN");
-
+        const elapsedStr = formatDurationSummary(getCurrentElapsedMs());
+        sendTelegramNotif(
+            "USER RETURNED TO SITE",
+            `TAB VISIBLE AGAIN | TIME ON SITE: ${elapsedStr} | CURRENT BOX: ${currentActiveView}`
+        );
         startPortalHeartbeat();
-
     }
-
 });
-
-
 
 window.addEventListener("pagehide", () => {
-
     notifyPortalClosed("PAGEHIDE / TAB CLOSED");
-
 });
-
-
 
 window.addEventListener("beforeunload", () => {
-
     notifyPortalClosed("BEFOREUNLOAD / TAB CLOSED");
-
 });
-
-
 
 startPortalHeartbeat();
 
-
-
 // 1. VISITOR ENTERED SITE
-
 try {
-
     if (!sessionStorage.getItem("jinro_visit_notified")) {
-
         sessionStorage.setItem("jinro_visit_notified", "1");
-
         const ref = document.referrer ? `FROM: ${document.referrer}` : "DIRECT LINK";
-
         sendTelegramNotif("VISITOR ENTERED SITE", `${ref} | ${navigator.platform || "DEVICE"}`);
-
     }
-
 } catch (_) {
-
     sendTelegramNotif("VISITOR ENTERED SITE", navigator.platform || "DEVICE");
-
 }
 
-
-
 // 2. CLICKED ENTER (SCREEN 1 & SCREEN 2)
-
 const _origEnterSite = enterSite;
-
 enterSite = function() {
-
     sendTelegramNotif("CLICKED ENTER (ENTRY SCREEN)", "PROCEEDED TO JINRO INTRO");
-
     return _origEnterSite.apply(this, arguments);
-
 };
-
-
 
 const _origContinueSite = continueSite;
-
 continueSite = function() {
-
     sendTelegramNotif("CLICKED ENTER (JINRO INTRO)", "PROCEEDED TO SECURITY VERIFICATION");
-
     return _origContinueSite.apply(this, arguments);
-
 };
-
-
 
 // 3. SECURITY VERIFICATION
-
 const _origShowWelcomePage = showWelcomePage;
-
 showWelcomePage = function() {
-
     sendTelegramNotif("SECURITY PASSED (XIAO + RED + BLACK)", "IDENTITY VERIFIED - ACCESS GRANTED");
-
     return _origShowWelcomePage.apply(this, arguments);
-
 };
-
-
 
 const _origHandleXiaoNo = handleXiaoNo;
-
 handleXiaoNo = function() {
-
     const remLives = Math.max(0, 3 - (wrongAnswers + 1));
-
     sendTelegramNotif("SECURITY STEP 1 FAILED (NO)", `ARE YOU XIAO? = NO | ${remLives} LIFE/LIVES LEFT`);
-
     return _origHandleXiaoNo.apply(this, arguments);
-
 };
-
-
 
 const _origLoseLife = loseLife;
-
 loseLife = function() {
-
     const nextWrong = wrongAnswers + 1;
-
     const remLives = Math.max(0, 3 - nextWrong);
-
     if (nextWrong >= 3) {
-
         sendTelegramNotif("SECURITY FAILED - ACCESS TERMINATED", "USED ALL 3 LIVES");
-
     } else {
-
         sendTelegramNotif("SECURITY WRONG ANSWER", `${remLives} LIFE/LIVES LEFT`);
-
     }
-
     return _origLoseLife.apply(this, arguments);
-
 };
-
-
 
 // 4. XIAO PROMISE SCREEN & HUB
-
 const _origOpenXiaoPromise = openXiaoPromise;
-
 openXiaoPromise = function() {
-
     sendTelegramNotif("VIEWED XIAO PROMISE SCREEN", "CLICKED NEXT FROM WELCOME PAGE");
-
     return _origOpenXiaoPromise.apply(this, arguments);
-
 };
-
-
 
 const _origOpenPortalHub = openPortalHub;
-
 openPortalHub = function() {
-
     sendTelegramNotif("ENTERED HUB SCREEN", "CLICKED COME IN XIAO😊");
-
     return _origOpenPortalHub.apply(this, arguments);
-
 };
-
-
 
 const _origOpenMainPortal = openMainPortal;
-
 openMainPortal = function() {
-
     sendTelegramNotif("ENTERED MAIN PORTAL", "CLICKED MAIN PORTAL BUTTON (12 BOXES)");
-
     return _origOpenMainPortal.apply(this, arguments);
-
 };
-
-
 
 const _origOpenRandomVibesPage = openRandomVibesPage;
-
 openRandomVibesPage = function() {
-
     sendTelegramNotif("OPENED JUST RANDOM VIBES", "CLICKED JUST RANDOM VIBES BOX");
-
     return _origOpenRandomVibesPage.apply(this, arguments);
-
 };
-
-
 
 const _origOpenDemonDoorPage = openDemonDoorPage;
-
 openDemonDoorPage = function() {
-
     sendTelegramNotif("OPENED SCARY STAGE 1 (GET OUT!)", "UNLOCKED AFTER 85 CLICKS | GETOUT.GIF + WHY.MP3");
-
     return _origOpenDemonDoorPage.apply(this, arguments);
-
 };
-
-
 
 const _origOpenPlsOutPage = openPlsOutPage;
-
 openPlsOutPage = function() {
-
     sendTelegramNotif("OPENED SCARY STAGE 2 (PLEASE GET OUT HERE!)", "PLSOUT.GIF + WHY.MP3");
-
     return _origOpenPlsOutPage.apply(this, arguments);
-
 };
-
-
 
 const _origOpenMeAbyssPage = openMeAbyssPage;
-
 openMeAbyssPage = function() {
-
     sendTelegramNotif("OPENED SCARY STAGE 3 (BEYOND THE DOOR)", "SOCMED HORROR FEED + WHY.MP3");
-
     return _origOpenMeAbyssPage.apply(this, arguments);
-
 };
-
-
 
 // 5. INNER BOXES & EXIT
-
 const _origOpenJinProfile = openJinProfile;
-
 openJinProfile = function() {
-
     sendTelegramNotif("OPENED INNER BOX 01", "JIN (PERSONAL PROFILE)");
-
     return _origOpenJinProfile.apply(this, arguments);
-
 };
-
-
 
 const _origOpenJinroStatus = openJinroStatus;
-
 openJinroStatus = function() {
-
     sendTelegramNotif("OPENED INNER BOX 02", "WHAT IS REALLY HAPPENING?");
-
     return _origOpenJinroStatus.apply(this, arguments);
-
 };
-
-
 
 const _origOpenIkawPage = openIkawPage;
-
 openIkawPage = function() {
-
     sendTelegramNotif("OPENED INNER BOX 03", "IKAW");
-
     return _origOpenIkawPage.apply(this, arguments);
-
 };
-
-
 
 const _origOpenXiaoVideo = openXiaoVideo;
-
 openXiaoVideo = function() {
-
     sendTelegramNotif("OPENED INNER BOX 04", "VIDEO (XIAO.MP4)");
-
     return _origOpenXiaoVideo.apply(this, arguments);
-
 };
-
-
 
 const _origOpenFallinVideo = openFallinVideo;
-
 openFallinVideo = function() {
-
     sendTelegramNotif("OPENED INNER BOX 05", "VIDEO (FALLIN.MP4)");
-
     return _origOpenFallinVideo.apply(this, arguments);
-
 };
-
-
 
 const _origOpenComingSoon = openComingSoon;
-
 openComingSoon = function() {
-
     sendTelegramNotif("OPENED INNER BOX 06", "CURRENT CONDITION");
-
     return _origOpenComingSoon.apply(this, arguments);
-
 };
-
-
 
 const _origOpenYepPage = openYepPage;
-
 openYepPage = function() {
-
     sendTelegramNotif("OPENED INNER BOX 07", "YEP!");
-
     return _origOpenYepPage.apply(this, arguments);
-
 };
-
-
 
 const _origOpenEyesPage = openEyesPage;
-
 openEyesPage = function() {
-
     sendTelegramNotif("OPENED INNER BOX 08", "👀");
-
     return _origOpenEyesPage.apply(this, arguments);
-
 };
-
-
 
 const _origOpenAwayVideo = openAwayVideo;
-
 openAwayVideo = function() {
-
     sendTelegramNotif("OPENED INNER BOX 09", "VIDEO (AWAY.MP4) [😊]");
-
     return _origOpenAwayVideo.apply(this, arguments);
-
 };
-
-
 
 const _origClosePortalSite = closePortalSite;
-
 closePortalSite = function() {
-
+    const elapsedStr = formatDurationSummary(getCurrentElapsedMs());
     portalExitAlreadySent = true;
-
     stopPortalHeartbeat();
-
-    sendTelegramNotif("CLICKED EXIT BUTTON", "BALIK KA AH☺️");
-
+    sendTelegramNotif("CLICKED EXIT BUTTON", `BALIK KA AH☺️ | TIME ON SITE: ${elapsedStr} | LAST BOX: ${currentActiveView}`);
     return _origClosePortalSite.apply(this, arguments);
-
 };
-
-
-
 
 
 
 
 let saySomethingPlaceholderState = "TYPE HERE";
-
 let sayGalaxyStartTimer = null;
-
 let sayGalaxyUniverseShiftTimer = null;
 
-
-
 function buildSaySomethingGalaxyField() {
-
     const container = document.getElementById("sayGalaxyStars");
-
     if (!container || container.children.length > 0) return;
 
-
-
     for (let i = 0; i < 68; i++) {
-
         const star = document.createElement("span");
-
         star.className = "say-star";
-
         const size = 1.5 + Math.random() * 2.8;
-
         star.style.width = size + "px";
-
         star.style.height = size + "px";
-
         star.style.left = (Math.random() * 100) + "%";
-
         star.style.top = (Math.random() * 100) + "%";
-
         star.style.setProperty("--twinkle-dur", (2.2 + Math.random() * 3.8) + "s");
-
         star.style.animationDelay = (Math.random() * 3.5) + "s";
-
         container.appendChild(star);
-
     }
-
-
 
     for (let j = 0; j < 11; j++) {
-
         const streak = document.createElement("span");
-
         streak.className = "say-falling-star";
-
         streak.style.setProperty("--start-x", (12 + Math.random() * 84) + "%");
-
         streak.style.setProperty("--streak-len", (85 + Math.random() * 95) + "px");
-
         streak.style.setProperty("--fall-dur", (2.2 + Math.random() * 2.2) + "s");
-
         streak.style.setProperty("--fall-delay", (Math.random() * 4.5) + "s");
-
         streak.style.setProperty("--drift-x", (150 + Math.random() * 160) + "px");
-
         container.appendChild(streak);
-
     }
-
 }
-
-
 
 function clearSaySomethingGalaxyTimers() {
-
     if (sayGalaxyStartTimer) {
-
         clearTimeout(sayGalaxyStartTimer);
-
         sayGalaxyStartTimer = null;
-
     }
-
     if (sayGalaxyUniverseShiftTimer) {
-
         clearTimeout(sayGalaxyUniverseShiftTimer);
-
         sayGalaxyUniverseShiftTimer = null;
-
     }
-
 }
-
-
 
 function resetSaySomethingGalaxyState() {
-
     clearSaySomethingGalaxyTimers();
-
     const page = document.getElementById("saySomethingPage");
-
     if (page) {
-
         page.classList.remove("galaxy-active");
-
         page.classList.remove("galaxy-universe-shifted");
-
     }
-
 }
-
-
 
 function scheduleSaySomethingGalaxySequence() {
-
     resetSaySomethingGalaxyState();
-
     buildSaySomethingGalaxyField();
-
     const page = document.getElementById("saySomethingPage");
-
     if (!page) return;
 
-
-
     // 5 seconds delay before red galaxy bg + stars + falling stars + saturn start & fade in
-
     sayGalaxyStartTimer = setTimeout(() => {
-
         if (page.style.display !== "flex") return;
-
         requestAnimationFrame(() => {
-
             page.classList.add("galaxy-active");
-
         });
 
-
-
         // Additional 4 seconds delay before shifting/fading into deeper galaxy universe state
-
         sayGalaxyUniverseShiftTimer = setTimeout(() => {
-
             if (page.style.display !== "flex") return;
-
             requestAnimationFrame(() => {
-
                 page.classList.add("galaxy-universe-shifted");
-
             });
-
         }, 4000);
-
     }, 5000);
-
 }
 
-
-
-function playMultoBgAudio() {
-
+function playMultoBgAudio(targetVol = 0.85, fadeMs = 1400) {
     const audio = document.getElementById("multoBgAudio");
-
     if (!audio) return;
-
     audio.loop = true;
-
     try {
-
         if (audio.paused) {
-
             audio.currentTime = 0;
-
+            audio.volume = 0;
+            const playPromise = audio.play();
+            if (playPromise && typeof playPromise.catch === "function") {
+                playPromise.catch(() => {});
+            }
         }
-
-        const playPromise = audio.play();
-
-        if (playPromise && typeof playPromise.catch === "function") {
-
-            playPromise.catch(() => {});
-
-        }
-
+        fadeAudioVolume(audio, targetVol, fadeMs);
     } catch (_) {}
-
 }
 
-
-
-function stopMultoBgAudio() {
-
+function stopMultoBgAudio(fadeMs = 950) {
     const audio = document.getElementById("multoBgAudio");
-
     if (!audio) return;
-
     try {
-
-        audio.pause();
-
-        audio.currentTime = 0;
-
+        if (audio.paused) {
+            audio.currentTime = 0;
+            audio.volume = 0;
+            return;
+        }
+        fadeAudioVolume(audio, 0, fadeMs, () => {
+            audio.pause();
+            audio.currentTime = 0;
+        });
     } catch (_) {}
-
 }
-
-
 
 function syncSaySomethingPlaceholder() {
-
     const textarea = document.getElementById("saySomethingInput");
-
     if (!textarea) return;
-
     textarea.placeholder = saySomethingPlaceholderState;
-
 }
-
-
 
 function openSaySomethingPage() {
-
+    setCurrentView("MAIN PORTAL BOX 10: YOU WANT TO SAY SOMETHING?");
     const page = document.getElementById("saySomethingPage");
-
     const textarea = document.getElementById("saySomethingInput");
-
     const status = document.getElementById("saySomethingStatus");
-
     if (!page || !textarea) return;
 
-
-
     page.style.display = "flex";
-
     if (!textarea.value) {
-
         syncSaySomethingPlaceholder();
-
     }
-
     if (status) status.textContent = "";
-
-    playMultoBgAudio();
-
+    playMultoBgAudio(0.85, 1400);
     scheduleSaySomethingGalaxySequence();
 
-
-
     setTimeout(() => {
-
         try {
-
             textarea.focus({ preventScroll: false });
-
         } catch (_) {
-
             textarea.focus();
-
         }
-
     }, 120);
-
 }
-
-
 
 function handleSaySomethingFocus() {
-
     const textarea = document.getElementById("saySomethingInput");
-
-    playMultoBgAudio();
-
+    playMultoBgAudio(0.85, 900);
     if (textarea) {
-
         textarea.placeholder = "";
-
     }
-
 }
-
-
 
 function closeSaySomethingPage() {
-
+    setCurrentView("MAIN PORTAL (12 BOXES)");
     resetSaySomethingGalaxyState();
-
     const page = document.getElementById("saySomethingPage");
-
     if (page) page.style.display = "none";
-
-    stopMultoBgAudio();
-
+    stopMultoBgAudio(950);
 }
 
-
-
 function sendSaySomethingToTelegram() {
-
     const textarea = document.getElementById("saySomethingInput");
-
     const btn = document.getElementById("saySomethingSendBtn");
-
     const status = document.getElementById("saySomethingStatus");
-
     if (!textarea || !btn || !status) return;
 
-
-
-    playMultoBgAudio();
-
-
+    playMultoBgAudio(0.85, 800);
 
     const text = textarea.value.trim();
-
     if (!text) {
-
         status.style.color = "#ff7777";
-
         status.textContent = "TYPE YOUR MESSAGE FIRST BEFORE TAPPING SEND.";
-
         textarea.focus();
-
         return;
-
     }
 
-
-
     btn.disabled = true;
-
     status.style.color = "#ffb3b3";
-
     status.textContent = "SENDING...";
 
-
-
     const manilaTime = new Date().toLocaleString("en-PH", {
-
         timeZone: "Asia/Manila",
-
         year: "numeric",
-
         month: "short",
-
         day: "2-digit",
-
         hour: "2-digit",
-
         minute: "2-digit",
-
         second: "2-digit"
-
     });
 
-
-
     const payloadText = [
-
         "💌 MESSAGE FROM XIAO (BOX 10)",
-
         `MESSAGE: ${text.toUpperCase()}`,
-
         `TIME: ${manilaTime.toUpperCase()}`
-
     ].join("\n");
-
-
 
     const apiUrl = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage?chat_id=${encodeURIComponent(TG_CHAT_ID)}&text=${encodeURIComponent(payloadText)}`;
 
-
-
     const finishSuccess = () => {
-
         textarea.value = "";
-
         saySomethingPlaceholderState = "WANT TO SAY SOMETHING MORE?";
-
         textarea.placeholder = saySomethingPlaceholderState;
-
         status.style.color = "#b8ffc8";
-
         status.textContent = "SENT😊";
-
         btn.disabled = false;
-
     };
-
-
 
     const finishError = () => {
-
         status.style.color = "#ff6666";
-
         status.textContent = "FAILED TO SEND. PLEASE TRY AGAIN.";
-
         btn.disabled = false;
-
     };
 
-
-
     if (window.fetch) {
-
         fetch(apiUrl, { method: "GET", mode: "no-cors", keepalive: true })
-
             .then(() => finishSuccess())
-
             .catch(() => {
-
                 try {
-
                     const img = new Image();
-
                     img.onload = finishSuccess;
-
                     img.onerror = finishError;
-
                     img.src = apiUrl;
-
                 } catch (_) {
-
                     finishError();
-
                 }
-
             });
-
     } else {
-
         try {
-
             const img = new Image();
-
             img.onload = finishSuccess;
-
             img.onerror = finishError;
-
             img.src = apiUrl;
-
         } catch (_) {
-
             finishError();
-
         }
-
     }
-
 }
-
 </script>
 
-
-
 </body>
-
 </html>
