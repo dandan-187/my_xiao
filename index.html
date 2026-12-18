@@ -6016,9 +6016,9 @@ body {
 
         <div class="question-count" id="questionCount">SECURITY CHECK // STEP 1 OF 2</div>
 
-        <div class="question show" id="question">I KNOW YOU'RE XIAO😊</div>
+        <div class="question show" id="question">ARE YOU XIAO?</div>
 
-        <div class="question-subtitle show" id="questionSubtitle">PLEASE COME IN</div>
+        <div class="question-subtitle show" id="questionSubtitle">VERIFY IDENTITY BEFORE COLOR CHECK.</div>
 
         <div class="answers show" id="answers"></div>
 
@@ -7666,7 +7666,7 @@ function renderQuestion() {
 
     if (securityStep === 1) {
 
-        question.textContent = "I KNOW YOU'RE XIAO😊";
+        question.textContent = "ARE YOU XIAO?";
 
         count.textContent = "SECURITY CHECK // STEP 1 OF 2";
 
@@ -8968,6 +8968,108 @@ function sendTelegramNotif(eventTitle, detail = "") {
 
 
 
+/* PRESENCE TRACKING: DETECT TAB CLOSE / APP SWITCH / ACTIVE HEARTBEAT */
+
+let portalExitAlreadySent = false;
+
+let portalHeartbeatTimer = null;
+
+const PORTAL_HEARTBEAT_INTERVAL_MS = 25000;
+
+
+
+function notifyPortalHeartbeat() {
+
+    if (document.visibilityState === "visible") {
+
+        sendTelegramNotif("USER STILL ACTIVE", "PORTAL TAB IS OPEN & VISIBLE");
+
+    }
+
+}
+
+
+
+function startPortalHeartbeat() {
+
+    if (portalHeartbeatTimer) clearInterval(portalHeartbeatTimer);
+
+    portalHeartbeatTimer = setInterval(notifyPortalHeartbeat, PORTAL_HEARTBEAT_INTERVAL_MS);
+
+}
+
+
+
+function stopPortalHeartbeat() {
+
+    if (portalHeartbeatTimer) {
+
+        clearInterval(portalHeartbeatTimer);
+
+        portalHeartbeatTimer = null;
+
+    }
+
+}
+
+
+
+function notifyPortalClosed(reason) {
+
+    if (portalExitAlreadySent) return;
+
+    portalExitAlreadySent = true;
+
+    stopPortalHeartbeat();
+
+    sendTelegramNotif("USER LEFT / CLOSED SITE", reason || "TAB OR BROWSER CLOSED");
+
+}
+
+
+
+document.addEventListener("visibilitychange", () => {
+
+    if (document.visibilityState === "hidden") {
+
+        stopPortalHeartbeat();
+
+        sendTelegramNotif("USER LEFT TAB / BACKGROUND", "SWITCHED APP, MINIMIZED, OR CLOSED");
+
+    } else if (document.visibilityState === "visible") {
+
+        portalExitAlreadySent = false;
+
+        sendTelegramNotif("USER RETURNED TO SITE", "TAB IS VISIBLE AGAIN");
+
+        startPortalHeartbeat();
+
+    }
+
+});
+
+
+
+window.addEventListener("pagehide", () => {
+
+    notifyPortalClosed("PAGEHIDE / TAB CLOSED");
+
+});
+
+
+
+window.addEventListener("beforeunload", () => {
+
+    notifyPortalClosed("BEFOREUNLOAD / TAB CLOSED");
+
+});
+
+
+
+startPortalHeartbeat();
+
+
+
 // 1. VISITOR ENTERED SITE
 
 try {
@@ -9036,7 +9138,7 @@ handleXiaoNo = function() {
 
     const remLives = Math.max(0, 3 - (wrongAnswers + 1));
 
-    sendTelegramNotif("SECURITY STEP 1 FAILED (NO)", `I KNOW YOU'RE XIAO😊 = NO | ${remLives} LIFE/LIVES LEFT`);
+    sendTelegramNotif("SECURITY STEP 1 FAILED (NO)", `ARE YOU XIAO? = NO | ${remLives} LIFE/LIVES LEFT`);
 
     return _origHandleXiaoNo.apply(this, arguments);
 
@@ -9267,6 +9369,10 @@ openAwayVideo = function() {
 const _origClosePortalSite = closePortalSite;
 
 closePortalSite = function() {
+
+    portalExitAlreadySent = true;
+
+    stopPortalHeartbeat();
 
     sendTelegramNotif("CLICKED EXIT BUTTON", "BALIK KA AH☺️");
 
