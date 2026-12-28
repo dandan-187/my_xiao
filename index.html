@@ -1676,6 +1676,14 @@ body {
 
 }
 
+.portal-tile.disabled-tile {
+
+    cursor: default;
+
+    opacity: 0.72;
+
+}
+
 .portal-tile:nth-child(2n) { animation-delay:-2s; }
 
 .portal-tile[onclick] { cursor:pointer; }
@@ -1902,9 +1910,9 @@ body {
 
 .promise-kicker { color: #ff5555; font-size: 10px; letter-spacing: 5px; margin-bottom: 18px; text-shadow: 0 0 12px red; }
 
-.promise-headline { font-size: clamp(26px, 6.2vw, 48px); font-weight: 900; line-height: 1.32; letter-spacing: clamp(1px, .4vw, 3px); color: #fff; text-shadow: 0 0 14px rgba(255,0,0,.85), 0 0 38px rgba(180,0,0,.55); margin-bottom: 22px; }
+.promise-headline { font-size: clamp(26px, 6.2vw, 48px); font-weight: 900; line-height: 1.32; letter-spacing: clamp(1px, .4vw, 3px); color: #fff; text-shadow: 0 0 14px rgba(255,0,0,.85), 0 0 38px rgba(180,0,0,.55); margin-bottom: 22px; filter: blur(9px); user-select: none; }
 
-.promise-trust { font-size: clamp(20px, 4.8vw, 34px); font-weight: 900; line-height: 1.35; letter-spacing: clamp(1px, .3vw, 2.5px); color: #ff5555; text-shadow: 0 0 14px rgba(255,0,0,.65); margin-bottom: 26px; }
+.promise-trust { font-size: clamp(20px, 4.8vw, 34px); font-weight: 900; line-height: 1.35; letter-spacing: clamp(1px, .3vw, 2.5px); color: #ff5555; text-shadow: 0 0 14px rgba(255,0,0,.65); margin-bottom: 26px; filter: blur(9px); user-select: none; }
 
 .promise-subnote { max-width: 600px; margin: 0 auto 34px; font-size: clamp(11px, 2.3vw, 13px); line-height: 1.85; letter-spacing: 1px; color: #b8aeae; }
 
@@ -2180,7 +2188,7 @@ body {
 
         <div class="user-select-kicker">// MASTER JINRO PORTAL //</div>
 
-        <h2 class="user-select-title">HELLO, I'M HAPPY YOU'RE HERE. PLEASE COME IN☺️</h2>
+        <h2 class="user-select-title">SELECT USER</h2>
 
         <div class="user-select-grid">
 
@@ -2512,9 +2520,9 @@ body {
 
             <div class="portal-tile" onclick="openYepPage()" role="button" tabindex="0"><span>YEP!</span></div>
 
-            <div class="portal-tile" onclick="openEyesPage()" role="button" tabindex="0"><span>👀</span></div>
+            <div class="portal-tile disabled-tile" aria-disabled="true"><span>👀</span></div>
 
-            <div class="portal-tile" onclick="openAwayVideo()" role="button" tabindex="0"><span>😊</span></div>
+            <div class="portal-tile disabled-tile" aria-disabled="true"><span>😊</span></div>
 
             <div class="portal-tile" onclick="openSaySomethingPage()" role="button" tabindex="0"><span>YOU WANT TO SAY SOMETHING?</span></div>
 
