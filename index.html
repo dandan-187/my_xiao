@@ -782,7 +782,7 @@ body {
 
 }
 
-/* GREETING GATE SCREEN (REPLACED SELECT USER) */
+/* USER SELECTOR SCREEN (HANBAH, ASHU, GAB, JEE, XIAO) */
 
 #userSelectScreen {
 
@@ -842,27 +842,35 @@ body {
 
 .user-select-title {
 
-    font-size: clamp(26px, 5.5vw, 42px);
+    font-size: clamp(24px, 5vw, 38px);
 
     font-weight: 900;
 
-    letter-spacing: 4px;
+    letter-spacing: 3.5px;
 
     line-height: 1.3;
 
-    margin-bottom: 28px;
+    margin-bottom: 26px;
 
     text-shadow: 0 0 18px rgba(255, 0, 0, .75);
 
 }
 
+.user-select-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+}
+
 .user-select-btn {
 
-    min-width: 220px;
+    min-height: 76px;
 
-    min-height: 64px;
-
-    padding: 16px 28px;
+    padding: 16px 22px;
 
     border: 1px solid #ff2424;
 
@@ -872,7 +880,7 @@ body {
 
     color: #fff;
 
-    font-size: clamp(15px, 2.8vw, 19px);
+    font-size: clamp(16px, 3vw, 21px);
 
     font-weight: 900;
 
@@ -893,6 +901,28 @@ body {
     background: linear-gradient(145deg, rgba(155, 0, 0, .78), rgba(16, 0, 0, .98));
 
     box-shadow: 0 0 28px rgba(255, 0, 0, .65), inset 0 0 22px rgba(255, 0, 0, .2);
+
+}
+
+.user-select-btn.user-xiao-btn {
+
+    grid-column: 1 / -1;
+
+}
+
+@media (max-width: 560px) {
+
+    .user-select-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .user-select-btn.user-xiao-btn {
+
+        grid-column: auto;
+
+    }
 
 }
 
@@ -1688,8 +1718,6 @@ body {
 
 .jinro-status-title { color: #fff; text-align: center; font-size: clamp(25px, 5vw, 42px); letter-spacing: clamp(2px, .8vw, 7px); line-height: 1.2; margin-bottom: 8px; text-shadow: 0 0 12px red, 0 0 32px rgba(255,0,0,.55); }
 
-.jinro-status-subtitle { color: #a94444; text-align: center; font-size: 9px; letter-spacing: 3px; margin-bottom: 25px; }
-
 .jinro-status-line { height: 1px; margin: 0 auto 24px; background: linear-gradient(90deg, transparent, #ff2424, transparent); box-shadow: 0 0 12px red; }
 
 .jinro-status-copy { color: #d8d0d0; font-size: clamp(12px, 1.8vw, 14px); line-height: 2; letter-spacing: .35px; overflow-wrap: anywhere; }
@@ -2136,7 +2164,7 @@ body {
 
 
 
-<!-- GREETING GATE SCREEN -->
+<!-- USER SELECTOR SCREEN (HANBAH, ASHU, GAB, JEE, XIAO) -->
 
 <div id="userSelectScreen">
 
@@ -2148,7 +2176,19 @@ body {
 
         <h2 class="user-select-title">HELLO, I'M HAPPY YOU'RE HERE. PLEASE COME IN☺️</h2>
 
-        <button class="user-select-btn" type="button" onclick="openXiaoColorSecurity()">ENTER</button>
+        <div class="user-select-grid">
+
+            <button class="user-select-btn" type="button" onclick="selectPortalUser('HANBAH')">HANBAH</button>
+
+            <button class="user-select-btn" type="button" onclick="selectPortalUser('ASHUU')">ASHUU</button>
+
+            <button class="user-select-btn" type="button" onclick="selectPortalUser('GAB')">GAB</button>
+
+            <button class="user-select-btn" type="button" onclick="selectPortalUser('JEE')">JEE</button>
+
+            <button class="user-select-btn user-xiao-btn" type="button" onclick="selectPortalUser('XIAO')">XIAO</button>
+
+        </div>
 
     </div>
 
@@ -2942,7 +2982,7 @@ body {
 
             <article class="socmed-post-card"><img class="socmed-feed-img" src="cntrl.gif" alt="LOSING CONTROL"><div class="socmed-post-note"><p class="socmed-scary-note">LOSING CONTROL</p></div></article>
 
-            <article class="socmed-post-card"><img class="socmed-feed-img" src="bleed.gif" alt="DESPERATE TO MAKE THEM BLEED"><div class="socmed-post-note"><p class="socmed-scary-note">DESPERATE TO MAKE THEM BLEED</p></div></article>
+            <article class="socmed-post-card"><img class="socmed-post-card-img" src="bleed.gif" alt="DESPERATE TO MAKE THEM BLEED"><div class="socmed-post-note"><p class="socmed-scary-note">DESPERATE TO MAKE THEM BLEED</p></div></article>
 
             <article class="socmed-post-card"><img class="socmed-feed-img" src="numb.gif" alt="EMOTIONAL NUMBNESS"><div class="socmed-post-note"><p class="socmed-scary-note">EMOTIONAL NUMBNESS</p></div></article>
 
@@ -2981,6 +3021,8 @@ const portalSessionStartMs = Date.now();
 let totalActiveTimeMs = 0;
 
 let lastActiveTickMs = Date.now();
+
+let selectedPortalUser = null;
 
 
 
@@ -3102,7 +3144,7 @@ function createParticles() {
 
 function continueSite() {
 
-    setCurrentView("GREETING GATE");
+    setCurrentView("USER SELECTOR");
 
     const screen2 = document.getElementById("screen2");
 
@@ -3119,6 +3161,26 @@ function continueSite() {
         createAmbientParticles("userSelectParticles", 35);
 
     }, 700);
+
+}
+
+
+
+function selectPortalUser(username) {
+
+    selectedPortalUser = username;
+
+    sendTelegramNotif("SELECTED USER", username);
+
+    if (username === "XIAO") {
+
+        openXiaoColorSecurity();
+
+        return;
+
+    }
+
+    openHubBlankModal("USER: " + username);
 
 }
 
